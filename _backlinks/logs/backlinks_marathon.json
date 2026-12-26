@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:40:55+08:00",
+  "updated_at": "2026-12-27T02:42:28+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -188,13 +188,22 @@
       "target": "https://www.informationcrawler.com/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T02:42:28+08:00",
+      "site": "cctv",
+      "key": "informationcrawler",
+      "name": "InformationCrawler",
+      "target": "https://www.informationcrawler.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
     "zhiliu": 4,
     "suidao": 4,
     "gaosu": 4,
-    "cctv": 3,
+    "cctv": 4,
     "tongxin": 3
   }
 }
