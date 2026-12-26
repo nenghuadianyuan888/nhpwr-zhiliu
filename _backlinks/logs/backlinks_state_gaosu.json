@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T03:47:27+08:00",
+  "updated_at": "2026-12-27T03:54:53+08:00",
   "last_run": {
-    "at": "2026-12-27T03:47:27+08:00",
+    "at": "2026-12-27T03:54:53+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_bluesparkle",
+        "key": "probe_royaldirectory",
         "status": "skipped",
         "detail": "未发现含 URL 字段的免登录表单"
       }
@@ -100,6 +100,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T03:47:27+08:00"
+    },
+    "probe_royaldirectory": {
+      "name": "Royal Directory",
+      "target": "https://www.royaldirectory.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T03:54:53+08:00"
     }
   }
 }
