@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T03:09:02+08:00",
+  "updated_at": "2026-12-27T03:16:59+08:00",
   "last_run": {
-    "at": "2026-12-27T03:09:02+08:00",
+    "at": "2026-12-27T03:16:59+08:00",
     "processed": [
       {
         "site": "cctv",
-        "key": "probe_lemon",
-        "status": "failed",
-        "detail": "GET 失败: HTTPConnectionPool(host='www.lemon-directory.com', port=80): Read timed out. (read timeout=25)"
+        "key": "probe_redlinker",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ]
   },
@@ -65,6 +65,13 @@
       "status": "failed",
       "detail": "GET 失败: HTTPConnectionPool(host='www.lemon-directory.com', port=80): Read timed out. (read timeout=25)",
       "at": "2026-12-27T03:09:02+08:00"
+    },
+    "probe_redlinker": {
+      "name": "Red Linker",
+      "target": "http://www.redlinker.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T03:16:59+08:00"
     }
   }
 }
