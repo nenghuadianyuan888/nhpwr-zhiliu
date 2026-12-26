@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T06:22:33+08:00",
+  "updated_at": "2026-12-27T06:29:22+08:00",
   "last_run": {
-    "at": "2026-12-27T06:22:33+08:00",
+    "at": "2026-12-27T06:29:22+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_ayroo",
+        "key": "probe_acedir",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -247,6 +247,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T06:22:33+08:00"
+    },
+    "probe_acedir": {
+      "name": "Ace Dir",
+      "target": "https://www.acedir.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:29:22+08:00"
     }
   }
 }
