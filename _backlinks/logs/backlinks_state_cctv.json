@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T06:37:23+08:00",
+  "updated_at": "2026-12-27T06:43:47+08:00",
   "last_run": {
-    "at": "2026-12-27T06:37:23+08:00",
+    "at": "2026-12-27T06:43:47+08:00",
     "processed": [
       {
         "site": "cctv",
-        "key": "probe_primeLinks",
+        "key": "probe_apexdir",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -261,6 +261,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T06:37:23+08:00"
+    },
+    "probe_apexdir": {
+      "name": "Apex Dir",
+      "target": "https://www.apexdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:43:47+08:00"
     }
   }
 }
