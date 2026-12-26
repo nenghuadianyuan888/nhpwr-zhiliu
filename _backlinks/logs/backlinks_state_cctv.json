@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T02:26:50+08:00",
+  "updated_at": "2026-12-27T02:34:43+08:00",
   "last_run": {
-    "at": "2026-12-27T02:26:50+08:00",
+    "at": "2026-12-27T02:34:43+08:00",
     "processed": [
       {
         "site": "cctv",
-        "key": "writeas",
-        "status": "submitted",
-        "detail": "Write.as API 返回文章 URL，待核验"
+        "key": "go-findyou",
+        "status": "failed",
+        "detail": "未识别到成功提示: Website eintragen | Go-FindYou.de go- findyou .de Das Webverzeichnis für Deutschland Kategorien Alle Kategorien Die vollständige Übersicht mit allen U"
       }
     ]
   },
@@ -28,6 +28,15 @@
       "url": "https://write.as/contentisblocked",
       "detail": "Write.as API 返回文章 URL，待核验",
       "at": "2026-12-27T02:26:50+08:00"
+    },
+    "go-findyou": {
+      "name": "Go-FindYou.de",
+      "target": "https://www.go-findyou.de/eintrag-einreichen",
+      "status": "failed",
+      "http": 422,
+      "url": "https://www.go-findyou.de/eintrag-einreichen",
+      "detail": "未识别到成功提示: Website eintragen | Go-FindYou.de go- findyou .de Das Webverzeichnis für Deutschland Kategorien Alle Kategorien Die vollständige Übersicht mit allen Unterkategorien → Hauptkategorien Auskunft Auskünfte, Verzeichnisse und",
+      "at": "2026-12-27T02:34:43+08:00"
     }
   }
 }
