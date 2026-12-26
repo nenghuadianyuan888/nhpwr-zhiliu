@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:18:35+08:00",
+  "updated_at": "2026-12-27T04:20:03+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -737,6 +737,15 @@
       "target": "https://www.sitepromotiondirectory.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T04:20:03+08:00",
+      "site": "tongxin",
+      "key": "probe_sitepromotion",
+      "name": "SitePromotionDirectory",
+      "target": "https://www.sitepromotiondirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
@@ -744,6 +753,6 @@
     "suidao": 16,
     "gaosu": 16,
     "cctv": 16,
-    "tongxin": 15
+    "tongxin": 16
   }
 }
