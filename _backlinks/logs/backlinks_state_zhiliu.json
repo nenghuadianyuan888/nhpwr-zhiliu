@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T03:29:33+08:00",
+  "updated_at": "2026-12-27T03:37:04+08:00",
   "last_run": {
-    "at": "2026-12-27T03:29:33+08:00",
+    "at": "2026-12-27T03:37:04+08:00",
     "processed": [
       {
         "site": "zhiliu",
-        "key": "probe_kizex",
+        "key": "probe_poordirectory",
         "status": "skipped",
-        "detail": "页面含验证码/Cloudflare 防护，跳过"
+        "detail": "未发现含 URL 字段的免登录表单"
       }
     ]
   },
@@ -86,6 +86,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T03:29:33+08:00"
+    },
+    "probe_poordirectory": {
+      "name": "Poor Directory",
+      "target": "https://www.poordirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T03:37:04+08:00"
     }
   }
 }

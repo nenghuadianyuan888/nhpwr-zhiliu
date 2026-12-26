@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:35:35+08:00",
+  "updated_at": "2026-12-27T03:37:04+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -476,10 +476,19 @@
       "target": "https://www.kizex.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T03:37:04+08:00",
+      "site": "zhiliu",
+      "key": "probe_poordirectory",
+      "name": "Poor Directory",
+      "target": "https://www.poordirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
-    "zhiliu": 10,
+    "zhiliu": 11,
     "suidao": 10,
     "gaosu": 10,
     "cctv": 10,
