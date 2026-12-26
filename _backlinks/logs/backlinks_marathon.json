@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:36:31+08:00",
+  "updated_at": "2026-12-27T05:38:21+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1205,11 +1205,20 @@
       "target": "http://www.yellowlinker.com/submit.php",
       "status": "failed",
       "detail": "GET 失败: HTTPConnectionPool(host='www.yellowlinker.com', port=80): Read timed out. (read timeout=25)"
+    },
+    {
+      "at": "2026-12-27T05:38:21+08:00",
+      "site": "suidao",
+      "key": "probe_yellowlinker",
+      "name": "Yellow Linker",
+      "target": "http://www.yellowlinker.com/submit.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPConnectionPool(host='www.yellowlinker.com', port=80): Max retries exceeded with url: /submit.php (Caused by ConnectTimeoutError(<HTTPConnection(host='www.yellowlinker.com', por"
     }
   ],
   "counts": {
     "zhiliu": 27,
-    "suidao": 26,
+    "suidao": 27,
     "gaosu": 26,
     "cctv": 26,
     "tongxin": 26
