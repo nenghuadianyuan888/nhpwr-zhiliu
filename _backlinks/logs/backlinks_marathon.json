@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:12:39+08:00",
+  "updated_at": "2026-12-27T04:14:08+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -701,10 +701,19 @@
       "target": "https://www.bluebook-directory.com/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T04:14:08+08:00",
+      "site": "zhiliu",
+      "key": "probe_sitepromotion",
+      "name": "SitePromotionDirectory",
+      "target": "https://www.sitepromotiondirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
-    "zhiliu": 15,
+    "zhiliu": 16,
     "suidao": 15,
     "gaosu": 15,
     "cctv": 15,
