@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:53:37+08:00",
+  "updated_at": "2026-12-27T05:55:01+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1304,12 +1304,21 @@
       "target": "https://www.activewebdir.com/submit.html",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T05:55:01+08:00",
+      "site": "gaosu",
+      "key": "probe_activewebdir",
+      "name": "Active Web Dir",
+      "target": "https://www.activewebdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 29,
     "suidao": 29,
-    "gaosu": 28,
+    "gaosu": 29,
     "cctv": 28,
     "tongxin": 28
   }
