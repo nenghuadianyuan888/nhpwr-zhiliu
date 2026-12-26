@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T04:11:11+08:00",
+  "updated_at": "2026-12-27T04:18:35+08:00",
   "last_run": {
-    "at": "2026-12-27T04:11:11+08:00",
+    "at": "2026-12-27T04:18:35+08:00",
     "processed": [
       {
         "site": "cctv",
-        "key": "probe_bluebook",
+        "key": "probe_sitepromotion",
         "status": "skipped",
-        "detail": "未发现含 URL 字段的免登录表单"
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ]
   },
@@ -121,6 +121,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T04:11:11+08:00"
+    },
+    "probe_sitepromotion": {
+      "name": "SitePromotionDirectory",
+      "target": "https://www.sitepromotiondirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T04:18:35+08:00"
     }
   }
 }
