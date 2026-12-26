@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T05:17:14+08:00",
+  "updated_at": "2026-12-27T05:24:27+08:00",
   "last_run": {
-    "at": "2026-12-27T05:17:14+08:00",
+    "at": "2026-12-27T05:24:27+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_prolink",
+        "key": "probe_trafficdirectory",
         "status": "skipped",
         "detail": "未发现含 URL 字段的免登录表单"
       }
@@ -184,6 +184,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T05:17:14+08:00"
+    },
+    "probe_trafficdirectory": {
+      "name": "Traffic Directory",
+      "target": "https://www.trafficdirectory.org/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T05:24:27+08:00"
     }
   }
 }
