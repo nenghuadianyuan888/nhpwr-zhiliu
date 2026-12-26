@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T04:39:23+08:00",
+  "updated_at": "2026-12-27T04:46:39+08:00",
   "last_run": {
-    "at": "2026-12-27T04:39:23+08:00",
+    "at": "2026-12-27T04:46:39+08:00",
     "processed": [
       {
         "site": "suidao",
-        "key": "probe_targetlink",
+        "key": "probe_uniquelisting",
         "status": "skipped",
         "detail": "未发现含 URL 字段的免登录表单"
       }
@@ -149,6 +149,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T04:39:23+08:00"
+    },
+    "probe_uniquelisting": {
+      "name": "Unique Listing",
+      "target": "https://www.uniquelisting.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:46:39+08:00"
     }
   }
 }
