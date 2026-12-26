@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:03:16+08:00",
+  "updated_at": "2026-12-27T03:05:11+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -305,11 +305,20 @@
       "target": "http://www.lemon-directory.com/submit.php",
       "status": "failed",
       "detail": "GET 失败: HTTPConnectionPool(host='www.lemon-directory.com', port=80): Read timed out. (read timeout=25)"
+    },
+    {
+      "at": "2026-12-27T03:05:11+08:00",
+      "site": "suidao",
+      "key": "probe_lemon",
+      "name": "Lemon Directory",
+      "target": "http://www.lemon-directory.com/submit.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPConnectionPool(host='www.lemon-directory.com', port=80): Read timed out. (read timeout=25)"
     }
   ],
   "counts": {
     "zhiliu": 7,
-    "suidao": 6,
+    "suidao": 7,
     "gaosu": 6,
     "cctv": 6,
     "tongxin": 6
