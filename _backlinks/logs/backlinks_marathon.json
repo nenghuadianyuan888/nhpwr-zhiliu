@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:36:28+08:00",
+  "updated_at": "2026-12-27T04:37:56+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -836,10 +836,19 @@
       "target": "https://caida.eu/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T04:37:56+08:00",
+      "site": "zhiliu",
+      "key": "probe_targetlink",
+      "name": "Target Link",
+      "target": "http://www.targetlink.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
-    "zhiliu": 18,
+    "zhiliu": 19,
     "suidao": 18,
     "gaosu": 18,
     "cctv": 18,
