@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T04:45:12+08:00",
+  "updated_at": "2026-12-27T04:52:28+08:00",
   "last_run": {
-    "at": "2026-12-27T04:45:12+08:00",
+    "at": "2026-12-27T04:52:28+08:00",
     "processed": [
       {
         "site": "zhiliu",
-        "key": "probe_uniquelisting",
+        "key": "probe_blackgreen",
         "status": "skipped",
         "detail": "未发现含 URL 字段的免登录表单"
       }
@@ -156,6 +156,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T04:45:12+08:00"
+    },
+    "probe_blackgreen": {
+      "name": "Black Green Directory",
+      "target": "https://www.blackgreendirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:52:28+08:00"
     }
   }
 }
