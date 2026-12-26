@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:57:52+08:00",
+  "updated_at": "2026-12-27T03:59:21+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -611,10 +611,19 @@
       "target": "https://www.royaldirectory.biz/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T03:59:21+08:00",
+      "site": "zhiliu",
+      "key": "probe_sublimelink",
+      "name": "Sublime Link",
+      "target": "http://www.sublimelink.org/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
-    "zhiliu": 13,
+    "zhiliu": 14,
     "suidao": 13,
     "gaosu": 13,
     "cctv": 13,
