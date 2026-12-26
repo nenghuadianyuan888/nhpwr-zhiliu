@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:54:53+08:00",
+  "updated_at": "2026-12-27T03:56:22+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -593,13 +593,22 @@
       "target": "https://www.royaldirectory.biz/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T03:56:22+08:00",
+      "site": "cctv",
+      "key": "probe_royaldirectory",
+      "name": "Royal Directory",
+      "target": "https://www.royaldirectory.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
     "zhiliu": 13,
     "suidao": 13,
     "gaosu": 13,
-    "cctv": 12,
+    "cctv": 13,
     "tongxin": 12
   }
 }
