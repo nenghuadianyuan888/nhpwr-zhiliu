@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:36:04+08:00",
+  "updated_at": "2026-12-27T06:37:23+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1583,13 +1583,22 @@
       "target": "https://www.primelinksdirectory.com/submit-a-link.html",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T06:37:23+08:00",
+      "site": "cctv",
+      "key": "probe_primeLinks",
+      "name": "Prime Links Directory",
+      "target": "https://www.primelinksdirectory.com/submit-a-link.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 35,
     "suidao": 35,
     "gaosu": 35,
-    "cctv": 34,
+    "cctv": 35,
     "tongxin": 34
   }
 }
