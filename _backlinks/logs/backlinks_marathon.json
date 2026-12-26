@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:25:18+08:00",
+  "updated_at": "2026-12-27T06:26:40+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1511,10 +1511,19 @@
       "target": "https://www.ayroo.com/submit-a-listing/",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T06:26:40+08:00",
+      "site": "zhiliu",
+      "key": "probe_acedir",
+      "name": "Ace Dir",
+      "target": "https://www.acedir.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
-    "zhiliu": 33,
+    "zhiliu": 34,
     "suidao": 33,
     "gaosu": 33,
     "cctv": 33,
