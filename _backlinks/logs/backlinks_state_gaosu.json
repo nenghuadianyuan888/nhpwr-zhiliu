@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T02:49:52+08:00",
+  "updated_at": "2026-12-27T02:58:17+08:00",
   "last_run": {
-    "at": "2026-12-27T02:49:52+08:00",
+    "at": "2026-12-27T02:58:17+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "linksstart",
-        "status": "failed",
-        "detail": "GET 失败: HTTPSConnectionPool(host='www.linksstart.nl', port=443): Max retries exceeded with url: /nieuwe_link.php (Caused by ConnectTimeoutError(<HTTPSConnection"
+        "key": "probe_freeseolink",
+        "status": "skipped",
+        "detail": "未发现含 URL 字段的免登录表单"
       }
     ]
   },
@@ -51,6 +51,13 @@
       "status": "failed",
       "detail": "GET 失败: HTTPSConnectionPool(host='www.linksstart.nl', port=443): Max retries exceeded with url: /nieuwe_link.php (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.linksstart.nl', p",
       "at": "2026-12-27T02:49:52+08:00"
+    },
+    "probe_freeseolink": {
+      "name": "FreeSeoLink.org",
+      "target": "https://www.freeseolink.org/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T02:58:17+08:00"
     }
   }
 }
