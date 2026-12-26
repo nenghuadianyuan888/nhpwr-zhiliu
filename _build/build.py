@@ -23,6 +23,30 @@ from templates import esc
 TODAY = "2026-12-27"
 
 
+def _font_path(name):
+    """优先使用随仓库打包的字体，保证 GitHub Actions 等无中文字体的环境也能构建 PDF / OG 图。"""
+    local = os.path.join(HERE, "assets_base", "fonts", name)
+    if os.path.exists(local):
+        return local
+    sys_candidates = {
+        "DroidSansFallbackFull.ttf": [
+            "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+        ],
+        "DejaVuSans-Bold.ttf": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+        "DejaVuSans.ttf": ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"],
+    }
+    for p in sys_candidates.get(name, []):
+        if os.path.exists(p):
+            return p
+    # 系统没有 DejaVu 时，用中文字体兜底（拉丁字符同样可渲染）
+    fallback = os.path.join(HERE, "assets_base", "fonts", "DroidSansFallbackFull.ttf")
+    if os.path.exists(fallback):
+        return fallback
+    return name
+
+
 # ---------------------------------------------------------------------------
 # 页面分发
 # ---------------------------------------------------------------------------
@@ -123,16 +147,16 @@ def make_og_cover(site, out):
         d.line([(x, 0), (x, th)], fill=(5, 24, 50, alpha))
     im = Image.alpha_composite(im, ov)
     d = ImageDraw.Draw(im)
-    f_big = ImageFont.truetype("/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf", 62)
-    f_mid = ImageFont.truetype("/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf", 35)
-    f_small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
+    f_big = ImageFont.truetype(_font_path("DroidSansFallbackFull.ttf"), 62)
+    f_mid = ImageFont.truetype(_font_path("DroidSansFallbackFull.ttf"), 35)
+    f_small = ImageFont.truetype(_font_path("DejaVuSans-Bold.ttf"), 24)
     d.text((68, 66), "NH POWER", font=f_small, fill=(142, 200, 255))
     d.text((66, 160), site["brand_zh"], font=f_big, fill=(255, 255, 255))
     d.text((68, 262), site["name_en"], font=f_mid, fill=(214, 232, 252))
     d.line([(68, 334), (260, 334)], fill=(89, 176, 255), width=4)
     d.text((68, 370), "3–20 km DC Remote Power", font=f_mid, fill=(255, 255, 255))
-    d.text((68, 430), "Head-end · Isolation · Terminal · Outdoor Cabinets", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 27), fill=(190, 215, 242))
-    d.text((68, 535), "济南能华机电设备有限公司  ·  www.nhpwr.com", font=ImageFont.truetype("/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf", 23), fill=(170, 200, 232))
+    d.text((68, 430), "Head-end · Isolation · Terminal · Outdoor Cabinets", font=ImageFont.truetype(_font_path("DejaVuSans.ttf"), 27), fill=(190, 215, 242))
+    d.text((68, 535), "济南能华机电设备有限公司  ·  www.nhpwr.com", font=ImageFont.truetype(_font_path("DroidSansFallbackFull.ttf"), 23), fill=(170, 200, 232))
     im.convert("RGB").save(os.path.join(out, "assets/img/og-cover.jpg"), quality=88)
 
 
@@ -146,7 +170,7 @@ def make_pdfs(site, out):
     from reportlab.lib import colors
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
-    font_path = "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf"
+    font_path = _font_path("DroidSansFallbackFull.ttf")
     pdfmetrics.registerFont(TTFont("NHCN", font_path))
     base = ParagraphStyle("base", fontName="NHCN", fontSize=9.2, leading=14.5, textColor=colors.HexColor("#263343"))
     h1 = ParagraphStyle("h1", parent=base, fontSize=20, leading=26, textColor=colors.HexColor("#0d3b6e"), spaceAfter=5 * mm)
