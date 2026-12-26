@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T02:15:59+08:00",
+  "updated_at": "2026-12-27T02:23:45+08:00",
   "last_run": {
-    "at": "2026-12-27T02:15:59+08:00",
+    "at": "2026-12-27T02:23:45+08:00",
     "processed": [
       {
         "site": "suidao",
-        "key": "telegraph",
-        "status": "published",
-        "detail": "Telegraph 文章已上线，正文含官网链接"
+        "key": "writeas",
+        "status": "submitted",
+        "detail": "Write.as API 返回文章 URL，待核验"
       }
     ]
   },
@@ -20,6 +20,14 @@
       "http": 200,
       "detail": "Telegraph 文章已上线，正文含官网链接",
       "at": "2026-12-27T02:15:59+08:00"
+    },
+    "writeas": {
+      "name": "Write.as",
+      "target": "https://write.as/",
+      "status": "submitted",
+      "url": "https://write.as/contentisblocked",
+      "detail": "Write.as API 返回文章 URL，待核验",
+      "at": "2026-12-27T02:23:45+08:00"
     }
   }
 }
