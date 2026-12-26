@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:38:42+08:00",
+  "updated_at": "2026-12-27T06:39:59+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1601,10 +1601,19 @@
       "target": "https://www.primelinksdirectory.com/submit-a-link.html",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T06:39:59+08:00",
+      "site": "zhiliu",
+      "key": "probe_apexdir",
+      "name": "Apex Dir",
+      "target": "https://www.apexdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
-    "zhiliu": 35,
+    "zhiliu": 36,
     "suidao": 35,
     "gaosu": 35,
     "cctv": 35,
