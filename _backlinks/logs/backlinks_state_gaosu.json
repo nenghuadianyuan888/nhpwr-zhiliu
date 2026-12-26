@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T02:58:17+08:00",
+  "updated_at": "2026-12-27T03:07:07+08:00",
   "last_run": {
-    "at": "2026-12-27T02:58:17+08:00",
+    "at": "2026-12-27T03:07:07+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_freeseolink",
-        "status": "skipped",
-        "detail": "未发现含 URL 字段的免登录表单"
+        "key": "probe_lemon",
+        "status": "failed",
+        "detail": "GET 失败: HTTPConnectionPool(host='www.lemon-directory.com', port=80): Read timed out. (read timeout=25)"
       }
     ]
   },
@@ -58,6 +58,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T02:58:17+08:00"
+    },
+    "probe_lemon": {
+      "name": "Lemon Directory",
+      "target": "http://www.lemon-directory.com/submit.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPConnectionPool(host='www.lemon-directory.com', port=80): Read timed out. (read timeout=25)",
+      "at": "2026-12-27T03:07:07+08:00"
     }
   }
 }
