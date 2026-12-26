@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:11:34+08:00",
+  "updated_at": "2026-12-27T06:12:57+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1421,10 +1421,19 @@
       "target": "https://www.qualitylinksdir.com/submit.html",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T06:12:57+08:00",
+      "site": "zhiliu",
+      "key": "probe_elitedir",
+      "name": "Elite Dir",
+      "target": "https://www.elitedir.com/submit-a-listing.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
-    "zhiliu": 31,
+    "zhiliu": 32,
     "suidao": 31,
     "gaosu": 31,
     "cctv": 31,
