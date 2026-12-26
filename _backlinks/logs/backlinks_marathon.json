@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:48:56+08:00",
+  "updated_at": "2026-12-27T03:50:25+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -557,6 +557,15 @@
       "target": "https://www.bluesparkledirectory.com/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T03:50:25+08:00",
+      "site": "tongxin",
+      "key": "probe_bluesparkle",
+      "name": "Blue Sparkle Directory",
+      "target": "https://www.bluesparkledirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
@@ -564,6 +573,6 @@
     "suidao": 12,
     "gaosu": 12,
     "cctv": 12,
-    "tongxin": 11
+    "tongxin": 12
   }
 }
