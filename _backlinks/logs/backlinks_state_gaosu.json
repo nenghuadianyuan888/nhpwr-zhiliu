@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T04:25:31+08:00",
+  "updated_at": "2026-12-27T04:33:32+08:00",
   "last_run": {
-    "at": "2026-12-27T04:25:31+08:00",
+    "at": "2026-12-27T04:33:32+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_greylinker",
+        "key": "probe_caida",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -135,6 +135,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T04:25:31+08:00"
+    },
+    "probe_caida": {
+      "name": "Caida",
+      "target": "https://caida.eu/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T04:33:32+08:00"
     }
   }
 }
