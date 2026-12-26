@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T02:36:18+08:00",
+  "updated_at": "2026-12-27T02:44:00+08:00",
   "last_run": {
-    "at": "2026-12-27T02:36:18+08:00",
+    "at": "2026-12-27T02:44:00+08:00",
     "processed": [
       {
         "site": "tongxin",
-        "key": "go-findyou",
-        "status": "failed",
-        "detail": "未识别到成功提示: Website eintragen | Go-FindYou.de go- findyou .de Das Webverzeichnis für Deutschland Kategorien Alle Kategorien Die vollständige Übersicht mit allen U"
+        "key": "informationcrawler",
+        "status": "skipped",
+        "detail": "未发现含 URL 字段的免登录表单"
       }
     ]
   },
@@ -37,6 +37,13 @@
       "url": "https://www.go-findyou.de/eintrag-einreichen",
       "detail": "未识别到成功提示: Website eintragen | Go-FindYou.de go- findyou .de Das Webverzeichnis für Deutschland Kategorien Alle Kategorien Die vollständige Übersicht mit allen Unterkategorien → Hauptkategorien Auskunft Auskünfte, Verzeichnisse und",
       "at": "2026-12-27T02:36:18+08:00"
+    },
+    "informationcrawler": {
+      "name": "InformationCrawler",
+      "target": "https://www.informationcrawler.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T02:44:00+08:00"
     }
   }
 }
