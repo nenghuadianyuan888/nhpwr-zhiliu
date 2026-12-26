@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:31:03+08:00",
+  "updated_at": "2026-12-27T03:32:34+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -449,12 +449,21 @@
       "target": "https://www.kizex.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T03:32:34+08:00",
+      "site": "gaosu",
+      "key": "probe_kizex",
+      "name": "Kizex",
+      "target": "https://www.kizex.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 10,
     "suidao": 10,
-    "gaosu": 9,
+    "gaosu": 10,
     "cctv": 9,
     "tongxin": 9
   }
