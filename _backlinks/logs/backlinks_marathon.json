@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:09:42+08:00",
+  "updated_at": "2026-12-27T04:11:11+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -683,13 +683,22 @@
       "target": "https://www.bluebook-directory.com/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T04:11:11+08:00",
+      "site": "cctv",
+      "key": "probe_bluebook",
+      "name": "BlueBook Directory",
+      "target": "https://www.bluebook-directory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
     "zhiliu": 15,
     "suidao": 15,
     "gaosu": 15,
-    "cctv": 14,
+    "cctv": 15,
     "tongxin": 14
   }
 }
