@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T06:08:49+08:00",
+  "updated_at": "2026-12-27T06:15:41+08:00",
   "last_run": {
-    "at": "2026-12-27T06:08:49+08:00",
+    "at": "2026-12-27T06:15:41+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_qualitylinks",
+        "key": "probe_elitedir",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -233,6 +233,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T06:08:49+08:00"
+    },
+    "probe_elitedir": {
+      "name": "Elite Dir",
+      "target": "https://www.elitedir.com/submit-a-listing.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:15:41+08:00"
     }
   }
 }
