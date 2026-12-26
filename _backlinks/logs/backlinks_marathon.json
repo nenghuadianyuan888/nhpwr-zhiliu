@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:25:31+08:00",
+  "updated_at": "2026-12-27T04:27:16+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -773,13 +773,22 @@
       "target": "http://www.greylinker.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T04:27:16+08:00",
+      "site": "cctv",
+      "key": "probe_greylinker",
+      "name": "Grey Linker",
+      "target": "http://www.greylinker.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 17,
     "suidao": 17,
     "gaosu": 17,
-    "cctv": 16,
+    "cctv": 17,
     "tongxin": 16
   }
 }
