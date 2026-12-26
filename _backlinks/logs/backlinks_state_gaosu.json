@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T03:15:28+08:00",
+  "updated_at": "2026-12-27T03:24:15+08:00",
   "last_run": {
-    "at": "2026-12-27T03:15:28+08:00",
+    "at": "2026-12-27T03:24:15+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_redlinker",
-        "status": "skipped",
-        "detail": "页面含验证码/Cloudflare 防护，跳过"
+        "key": "probe_alivelinks",
+        "status": "failed",
+        "detail": "GET 失败: HTTPConnectionPool(host='www.alivelinks.org', port=80): Read timed out. (read timeout=25)"
       }
     ]
   },
@@ -72,6 +72,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T03:15:28+08:00"
+    },
+    "probe_alivelinks": {
+      "name": "Alive Links",
+      "target": "http://www.alivelinks.org/submit.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPConnectionPool(host='www.alivelinks.org', port=80): Read timed out. (read timeout=25)",
+      "at": "2026-12-27T03:24:15+08:00"
     }
   }
 }
