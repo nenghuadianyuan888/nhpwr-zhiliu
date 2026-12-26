@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:09:57+08:00",
+  "updated_at": "2026-12-27T05:11:25+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1043,13 +1043,22 @@
       "target": "https://www.ultimatedir.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T05:11:25+08:00",
+      "site": "cctv",
+      "key": "probe_ultimatedir",
+      "name": "Ultimate Dir",
+      "target": "https://www.ultimatedir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 23,
     "suidao": 23,
     "gaosu": 23,
-    "cctv": 22,
+    "cctv": 23,
     "tongxin": 22
   }
 }
