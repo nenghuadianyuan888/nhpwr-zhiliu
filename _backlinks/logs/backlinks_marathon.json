@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:15:37+08:00",
+  "updated_at": "2026-12-27T04:17:06+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -719,12 +719,21 @@
       "target": "https://www.sitepromotiondirectory.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T04:17:06+08:00",
+      "site": "gaosu",
+      "key": "probe_sitepromotion",
+      "name": "SitePromotionDirectory",
+      "target": "https://www.sitepromotiondirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 16,
     "suidao": 16,
-    "gaosu": 15,
+    "gaosu": 16,
     "cctv": 15,
     "tongxin": 15
   }
