@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:39:23+08:00",
+  "updated_at": "2026-12-27T04:40:50+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -854,12 +854,21 @@
       "target": "http://www.targetlink.biz/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T04:40:50+08:00",
+      "site": "gaosu",
+      "key": "probe_targetlink",
+      "name": "Target Link",
+      "target": "http://www.targetlink.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
     "zhiliu": 19,
     "suidao": 19,
-    "gaosu": 18,
+    "gaosu": 19,
     "cctv": 18,
     "tongxin": 18
   }
