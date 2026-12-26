@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:02:39+08:00",
+  "updated_at": "2026-12-27T05:04:06+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -998,13 +998,22 @@
       "target": "https://www.directory9.biz/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T05:04:06+08:00",
+      "site": "cctv",
+      "key": "probe_directory9",
+      "name": "Directory 9",
+      "target": "https://www.directory9.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
     "zhiliu": 22,
     "suidao": 22,
     "gaosu": 22,
-    "cctv": 21,
+    "cctv": 22,
     "tongxin": 21
   }
 }
