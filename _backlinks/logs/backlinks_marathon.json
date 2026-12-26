@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:43:47+08:00",
+  "updated_at": "2026-12-27T06:45:00+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1645,5 +1645,43 @@
     "gaosu": 36,
     "cctv": 36,
     "tongxin": 35
-  }
+  },
+  "summary": {
+    "zhiliu": {
+      "attempted": 36,
+      "published": 1,
+      "submitted": 1,
+      "skipped": 29,
+      "failed": 5
+    },
+    "suidao": {
+      "attempted": 36,
+      "published": 1,
+      "submitted": 1,
+      "skipped": 29,
+      "failed": 5
+    },
+    "gaosu": {
+      "attempted": 36,
+      "published": 1,
+      "submitted": 1,
+      "skipped": 30,
+      "failed": 4
+    },
+    "cctv": {
+      "attempted": 36,
+      "published": 1,
+      "submitted": 1,
+      "skipped": 31,
+      "failed": 3
+    },
+    "tongxin": {
+      "attempted": 35,
+      "published": 1,
+      "submitted": 0,
+      "skipped": 27,
+      "failed": 7
+    }
+  },
+  "finished_at": "2026-12-27T06:45:00+08:00"
 }
