@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:01:56+08:00",
+  "updated_at": "2026-12-27T06:03:19+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1358,13 +1358,22 @@
       "target": "https://www.ilinkdirectory.com/submit.html",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T06:03:19+08:00",
+      "site": "cctv",
+      "key": "probe_ilink",
+      "name": "iLink Directory",
+      "target": "https://www.ilinkdirectory.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 30,
     "suidao": 30,
     "gaosu": 30,
-    "cctv": 29,
+    "cctv": 30,
     "tongxin": 29
   }
 }
