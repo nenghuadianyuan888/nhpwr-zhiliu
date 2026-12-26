@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T05:43:54+08:00",
+  "updated_at": "2026-12-27T05:50:50+08:00",
   "last_run": {
-    "at": "2026-12-27T05:43:54+08:00",
+    "at": "2026-12-27T05:50:50+08:00",
     "processed": [
       {
         "site": "tongxin",
-        "key": "probe_yellowlinker",
-        "status": "failed",
-        "detail": "GET 失败: HTTPConnectionPool(host='www.yellowlinker.com', port=80): Max retries exceeded with url: /submit.php (Caused by ConnectTimeoutError(<HTTPConnection(host"
+        "key": "probe_redditdirectory",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ]
   },
@@ -205,6 +205,13 @@
       "status": "failed",
       "detail": "GET 失败: HTTPConnectionPool(host='www.yellowlinker.com', port=80): Max retries exceeded with url: /submit.php (Caused by ConnectTimeoutError(<HTTPConnection(host='www.yellowlinker.com', por",
       "at": "2026-12-27T05:43:54+08:00"
+    },
+    "probe_redditdirectory": {
+      "name": "Reddit Directory",
+      "target": "https://www.reddit-directory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:50:50+08:00"
     }
   }
 }

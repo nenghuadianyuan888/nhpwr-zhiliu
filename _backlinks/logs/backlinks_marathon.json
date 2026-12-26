@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:49:27+08:00",
+  "updated_at": "2026-12-27T05:50:50+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1277,6 +1277,15 @@
       "target": "https://www.reddit-directory.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T05:50:50+08:00",
+      "site": "tongxin",
+      "key": "probe_redditdirectory",
+      "name": "Reddit Directory",
+      "target": "https://www.reddit-directory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
@@ -1284,6 +1293,6 @@
     "suidao": 28,
     "gaosu": 28,
     "cctv": 28,
-    "tongxin": 27
+    "tongxin": 28
   }
 }
