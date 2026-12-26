@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:41:31+08:00",
+  "updated_at": "2026-12-27T03:43:00+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -512,6 +512,15 @@
       "target": "https://www.poordirectory.com/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T03:43:00+08:00",
+      "site": "tongxin",
+      "key": "probe_poordirectory",
+      "name": "Poor Directory",
+      "target": "https://www.poordirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
@@ -519,6 +528,6 @@
     "suidao": 11,
     "gaosu": 11,
     "cctv": 11,
-    "tongxin": 10
+    "tongxin": 11
   }
 }
