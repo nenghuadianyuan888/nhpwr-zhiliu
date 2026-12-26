@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T06:01:56+08:00",
+  "updated_at": "2026-12-27T06:08:49+08:00",
   "last_run": {
-    "at": "2026-12-27T06:01:56+08:00",
+    "at": "2026-12-27T06:08:49+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_ilink",
+        "key": "probe_qualitylinks",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -226,6 +226,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T06:01:56+08:00"
+    },
+    "probe_qualitylinks": {
+      "name": "Quality Links Dir",
+      "target": "https://www.qualitylinksdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:08:49+08:00"
     }
   }
 }
