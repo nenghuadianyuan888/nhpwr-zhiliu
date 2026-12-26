@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T05:21:34+08:00",
+  "updated_at": "2026-12-27T05:28:47+08:00",
   "last_run": {
-    "at": "2026-12-27T05:21:34+08:00",
+    "at": "2026-12-27T05:28:47+08:00",
     "processed": [
       {
         "site": "zhiliu",
-        "key": "probe_trafficdirectory",
+        "key": "probe_familydir",
         "status": "skipped",
-        "detail": "未发现含 URL 字段的免登录表单"
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ]
   },
@@ -191,6 +191,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T05:21:34+08:00"
+    },
+    "probe_familydir": {
+      "name": "Family Dir",
+      "target": "https://www.familydir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:28:47+08:00"
     }
   }
 }
