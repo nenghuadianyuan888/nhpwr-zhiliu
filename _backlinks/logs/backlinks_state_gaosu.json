@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T05:09:57+08:00",
+  "updated_at": "2026-12-27T05:17:14+08:00",
   "last_run": {
-    "at": "2026-12-27T05:09:57+08:00",
+    "at": "2026-12-27T05:17:14+08:00",
     "processed": [
       {
         "site": "gaosu",
-        "key": "probe_ultimatedir",
+        "key": "probe_prolink",
         "status": "skipped",
-        "detail": "页面含验证码/Cloudflare 防护，跳过"
+        "detail": "未发现含 URL 字段的免登录表单"
       }
     ]
   },
@@ -177,6 +177,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T05:09:57+08:00"
+    },
+    "probe_prolink": {
+      "name": "Pro Link Directory",
+      "target": "https://www.prolinkdirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T05:17:14+08:00"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:15:47+08:00",
+  "updated_at": "2026-12-27T05:17:14+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1079,12 +1079,21 @@
       "target": "https://www.prolinkdirectory.com/submit.php",
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单"
+    },
+    {
+      "at": "2026-12-27T05:17:14+08:00",
+      "site": "gaosu",
+      "key": "probe_prolink",
+      "name": "Pro Link Directory",
+      "target": "https://www.prolinkdirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
     "zhiliu": 24,
     "suidao": 24,
-    "gaosu": 23,
+    "gaosu": 24,
     "cctv": 23,
     "tongxin": 23
   }
