@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T03:59:21+08:00",
+  "updated_at": "2026-12-27T04:06:45+08:00",
   "last_run": {
-    "at": "2026-12-27T03:59:21+08:00",
+    "at": "2026-12-27T04:06:45+08:00",
     "processed": [
       {
         "site": "zhiliu",
-        "key": "probe_sublimelink",
+        "key": "probe_bluebook",
         "status": "skipped",
         "detail": "未发现含 URL 字段的免登录表单"
       }
@@ -114,6 +114,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T03:59:21+08:00"
+    },
+    "probe_bluebook": {
+      "name": "BlueBook Directory",
+      "target": "https://www.bluebook-directory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:06:45+08:00"
     }
   }
 }
