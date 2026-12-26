@@ -91,9 +91,6 @@ def main():
     if live_status != 200 or live_body.strip() != index_key:
         msg = f"SKIP search submit: {key_url} not live yet (HTTP {live_status})"
         print(msg)
-        state["last_attempt"] = now_iso()
-        state["last_skip"] = msg
-        json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return 0
 
     result = {"at": now_iso(), "site": key, "host": host, "url_count": len(urls)}
