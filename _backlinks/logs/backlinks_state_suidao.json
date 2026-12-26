@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T06:14:19+08:00",
+  "updated_at": "2026-12-27T06:21:11+08:00",
   "last_run": {
-    "at": "2026-12-27T06:14:19+08:00",
+    "at": "2026-12-27T06:21:11+08:00",
     "processed": [
       {
         "site": "suidao",
-        "key": "probe_elitedir",
+        "key": "probe_ayroo",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -240,6 +240,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T06:14:19+08:00"
+    },
+    "probe_ayroo": {
+      "name": "Ayroo",
+      "target": "https://www.ayroo.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:21:11+08:00"
     }
   }
 }
