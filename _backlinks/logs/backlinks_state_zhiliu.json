@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T06:26:40+08:00",
+  "updated_at": "2026-12-27T06:33:24+08:00",
   "last_run": {
-    "at": "2026-12-27T06:26:40+08:00",
+    "at": "2026-12-27T06:33:24+08:00",
     "processed": [
       {
         "site": "zhiliu",
-        "key": "probe_acedir",
+        "key": "probe_primeLinks",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -254,6 +254,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T06:26:40+08:00"
+    },
+    "probe_primeLinks": {
+      "name": "Prime Links Directory",
+      "target": "https://www.primelinksdirectory.com/submit-a-link.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:33:24+08:00"
     }
   }
 }
