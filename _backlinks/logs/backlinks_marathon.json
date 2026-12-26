@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:31:33+08:00",
+  "updated_at": "2026-12-27T02:33:07+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -128,12 +128,23 @@
       "http": 422,
       "url": "https://www.go-findyou.de/eintrag-einreichen",
       "detail": "未识别到成功提示: Website eintragen | Go-FindYou.de go- findyou .de Das Webverzeichnis für Deutschland Kategorien Alle Kategorien Die vollständige Übersicht mit allen Unterkategorien → Hauptkategorien Auskunft Auskünfte, Verzeichnisse und"
+    },
+    {
+      "at": "2026-12-27T02:33:07+08:00",
+      "site": "gaosu",
+      "key": "go-findyou",
+      "name": "Go-FindYou.de",
+      "target": "https://www.go-findyou.de/eintrag-einreichen",
+      "status": "failed",
+      "http": 422,
+      "url": "https://www.go-findyou.de/eintrag-einreichen",
+      "detail": "未识别到成功提示: Website eintragen | Go-FindYou.de go- findyou .de Das Webverzeichnis für Deutschland Kategorien Alle Kategorien Die vollständige Übersicht mit allen Unterkategorien → Hauptkategorien Auskunft Auskünfte, Verzeichnisse und"
     }
   ],
   "counts": {
     "zhiliu": 3,
     "suidao": 3,
-    "gaosu": 2,
+    "gaosu": 3,
     "cctv": 2,
     "tongxin": 2
   }
