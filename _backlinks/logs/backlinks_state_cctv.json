@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T03:16:59+08:00",
+  "updated_at": "2026-12-27T03:26:08+08:00",
   "last_run": {
-    "at": "2026-12-27T03:16:59+08:00",
+    "at": "2026-12-27T03:26:08+08:00",
     "processed": [
       {
         "site": "cctv",
-        "key": "probe_redlinker",
+        "key": "probe_alivelinks",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -72,6 +72,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T03:16:59+08:00"
+    },
+    "probe_alivelinks": {
+      "name": "Alive Links",
+      "target": "http://www.alivelinks.org/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T03:26:08+08:00"
     }
   }
 }
