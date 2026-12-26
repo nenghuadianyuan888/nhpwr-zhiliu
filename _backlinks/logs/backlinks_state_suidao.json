@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T05:53:37+08:00",
+  "updated_at": "2026-12-27T06:00:33+08:00",
   "last_run": {
-    "at": "2026-12-27T05:53:37+08:00",
+    "at": "2026-12-27T06:00:33+08:00",
     "processed": [
       {
         "site": "suidao",
-        "key": "probe_activewebdir",
+        "key": "probe_ilink",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -219,6 +219,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T05:53:37+08:00"
+    },
+    "probe_ilink": {
+      "name": "iLink Directory",
+      "target": "https://www.ilinkdirectory.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:00:33+08:00"
     }
   }
 }
