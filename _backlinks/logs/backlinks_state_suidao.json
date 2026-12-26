@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T05:01:11+08:00",
+  "updated_at": "2026-12-27T05:08:30+08:00",
   "last_run": {
-    "at": "2026-12-27T05:01:11+08:00",
+    "at": "2026-12-27T05:08:30+08:00",
     "processed": [
       {
         "site": "suidao",
-        "key": "probe_directory9",
+        "key": "probe_ultimatedir",
         "status": "skipped",
-        "detail": "未发现含 URL 字段的免登录表单"
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ]
   },
@@ -170,6 +170,13 @@
       "status": "skipped",
       "detail": "未发现含 URL 字段的免登录表单",
       "at": "2026-12-27T05:01:11+08:00"
+    },
+    "probe_ultimatedir": {
+      "name": "Ultimate Dir",
+      "target": "https://www.ultimatedir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:08:30+08:00"
     }
   }
 }
