@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:31:40+08:00",
+  "updated_at": "2026-12-27T05:33:08+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1178,13 +1178,22 @@
       "target": "https://www.familydir.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T05:33:08+08:00",
+      "site": "cctv",
+      "key": "probe_familydir",
+      "name": "Family Dir",
+      "target": "https://www.familydir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 26,
     "suidao": 26,
     "gaosu": 26,
-    "cctv": 25,
+    "cctv": 26,
     "tongxin": 25
   }
 }
