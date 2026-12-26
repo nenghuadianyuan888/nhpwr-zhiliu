@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:15:59+08:00",
+  "updated_at": "2026-12-27T02:17:33+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -23,12 +23,23 @@
       "url": "https://telegra.ph/Nenghua-Tunnel-Remote-Power-Selection-Notes-12-26",
       "http": 200,
       "detail": "Telegraph 文章已上线，正文含官网链接"
+    },
+    {
+      "at": "2026-12-27T02:17:33+08:00",
+      "site": "gaosu",
+      "key": "telegraph",
+      "name": "Telegraph",
+      "target": "https://telegra.ph/",
+      "status": "published",
+      "url": "https://telegra.ph/Nenghua-Highway-Remote-Power-Selection-Notes-12-26",
+      "http": 200,
+      "detail": "Telegraph 文章已上线，正文含官网链接"
     }
   ],
   "counts": {
     "zhiliu": 1,
     "suidao": 1,
-    "gaosu": 0,
+    "gaosu": 1,
     "cctv": 0,
     "tongxin": 0
   }
