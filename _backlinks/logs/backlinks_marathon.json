@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:12:53+08:00",
+  "updated_at": "2026-12-27T05:14:20+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1061,10 +1061,19 @@
       "target": "https://www.ultimatedir.com/submit.php",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T05:14:20+08:00",
+      "site": "zhiliu",
+      "key": "probe_prolink",
+      "name": "Pro Link Directory",
+      "target": "https://www.prolinkdirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单"
     }
   ],
   "counts": {
-    "zhiliu": 23,
+    "zhiliu": 24,
     "suidao": 23,
     "gaosu": 23,
     "cctv": 23,
