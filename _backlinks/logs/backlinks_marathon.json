@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:21:11+08:00",
+  "updated_at": "2026-12-27T06:22:33+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -1484,12 +1484,21 @@
       "target": "https://www.ayroo.com/submit-a-listing/",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T06:22:33+08:00",
+      "site": "gaosu",
+      "key": "probe_ayroo",
+      "name": "Ayroo",
+      "target": "https://www.ayroo.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
   ],
   "counts": {
     "zhiliu": 33,
     "suidao": 33,
-    "gaosu": 32,
+    "gaosu": 33,
     "cctv": 32,
     "tongxin": 32
   }
