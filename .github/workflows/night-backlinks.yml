@@ -1,0 +1,51 @@
+name: night-backlinks-marathon
+
+# 五站夜间外链马拉松：GitHub Actions 服务器执行，不依赖本机/云电脑/豆包。
+# 按队列逐个尝试免登录内容平台与目录站；每完成一次立即提交状态回 main。
+on:
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "北京时间结束时间（ISO8601）"
+        required: false
+        default: "2026-12-27T06:45:00+08:00"
+  push:
+    paths:
+      - ".github/workflows/night-backlinks.yml"
+      - "_backlinks/trigger"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhpwr-five-sites-night-backlinks
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  marathon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install --quiet requests beautifulsoup4
+
+      - name: Run overnight backlink marathon across five sites
+        env:
+          END_AT: ${{ github.event.inputs.end || '2026-12-27T06:45:00+08:00' }}
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          python3 _backlinks/backlinks_marathon.py --end "$END_AT" --git-sync
