@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T05:33:08+08:00",
+  "updated_at": "2026-12-27T05:42:06+08:00",
   "last_run": {
-    "at": "2026-12-27T05:33:08+08:00",
+    "at": "2026-12-27T05:42:06+08:00",
     "processed": [
       {
         "site": "cctv",
-        "key": "probe_familydir",
+        "key": "probe_yellowlinker",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
@@ -198,6 +198,13 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T05:33:08+08:00"
+    },
+    "probe_yellowlinker": {
+      "name": "Yellow Linker",
+      "target": "http://www.yellowlinker.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:42:06+08:00"
     }
   }
 }
