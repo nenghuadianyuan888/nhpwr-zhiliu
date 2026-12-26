@@ -27,6 +27,22 @@ def today_bj():
     return datetime.datetime.now(BJ).date().isoformat()
 
 
+def check_live(url, timeout=12):
+    """上线前检查：站点必须能正常返回 IndexNow 密钥文件，否则跳过推送，避免把未解析域名提交给搜索引擎。"""
+    req = urllib.request.Request(url, method="GET", headers={
+        "Cache-Control": "no-cache",
+        "User-Agent": "NH-POWER-IndexNow/1.0 (+https://www.nhpwr.com/)",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = (r.read(120) or b"").decode("utf-8", "ignore").strip()
+            return r.status, body
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception as e:
+        return 0, str(e)[:120]
+
+
 def post_json(url, payload, timeout=20):
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(url, data=data, method="POST", headers={
@@ -76,8 +92,25 @@ def main():
         print("DRY-RUN", host, index_key, urls[:3], "…", len(urls))
         print("PUBLISHED=" + " ".join(urls))
     else:
+        key_url = f"{base_url}/{index_key}.txt"
+        live_status, live_body = check_live(key_url)
+        if live_status != 200 or live_body != index_key:
+            msg = f"SKIP IndexNow: {key_url} not live yet (HTTP {live_status}); will not submit URLs."
+            print(msg)
+            record["skipped"] = msg
+            record["key_url"] = key_url
+            record["key_status"] = live_status
+            print("PUBLISHED=")
+            log_path = os.path.join(HERE, f"publish_log_{key}.json")
+            try:
+                log = json.load(open(log_path, encoding="utf-8")) if os.path.exists(log_path) else []
+            except Exception:
+                log = []
+            log.append(record)
+            json.dump(log[-60:], open(log_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            return
         payload = {"host": host, "key": index_key,
-                   "keyLocation": f"{base_url}/{index_key}.txt",
+                   "keyLocation": key_url,
                    "urlList": urls}
         for ep in ENDPOINTS:
             status, body = post_json(ep, payload)
