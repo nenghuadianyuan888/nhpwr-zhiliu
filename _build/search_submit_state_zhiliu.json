@@ -1,13 +1,25 @@
 {
- "full_indexnow_at": "2026-12-27 08:40:51 +0800",
+ "full_indexnow_at": "2026-12-27 09:00:04 +0800",
  "full_indexnow_count": 152,
- "bing_sitemap_ping_at": "2026-12-27 08:55:49 +0800",
- "google_sitemap_ping_at": "2026-12-27 08:55:49 +0800",
+ "bing_sitemap_ping_at": "2026-12-27 09:00:05 +0800",
+ "google_sitemap_ping_at": "2026-12-27 09:00:05 +0800",
  "last_run": {
-  "at": "2026-12-27 08:55:49 +0800",
+  "at": "2026-12-27 09:00:02 +0800",
   "site": "zhiliu",
   "host": "zhiliu.nhpwr.com",
   "url_count": 152,
+  "indexnow_full": [
+   {
+    "endpoint": "https://api.indexnow.org/indexnow",
+    "status": 200,
+    "body": ""
+   },
+   {
+    "endpoint": "https://www.bing.com/indexnow",
+    "status": 200,
+    "body": ""
+   }
+  ],
   "bing_sitemap_ping": [
    {
     "sitemap": "https://zhiliu.nhpwr.com/sitemap.xml",
@@ -21,11 +33,11 @@
   "google_sitemap_ping": [
    {
     "sitemap": "https://zhiliu.nhpwr.com/sitemap.xml",
-    "status": 404
+    "status": 503
    },
    {
     "sitemap": "https://zhiliu.nhpwr.com/sitemap-en.xml",
-    "status": 404
+    "status": 503
    }
   ]
  }
