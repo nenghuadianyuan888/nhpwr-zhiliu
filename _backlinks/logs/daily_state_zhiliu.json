@@ -1,6 +1,6 @@
 {
   "site": "zhiliu",
-  "updated_at": "2026-12-27T12:27:07+08:00",
+  "updated_at": "2026-12-27T12:29:41+08:00",
   "directories": {
     "terralink": {
       "status": "published",
@@ -33,12 +33,22 @@
       "at": "2026-12-27T12:30:00+08:00"
     },
     "telegraph": {
-      "status": "failed",
-      "detail": "createAccount HTTP 503",
-      "at": "2026-12-27T12:27:07+08:00"
+      "status": "published",
+      "url": "https://telegra.ph/远距离供电系统询价要提供哪些参数6项资料清单--Nenghua-DC-Remote-Power-12-27",
+      "detail": "Telegraph 新页面已发布，指向 https://zhiliu.nhpwr.com/news/daily-20261227-10/",
+      "at": "2026-12-27T12:29:41+08:00"
     }
   },
   "telegraph": {
-    "pages": []
+    "pages": [
+      {
+        "date": "2026-12-27",
+        "url": "https://telegra.ph/远距离供电系统询价要提供哪些参数6项资料清单--Nenghua-DC-Remote-Power-12-27",
+        "title": "远距离供电系统：询价要提供哪些参数？6项资料清单 | Nenghua DC Remote Power",
+        "target": "https://zhiliu.nhpwr.com/news/daily-20261227-10/",
+        "at": "2026-12-27T12:29:41+08:00"
+      }
+    ],
+    "access_token": "aea69a9ed7ebed92bcdf8b92272b26a9e8bc892b735970ebdfe7d3c67431"
   }
 }
