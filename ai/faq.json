@@ -5,11 +5,11 @@
   "zh": [
    {
     "q": "直流远供能供多远？",
-    "a": "与电缆截面、负载电流和允许压降有关。300–400 V 方案通常覆盖 3–20 km；更远距离需提高送出电压或分回路计算。"
+    "a": "与电缆截面、负载电流和允许压降有关。400–1500 V 方案通常覆盖 3–20 km；更远距离需提高送出电压或分回路计算。"
    },
    {
     "q": "直流远供会不会不安全？",
-    "a": "线路为直流 300–400 V，按规范做绝缘监测、接地与两级 SPD，并设置明显警示标识；设计、安装与验收按相关电气规范执行。"
+    "a": "线路为直流 400–1500 V，按规范做绝缘监测、接地与两级 SPD，并设置明显警示标识；设计、安装与验收按相关电气规范执行。"
    },
    {
     "q": "应该选多大的局端功率？",
@@ -23,11 +23,11 @@
   "en": [
    {
     "q": "How far can DC remote power reach?",
-    "a": "It depends on cable size, load current and allowed voltage drop. A 300–400 V system typically covers 3–20 km; longer spans need higher transmission voltage or separate circuits."
+    "a": "It depends on cable size, load current and allowed voltage drop. A 400–1500 V system typically covers 3–20 km; longer spans need higher transmission voltage or separate circuits."
    },
    {
     "q": "Is DC remote power safe?",
-    "a": "The line runs at 300–400 V DC with insulation monitoring, earthing, two-stage SPD and clear warning labels. Design and installation follow applicable electrical codes."
+    "a": "The line runs at 400–1500 V DC with insulation monitoring, earthing, two-stage SPD and clear warning labels. Design and installation follow applicable electrical codes."
    },
    {
     "q": "How much head-end power do I need?",

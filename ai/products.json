@@ -24,7 +24,7 @@
     },
     {
      "name": "输出制式",
-     "value": "DC 300–400 V 可调"
+     "value": "DC 400–1500 V 可调"
     },
     {
      "name": "额定功率",
@@ -74,7 +74,7 @@
     },
     {
      "name": "Output",
-     "value": "DC 300–400 V adjustable"
+     "value": "DC 400–1500 V adjustable"
     },
     {
      "name": "Rated power",
@@ -118,7 +118,7 @@
      "model": "ZGY-SG-10",
      "power": "10 kW",
      "input": "AC 380 V",
-     "output": "DC 300–400 V",
+     "output": "DC 400–1500 V",
      "distance": "≤8 km",
      "protection": "IP21 室内",
      "application": "小型站点、短距离"
@@ -127,7 +127,7 @@
      "model": "ZGY-SG-20",
      "power": "20 kW",
      "input": "AC 380 V",
-     "output": "DC 300–400 V",
+     "output": "DC 400–1500 V",
      "distance": "≤12 km",
      "protection": "IP21 室内",
      "application": "道路监控、通信基站"
@@ -136,7 +136,7 @@
      "model": "ZGY-SG-30",
      "power": "30 kW",
      "input": "AC 380 V",
-     "output": "DC 300–400 V",
+     "output": "DC 400–1500 V",
      "distance": "≤15 km",
      "protection": "IP21 室内",
      "application": "ETC 门架、隧道"
@@ -145,7 +145,7 @@
      "model": "ZGY-SG-40",
      "power": "40 kW",
      "input": "AC 380 V",
-     "output": "DC 300–400 V",
+     "output": "DC 400–1500 V",
      "distance": "≤18 km",
      "protection": "IP21 室内",
      "application": "多负载集中远供"
@@ -154,7 +154,7 @@
      "model": "ZGY-SG-50",
      "power": "50 kW",
      "input": "AC 380 V",
-     "output": "DC 300–400 V",
+     "output": "DC 400–1500 V",
      "distance": "≤20 km",
      "protection": "IP21 室内",
      "application": "大型园区、港口"
@@ -163,7 +163,7 @@
      "model": "ZGY-SG-60",
      "power": "60 kW",
      "input": "AC 380 V",
-     "output": "DC 300–400 V",
+     "output": "DC 400–1500 V",
      "distance": "≤20 km",
      "protection": "IP21 室内",
      "application": "多路并联、扩容项目"
@@ -688,7 +688,7 @@
    "specs": [
     {
      "name": "输入制式",
-     "value": "远供直流母线，DC 200–400 V"
+     "value": "远供直流母线，DC 400–1500 V"
     },
     {
      "name": "输入范围",
@@ -738,7 +738,7 @@
    "specs_en": [
     {
      "name": "Input",
-     "value": "Remote DC bus, DC 200–400 V"
+     "value": "Remote DC bus, DC 400–1500 V"
     },
     {
      "name": "Input range",
@@ -789,7 +789,7 @@
     {
      "model": "ZGY-ATS-5",
      "power": "5 kVA",
-     "input": "DC 200–400 V",
+     "input": "DC 400–1500 V",
      "output": "AC 220 V / DC 48 V",
      "distance": "—",
      "protection": "IP54 室内",
@@ -798,7 +798,7 @@
     {
      "model": "ZGY-ATS-10",
      "power": "10 kVA",
-     "input": "DC 200–400 V",
+     "input": "DC 400–1500 V",
      "output": "AC 220 V / DC 48 V",
      "distance": "—",
      "protection": "IP54 室内",
@@ -807,7 +807,7 @@
     {
      "model": "ZGY-ATS-15",
      "power": "15 kVA",
-     "input": "DC 200–400 V",
+     "input": "DC 400–1500 V",
      "output": "AC 220 V / DC 48 V",
      "distance": "—",
      "protection": "IP54 室内",
@@ -816,7 +816,7 @@
     {
      "model": "ZGY-ATS-20",
      "power": "20 kVA",
-     "input": "DC 200–400 V",
+     "input": "DC 400–1500 V",
      "output": "AC 220 V / DC 48 V",
      "distance": "—",
      "protection": "IP54 室内",
@@ -825,7 +825,7 @@
     {
      "model": "ZGY-ATS-30",
      "power": "30 kVA",
-     "input": "DC 200–400 V",
+     "input": "DC 400–1500 V",
      "output": "AC 220 V / DC 48 V",
      "distance": "—",
      "protection": "IP54 室内",
@@ -834,7 +834,7 @@
     {
      "model": "ZGY-ATS-30S",
      "power": "30 kVA",
-     "input": "DC 200–400 V",
+     "input": "DC 400–1500 V",
      "output": "AC 220 V / DC 48 V",
      "distance": "—",
      "protection": "IP55 户外",
@@ -851,12 +851,12 @@
    "url": "https://zhiliu.nhpwr.com/en/products/terminal/remote-terminal.html/",
    "url_zh": "https://zhiliu.nhpwr.com/products/terminal/remote-terminal.html",
    "image": "https://zhiliu.nhpwr.com/assets/img/cut/remote-terminal.png",
-   "tagline": "把 300–400 V 远供母线降压为 48 V/220 V，就近供给末端设备",
-   "tagline_en": "Steps the 300–400 V DC feeder down to 48 V or 220 V next to the load.",
+   "tagline": "把 400–1500 V 远供母线降压为 48 V/220 V，就近供给末端设备",
+   "tagline_en": "Steps the 400–1500 V DC feeder down to 48 V or 220 V next to the load.",
    "specs": [
     {
      "name": "输入制式",
-     "value": "DC 300–400 V（远供母线）"
+     "value": "DC 400–1500 V（远供母线）"
     },
     {
      "name": "输入范围",
@@ -906,7 +906,7 @@
    "specs_en": [
     {
      "name": "Input",
-     "value": "DC 300–400 V (feeder bus)"
+     "value": "DC 400–1500 V (feeder bus)"
     },
     {
      "name": "Input range",
@@ -957,7 +957,7 @@
     {
      "model": "ZGY-RT-1",
      "power": "1 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V",
      "distance": "≤20 km",
      "protection": "IP65 壁挂",
@@ -966,7 +966,7 @@
     {
      "model": "ZGY-RT-3",
      "power": "3 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "≤20 km",
      "protection": "IP65 壁挂",
@@ -975,7 +975,7 @@
     {
      "model": "ZGY-RT-5",
      "power": "5 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "≤20 km",
      "protection": "IP65 壁挂/落地",
@@ -984,7 +984,7 @@
     {
      "model": "ZGY-RT-8",
      "power": "8 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "≤20 km",
      "protection": "IP65 落地",
@@ -993,7 +993,7 @@
     {
      "model": "ZGY-RT-10",
      "power": "10 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "≤20 km",
      "protection": "IP65 落地",
@@ -1002,7 +1002,7 @@
     {
      "model": "ZGY-RT-10S",
      "power": "10 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "≤20 km",
      "protection": "IP66 不锈钢",
@@ -1028,7 +1028,7 @@
     },
     {
      "name": "输入制式",
-     "value": "AC 220/380 V ±15%，50 Hz；可选 DC 300–400 V"
+     "value": "AC 220/380 V ±15%，50 Hz；可选 DC 400–1500 V"
     },
     {
      "name": "输出制式",
@@ -1078,7 +1078,7 @@
     },
     {
      "name": "Input",
-     "value": "AC 220/380 V ±15%, 50 Hz; optional DC 300–400 V"
+     "value": "AC 220/380 V ±15%, 50 Hz; optional DC 400–1500 V"
     },
     {
      "name": "Output",
@@ -1196,7 +1196,7 @@
     },
     {
      "name": "输入制式",
-     "value": "DC 300–400 V；可选 AC 220 V"
+     "value": "DC 400–1500 V；可选 AC 220 V"
     },
     {
      "name": "输出制式",
@@ -1246,7 +1246,7 @@
     },
     {
      "name": "Input",
-     "value": "DC 300–400 V; optional AC 220 V"
+     "value": "DC 400–1500 V; optional AC 220 V"
     },
     {
      "name": "Output",
@@ -1293,7 +1293,7 @@
     {
      "model": "ZGY-OI-3",
      "power": "3 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V",
      "distance": "—",
      "protection": "IP65 壁挂/落地",
@@ -1302,7 +1302,7 @@
     {
      "model": "ZGY-OI-5",
      "power": "5 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V",
      "distance": "—",
      "protection": "IP65 壁挂/落地",
@@ -1311,7 +1311,7 @@
     {
      "model": "ZGY-OI-8",
      "power": "8 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "—",
      "protection": "IP65 落地",
@@ -1320,7 +1320,7 @@
     {
      "model": "ZGY-OI-10",
      "power": "10 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "—",
      "protection": "IP65 落地",
@@ -1329,7 +1329,7 @@
     {
      "model": "ZGY-OI-15",
      "power": "15 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "—",
      "protection": "IP65 落地",
@@ -1338,7 +1338,7 @@
     {
      "model": "ZGY-OI-15S",
      "power": "15 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / AC 220 V",
      "distance": "—",
      "protection": "IP66 不锈钢",
@@ -1528,7 +1528,7 @@
    "specs": [
     {
      "name": "输入制式",
-     "value": "DC 300–400 V（远供母线）"
+     "value": "DC 400–1500 V（远供母线）"
     },
     {
      "name": "输入范围",
@@ -1578,7 +1578,7 @@
    "specs_en": [
     {
      "name": "Input",
-     "value": "DC 300–400 V (feeder bus)"
+     "value": "DC 400–1500 V (feeder bus)"
     },
     {
      "name": "Input range",
@@ -1629,7 +1629,7 @@
     {
      "model": "ZGY-M-5",
      "power": "5 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 100 A",
      "distance": "≤20 km",
      "protection": "IP67 抱杆/挂墙",
@@ -1638,7 +1638,7 @@
     {
      "model": "ZGY-M-8",
      "power": "8 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 160 A",
      "distance": "≤20 km",
      "protection": "IP67 抱杆/挂墙",
@@ -1647,7 +1647,7 @@
     {
      "model": "ZGY-M-10",
      "power": "10 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 200 A",
      "distance": "≤20 km",
      "protection": "IP67 抱杆/挂墙",
@@ -1656,7 +1656,7 @@
     {
      "model": "ZGY-M-10S",
      "power": "10 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 200 A",
      "distance": "≤20 km",
      "protection": "IP67 不锈钢壳",
@@ -1665,7 +1665,7 @@
     {
      "model": "ZGY-M-10H",
      "power": "10 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 200 A",
      "distance": "≤20 km",
      "protection": "IP67 加强散热",
@@ -1674,7 +1674,7 @@
     {
      "model": "ZGY-M-10D",
      "power": "10 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 200 A",
      "distance": "≤20 km",
      "protection": "IP67 双路输出",
@@ -1696,7 +1696,7 @@
    "specs": [
     {
      "name": "输入制式",
-     "value": "DC 300–400 V（远供母线）"
+     "value": "DC 400–1500 V（远供母线）"
     },
     {
      "name": "输入范围",
@@ -1746,7 +1746,7 @@
    "specs_en": [
     {
      "name": "Input",
-     "value": "DC 300–400 V (feeder bus)"
+     "value": "DC 400–1500 V (feeder bus)"
     },
     {
      "name": "Input range",
@@ -1797,7 +1797,7 @@
     {
      "model": "ZGY-ML-3",
      "power": "3 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 60 A",
      "distance": "≤20 km",
      "protection": "IP66 抱杆/挂墙",
@@ -1806,7 +1806,7 @@
     {
      "model": "ZGY-ML-5",
      "power": "5 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 100 A",
      "distance": "≤20 km",
      "protection": "IP66 抱杆/挂墙",
@@ -1815,7 +1815,7 @@
     {
      "model": "ZGY-ML-5H",
      "power": "5 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 100 A",
      "distance": "≤20 km",
      "protection": "IP66 加强散热",
@@ -1824,7 +1824,7 @@
     {
      "model": "ZGY-ML-5S",
      "power": "5 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 100 A",
      "distance": "≤20 km",
      "protection": "IP66 防腐",
@@ -1833,7 +1833,7 @@
     {
      "model": "ZGY-ML-5D",
      "power": "5 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 100 A",
      "distance": "≤20 km",
      "protection": "IP66 双路输出",
@@ -1842,7 +1842,7 @@
     {
      "model": "ZGY-ML-8",
      "power": "8 kW",
-     "input": "DC 300–400 V",
+     "input": "DC 400–1500 V",
      "output": "DC 48 V / 160 A",
      "distance": "≤20 km",
      "protection": "IP66 抱杆/挂墙",

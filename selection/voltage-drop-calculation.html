@@ -62,7 +62,7 @@
         <div class="calc-grid">
           <label class="calc-field"><span>最远距离（km）</span><input id="dcDist" type="number" min="0.1" step="0.1" value="8"></label>
           <label class="calc-field"><span>总负载（kW）</span><input id="dcLoad" type="number" min="0.1" step="0.1" value="3"></label>
-          <label class="calc-field"><span>直流母线电压（V）</span><input id="dcVolt" type="number" min="100" step="1" value="350"></label>
+          <label class="calc-field"><span>直流母线电压（V）</span><input id="dcVolt" type="number" min="100" step="1" value="750"></label>
           <label class="calc-field"><span>铜芯电缆截面（mm²）</span><input id="dcSection" type="number" min="1" step="1" value="70"></label>
         </div>
         <div class="calc-actions"><button class="btn btn-primary" id="dcCalcBtn" type="button">立即计算</button><button class="btn btn-ghost" id="dcCalcReset" type="button">恢复示例</button></div>
@@ -105,10 +105,10 @@
   }
   [dist, load, volt, sec].forEach(function(e) { e.addEventListener('input', update); });
   document.getElementById('dcCalcBtn').addEventListener('click', update);
-  document.getElementById('dcCalcReset').addEventListener('click', function() { dist.value = 8; load.value = 3; volt.value = 350; sec.value = 70; update(); });
+  document.getElementById('dcCalcReset').addEventListener('click', function() { dist.value = 8; load.value = 3; volt.value = 750; sec.value = 70; update(); });
   update();
 })();
-</script><section class="section alt"><div class="container"><div class="section-head"><div class="kicker">EXAMPLE</div><h2>算例复核</h2></div><p>按最远 8 km、负载 3 kW、DC 350 V 计算：电流约 9 A；采用 70 mm² 铜芯时压降约 36.0 V（10.3%），末端电压约 314.0 V。</p><div class="link-chips"><a href="../selection/guide.html">五步选型指南</a><a href="../selection/dc-vs-ac.html">直流 vs 交流远供</a><a href="../products/index.html">产品中心</a></div></div></section><section class="cta-band"><div class="container cta-inner"><div class="cta-copy"><h2>需要复核压降与设备配置？</h2><p>把点位表与电缆资料发给我们，工程师复核压降并给出设备清单与报价。</p></div><div class="cta-actions"><a class="btn btn-primary" href="../support/inquiry-checklist.html">提交选型需求</a><a class="btn btn-ghost-light" href="../selection/guide.html">查看选型指南</a></div></div></section>
+</script><section class="section alt"><div class="container"><div class="section-head"><div class="kicker">EXAMPLE</div><h2>算例复核</h2></div><p>按最远 8 km、负载 3 kW、DC 750 V 计算：电流约 4 A；采用 70 mm² 铜芯时压降约 16.0 V（2.1%），末端电压约 734.0 V。</p><div class="link-chips"><a href="../selection/guide.html">五步选型指南</a><a href="../selection/dc-vs-ac.html">直流 vs 交流远供</a><a href="../products/index.html">产品中心</a></div></div></section><section class="cta-band"><div class="container cta-inner"><div class="cta-copy"><h2>需要复核压降与设备配置？</h2><p>把点位表与电缆资料发给我们，工程师复核压降并给出设备清单与报价。</p></div><div class="cta-actions"><a class="btn btn-primary" href="../support/inquiry-checklist.html">提交选型需求</a><a class="btn btn-ghost-light" href="../selection/guide.html">查看选型指南</a></div></div></section>
 </main>
 
 <footer class="site-footer">

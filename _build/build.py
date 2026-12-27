@@ -565,8 +565,9 @@ def main():
     out_root = args.out_root or os.path.dirname(HERE)
     results = []
     for k in keys:
-        out = args.out_root if args.site else os.path.join(out_root, "sites", k)
-        if not out:
+        if args.site:
+            out = args.out_root or out_root
+        else:
             out = os.path.join(out_root, "sites", k)
         r = build_site(k, out)
         results.append(r)

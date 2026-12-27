@@ -56,7 +56,7 @@
  {
   "rel": "products/terminal/intelligent-conversion-cabinet.html",
   "lang": "zh",
-  "title": "终端智能电源转换柜_ZGY-ATS系列_DC300-400V转220V48V-能华",
+  "title": "终端智能电源转换柜_ZGY-ATS系列_DC400-1500V转220V48V-能华",
   "type": ""
  },
  {
@@ -536,7 +536,7 @@
  {
   "rel": "news/b03/",
   "lang": "zh",
-  "title": "直流远供能供多远？300–400V 与 750V 的距离边界_直流远供_能华",
+  "title": "直流远供能供多远？400–1500V 母线距离边界与电压选择_直流远供_能华",
   "type": ""
  },
  {
@@ -572,7 +572,7 @@
  {
   "rel": "news/a07/",
   "lang": "zh",
-  "title": "750V直流远供：750V、800V 直流远供是什么？和 3_直流远供_能华",
+  "title": "750V直流远供：400–1500V 直流远供是什么？典型 _直流远供_能华",
   "type": ""
  },
  {
@@ -614,7 +614,7 @@
  {
   "rel": "en/",
   "lang": "en",
-  "title": "DC Remote Power Systems | 300–400 V Head-End to Terminal | NH POWER",
+  "title": "DC Remote Power Systems | 400–1500 V Head-End to Terminal | NH POWER",
   "type": ""
  },
  {
@@ -854,7 +854,7 @@
  {
   "rel": "en/news/voltage-drop/",
   "lang": "en",
-  "title": "How to calculate voltage drop on a 300–400 V D | NH POWER",
+  "title": "How to calculate voltage drop on a 400–1500 V  | NH POWER",
   "type": ""
  },
  {
