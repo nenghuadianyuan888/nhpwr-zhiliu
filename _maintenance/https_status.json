@@ -1,24 +1,38 @@
 {
  "key": "zhiliu",
  "domain": "zhiliu.nhpwr.com",
- "checked_at": "2026-12-27T12:29:46+08:00",
+ "checked_at": "2026-12-27T12:41:36+08:00",
  "repo": "nenghuadianyuan888/nhpwr-zhiliu",
  "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书；本任务每周巡检并在异常时触发重新签发",
  "actions": [
   {
    "op": "enforce_https",
    "http": 404,
-   "result": null
+   "result": "{'message': 'Not Found', 'documentation_url': 'https://docs.github.com/rest', 'status': '404'}"
   },
   {
-   "op": "request_pages_build_for_cert",
-   "http": 201,
-   "result": "queued"
+   "op": "cert_field_missing",
+   "result": "Pages API 未返回 https_certificate，改为仅凭线上证书到期时间判断"
   }
  ],
  "pages_api_http": 200,
+ "pages_api_keys": [
+  "build_type",
+  "cname",
+  "custom_404",
+  "html_url",
+  "https_enforced",
+  "pending_domain_unverified_at",
+  "protected_domain_state",
+  "public",
+  "source",
+  "status",
+  "url"
+ ],
  "https_enforced": false,
  "cname": "zhiliu.nhpwr.com",
+ "protected_domain_state": null,
+ "pending_domain_unverified_at": null,
  "pages_cert_state": null,
  "pages_cert_expires_at": null,
  "pages_cert_domains": null,
@@ -32,6 +46,14 @@
  "history": [
   {
    "at": "2026-12-27T12:29:46+08:00",
+   "https_enforced": false,
+   "pages_cert_state": null,
+   "pages_cert_expires_at": null,
+   "live_not_after": "2027-03-26T06:10:39Z",
+   "live_days_left": 89
+  },
+  {
+   "at": "2026-12-27T12:41:36+08:00",
    "https_enforced": false,
    "pages_cert_state": null,
    "pages_cert_expires_at": null,
