@@ -1,0 +1,39 @@
+name: Daily backlinks
+
+# 每天自动发布外链：免登录目录站（TerraLink / MeWebLink / ChipJourney / Zearches / DevElif）
+# 提交一次后按站点状态跳过；每日再用 Telegraph 新建一页指向当日新文章（当天文章由 daily-auto 发布）。
+# GitHub Actions 服务器侧执行，不依赖本机/云电脑/豆包。
+on:
+  schedule:
+    - cron: '40 1 * * *'   # 北京时间 09:40，排在每日 08:20 文章发布之后
+  workflow_dispatch:
+  push:
+    paths:
+      - '_backlinks/daily_backlinks.py'
+      - '_backlinks/trigger'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-backlinks-zhiliu
+  cancel-in-progress: false
+
+jobs:
+  backlinks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet requests beautifulsoup4
+
+      - name: Publish daily backlinks
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          python3 _backlinks/daily_backlinks.py --site zhiliu --git-sync

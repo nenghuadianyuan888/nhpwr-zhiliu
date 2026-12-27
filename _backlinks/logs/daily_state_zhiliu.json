@@ -1,0 +1,44 @@
+{
+  "site": "zhiliu",
+  "updated_at": "2026-12-27T12:27:07+08:00",
+  "directories": {
+    "terralink": {
+      "status": "published",
+      "url": "https://rjcwild.xyz/category/machinery-plant",
+      "detail": "TerraLink 已收录，首页 Recently Added 可见站点链接",
+      "at": "2026-12-27T12:30:00+08:00"
+    },
+    "meweblink": {
+      "status": "published",
+      "url": "https://meweblink.com/site/16003-zhiliu-nhpwr-com/",
+      "detail": "MeWebLink 自动审核通过并已收录",
+      "at": "2026-12-27T12:30:00+08:00"
+    },
+    "chipjourney": {
+      "status": "submitted",
+      "url": "https://chipjourney.com/directory/",
+      "detail": "ChipJourney 已收件，等待自动安全检查后收录",
+      "at": "2026-12-27T12:30:00+08:00"
+    },
+    "zearches": {
+      "status": "pending_email_verification",
+      "url": "https://zearches.com/booking.php",
+      "detail": "Zearches 已收件，发布需在 18766446695@163.com 邮箱点验证码/确认链接",
+      "at": "2026-12-27T12:30:00+08:00"
+    },
+    "develif": {
+      "status": "published",
+      "url": "https://develif.com/s/nenghua-power",
+      "detail": "DevElif 仅接受主域 nhpwr.com：已提交主域并 PUBLISHED；五个子域不适用",
+      "at": "2026-12-27T12:30:00+08:00"
+    },
+    "telegraph": {
+      "status": "failed",
+      "detail": "createAccount HTTP 503",
+      "at": "2026-12-27T12:27:07+08:00"
+    }
+  },
+  "telegraph": {
+    "pages": []
+  }
+}
