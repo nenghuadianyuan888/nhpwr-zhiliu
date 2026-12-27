@@ -103,15 +103,19 @@ def main():
         status["pages_api_http"] = code
         if code == 200:
             cert = pg.get("https_certificate") or {}
+            status["pages_api_keys"] = sorted(pg.keys())
             status["https_enforced"] = pg.get("https_enforced")
             status["cname"] = pg.get("cname")
+            status["protected_domain_state"] = pg.get("protected_domain_state")
+            status["pending_domain_unverified_at"] = pg.get("pending_domain_unverified_at")
             status["pages_cert_state"] = cert.get("state")
             status["pages_cert_expires_at"] = cert.get("expires_at")
             status["pages_cert_domains"] = cert.get("domains")
             # 1) 未强制 HTTPS -> 打开
             if pg.get("https_enforced") is not True:
                 c2, r2 = api("PATCH", f"/repos/{repo}/pages", token, {"https_enforced": True})
-                status["actions"].append({"op": "enforce_https", "http": c2, "result": r2.get("https_enforced") if isinstance(r2, dict) else None})
+                status["actions"].append({"op": "enforce_https", "http": c2,
+                                          "result": (r2.get("https_enforced") if c2 == 200 else str(r2)[:200])})
                 if c2 == 200:
                     status["https_enforced"] = r2.get("https_enforced", True)
             # 2) 证书未 approved 或 30 天内到期 -> 触发重新构建以重新签发
@@ -123,10 +127,13 @@ def main():
                     near = (dt - datetime.datetime.now(TZ).date()).days <= 30
                 except Exception:
                     pass
-            if cert.get("state") != "approved" or near:
+            # 只有 API 明确给出证书对象且状态异常时才触发重建，避免证书字段缺失时每周空跑
+            if cert and (cert.get("state") != "approved" or near):
                 c3, r3 = api("POST", f"/repos/{repo}/pages/builds", token, {})
                 status["actions"].append({"op": "request_pages_build_for_cert", "http": c3,
                                           "result": (r3.get("status") if isinstance(r3, dict) else str(r3)[:120])})
+            elif not cert:
+                status["actions"].append({"op": "cert_field_missing", "result": "Pages API 未返回 https_certificate，改为仅凭线上证书到期时间判断"})
         else:
             status["actions"].append({"op": "get_pages", "http": code, "result": (pg or {}).get("message", "")[:160] if isinstance(pg, dict) else ""})
     else:
