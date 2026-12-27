@@ -19,6 +19,7 @@ import socket
 import ssl
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -73,6 +74,37 @@ def live_cert(host, port=443):
         return {"ok": False, "error": str(e)[:160]}
 
 
+
+def origin_probe(domain):
+    """直连 GitHub Pages 源站 IP 读证书：判断 GitHub 是否为该自定义域名签发了证书（Cloudflare 代理后边缘证书无法反映源站）。"""
+    ips = ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"]
+    last = ""
+    for ip in ips:
+        try:
+            ctx = ssl._create_unverified_context()
+            with socket.create_connection((ip, 443), timeout=12) as sock:
+                with ctx.wrap_socket(sock, server_hostname=domain) as ss:
+                    der = ss.getpeercert(True)
+            pem = ssl.DER_cert_to_PEM_cert(der)
+            tmp = os.path.join(tempfile.gettempdir(), "nhpwr_origin_%s.pem" % domain)
+            with open(tmp, "w") as fh:
+                fh.write(pem)
+            try:
+                dec = ssl._ssl._test_decode_cert(tmp)
+            finally:
+                try:
+                    os.remove(tmp)
+                except OSError:
+                    pass
+            san = [v for k, v in dec.get("subjectAltName", ()) if k == "DNS"]
+            issuer = dict(x[0] for x in dec.get("issuer", ()))
+            dt = datetime.datetime.strptime(dec.get("notAfter", ""), "%b %d %H:%M:%S %Y %Z").replace(tzinfo=datetime.timezone.utc)
+            return {"ip": ip, "matches_domain": domain in san, "san": san[:6], "issuer": issuer.get("organizationName", ""),
+                    "not_after": dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "days_left": (dt - datetime.datetime.now(datetime.timezone.utc)).days}
+        except Exception as e:  # noqa
+            last = "%s: %s" % (ip, str(e)[:100])
+    return {"ok": False, "error": last}
+
 def git_sync(msg):
     def run(args):
         return subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
@@ -96,7 +128,7 @@ def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     domain = D.SITES[a.key]["domain"]
     status = {"key": a.key, "domain": domain, "checked_at": now_iso(), "repo": repo,
-              "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书；本任务每周巡检并在异常时触发重新签发", "actions": []}
+              "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书（未走代理时）；域名经 Cloudflare 代理时由 Cloudflare 边缘证书自动续期；本任务每周巡检到期时间并在异常时触发续期", "actions": []}
 
     if token and repo:
         code, pg = api("GET", f"/repos/{repo}/pages", token)
@@ -142,6 +174,11 @@ def main():
     # 3) 线上证书（边缘证书）到期时间
     live = live_cert(domain)
     status["live_cert"] = live
+    # 3b) GitHub Pages 源站是否已给该自定义域名签发证书
+    origin = origin_probe(domain)
+    status["origin_cert"] = origin
+    if origin.get("matches_domain") is False:
+        status["actions"].append({"op": "origin_cert_note", "result": "GitHub Pages 源站未返回该域名证书：域名经 Cloudflare 代理时 GitHub 无法完成域名校验；HTTPS 由 Cloudflare 边缘证书提供并自动续期"})
     if live.get("ok") and live.get("days_left", 999) <= 20:
         status["actions"].append({"op": "warn", "result": f"线上证书 {live['days_left']} 天后到期，边缘证书由 Cloudflare 自动续期，若未续期需检查 Cloudflare SSL/TLS 设置"})
 
