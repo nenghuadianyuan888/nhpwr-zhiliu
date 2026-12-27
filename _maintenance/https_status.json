@@ -1,9 +1,9 @@
 {
  "key": "zhiliu",
  "domain": "zhiliu.nhpwr.com",
- "checked_at": "2026-12-27T12:41:36+08:00",
+ "checked_at": "2026-12-27T12:57:30+08:00",
  "repo": "nenghuadianyuan888/nhpwr-zhiliu",
- "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书；本任务每周巡检并在异常时触发重新签发",
+ "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书（未走代理时）；域名经 Cloudflare 代理时由 Cloudflare 边缘证书自动续期；本任务每周巡检到期时间并在异常时触发续期",
  "actions": [
   {
    "op": "enforce_https",
@@ -13,6 +13,10 @@
   {
    "op": "cert_field_missing",
    "result": "Pages API 未返回 https_certificate，改为仅凭线上证书到期时间判断"
+  },
+  {
+   "op": "origin_cert_note",
+   "result": "GitHub Pages 源站未返回该域名证书：域名经 Cloudflare 代理时 GitHub 无法完成域名校验；HTTPS 由 Cloudflare 边缘证书提供并自动续期"
   }
  ],
  "pages_api_http": 200,
@@ -43,6 +47,21 @@
   "issuer": "Let's Encrypt",
   "subject": "zhiliu.nhpwr.com"
  },
+ "origin_cert": {
+  "ip": "185.199.108.153",
+  "matches_domain": false,
+  "san": [
+   "*.github.com",
+   "*.github.io",
+   "*.githubusercontent.com",
+   "github.com",
+   "github.io",
+   "githubusercontent.com"
+  ],
+  "issuer": "Let's Encrypt",
+  "not_after": "2027-02-26T23:45:44Z",
+  "days_left": 61
+ },
  "history": [
   {
    "at": "2026-12-27T12:29:46+08:00",
@@ -54,6 +73,14 @@
   },
   {
    "at": "2026-12-27T12:41:36+08:00",
+   "https_enforced": false,
+   "pages_cert_state": null,
+   "pages_cert_expires_at": null,
+   "live_not_after": "2027-03-26T06:10:39Z",
+   "live_days_left": 89
+  },
+  {
+   "at": "2026-12-27T12:57:30+08:00",
    "https_enforced": false,
    "pages_cert_state": null,
    "pages_cert_expires_at": null,
