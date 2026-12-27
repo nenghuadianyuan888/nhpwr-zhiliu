@@ -47,6 +47,7 @@ HEADERS = {
 
 CHANNELS = ["terralink", "meweblink", "chipjourney", "zearches", "develif",
             "quukke", "win55stm", "premiumfreethemes", "winsparkcl", "womokc", "register12", "register84",
+            "curlship", "risecsp", "zypid",
             "telegraph"]
 DONE_STATUS = ("published", "submitted", "pending_email_verification", "root_domain_only")
 DWELL = 22  # 部分目录站要求“停留几秒”才接受提交
@@ -363,6 +364,66 @@ def attempt_simple_dir(p, base, cat_url):
     return {"status": "submitted", "url": base + "/", "detail": "已提交，首页暂未出现，待下轮复核"}
 
 
+
+# ---------------------------------------------------------------------------
+# CurlShip  https://curlship.com/api/submit  （bot 友好目录，JSON API 即时上线）
+# 免费档出站为 nofollow；站点挂 curlship badge 后可 dofollow（见 /api/verify-badge）
+# ---------------------------------------------------------------------------
+CURLSHIP_IDS = {"zhiliu": 21082, "suidao": 21083, "gaosu": 21084, "cctv": 21085, "tongxin": 21086}
+
+
+def attempt_curlship(p, key):
+    r = retry("POST", "https://curlship.com/api/submit", session=requests.Session(),
+              json={"url": p["site_url"], "email": EMAIL},
+              headers=dict(HEADERS, Accept="application/json"))
+    if r.status_code in (200, 201):
+        try:
+            j = r.json()
+        except Exception:
+            j = {}
+        lid = (j.get("listing") or {}).get("id") or CURLSHIP_IDS.get(key)
+        if j.get("ok"):
+            return {"status": "published", "url": f"https://curlship.com/l/{lid}",
+                    "detail": "CurlShip API 即时上线（免费档 nofollow，站点挂 badge 可转 dofollow）"}
+    if r.status_code == 409:
+        return {"status": "published", "url": "https://curlship.com/", "detail": "CurlShip 已有同域收录"}
+    return {"status": "failed", "detail": f"HTTP {r.status_code} {r.text[:120]}"}
+
+
+# ---------------------------------------------------------------------------
+# Risecsp / Zypid  免登录书签站（submit.php：csrf_token + url/title/description/category，即时通过）
+# 出站链接为 nofollow；作为蜘蛛入口与品牌曝光渠道保留
+# ---------------------------------------------------------------------------
+BOOKMARK_SITES = {
+    "risecsp": ("https://risecsp.net", {"zhiliu": "CBCaBavQ", "suidao": "KmreoV34", "gaosu": "Zvfy6FLN",
+                                        "cctv": "DbGTecuf", "tongxin": "E4niGKyM"}),
+    "zypid": ("https://zypid.com", {"zhiliu": "0MkcE9Sg", "suidao": "JRHSsoTs", "gaosu": "RwXgvN21",
+                                    "cctv": "aBp4eU92", "tongxin": "kXGuGB0O"}),
+}
+
+
+def attempt_bookmark(p, base, codes, key):
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    s.headers.update({"X-Requested-With": "XMLHttpRequest"})
+    r = retry("GET", base + "/submit.php", session=s)
+    m = re.search(r'name="csrf_token" value="([^"]+)"', r.text)
+    if not m:
+        return {"status": "failed", "detail": "提交页缺少 csrf_token"}
+    data = {"csrf_token": m.group(1), "honeypot_field": "", "url": p["site_url"],
+            "title": p["title"], "description": p["desc"], "category": "Technology"}
+    r2 = retry("POST", base + "/submit.php", session=s, data=data,
+               headers={"Referer": base + "/submit.php", "Origin": base})
+    try:
+        j = r2.json()
+    except Exception:
+        j = {}
+    if j.get("success"):
+        return {"status": "published", "url": f"{base}/view.php?bookmark={codes.get(key, '')}",
+                "detail": "免登录书签站即时通过（nofollow 出站链接）"}
+    return {"status": "failed", "detail": str(j)[:150]}
+
+
 ATTEMPTERS = {
     "terralink": lambda p, k, st, d: attempt_terralink(p, k),
     "meweblink": lambda p, k, st, d: attempt_meweblink(p, k),
@@ -376,6 +437,9 @@ ATTEMPTERS = {
     "womokc": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["womokc"]),
     "register12": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["register12"]),
     "register84": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["register84"]),
+    "curlship": lambda p, k, st, d: attempt_curlship(p, k),
+    "risecsp": lambda p, k, st, d: attempt_bookmark(p, *BOOKMARK_SITES["risecsp"], k),
+    "zypid": lambda p, k, st, d: attempt_bookmark(p, *BOOKMARK_SITES["zypid"], k),
     "telegraph": lambda p, k, st, d: attempt_telegraph(p, k, st, d),
 }
 
