@@ -1,0 +1,42 @@
+{
+ "key": "zhiliu",
+ "domain": "zhiliu.nhpwr.com",
+ "checked_at": "2026-12-27T12:29:46+08:00",
+ "repo": "nenghuadianyuan888/nhpwr-zhiliu",
+ "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书；本任务每周巡检并在异常时触发重新签发",
+ "actions": [
+  {
+   "op": "enforce_https",
+   "http": 404,
+   "result": null
+  },
+  {
+   "op": "request_pages_build_for_cert",
+   "http": 201,
+   "result": "queued"
+  }
+ ],
+ "pages_api_http": 200,
+ "https_enforced": false,
+ "cname": "zhiliu.nhpwr.com",
+ "pages_cert_state": null,
+ "pages_cert_expires_at": null,
+ "pages_cert_domains": null,
+ "live_cert": {
+  "ok": true,
+  "not_after": "2027-03-26T06:10:39Z",
+  "days_left": 89,
+  "issuer": "Let's Encrypt",
+  "subject": "zhiliu.nhpwr.com"
+ },
+ "history": [
+  {
+   "at": "2026-12-27T12:29:46+08:00",
+   "https_enforced": false,
+   "pages_cert_state": null,
+   "pages_cert_expires_at": null,
+   "live_not_after": "2027-03-26T06:10:39Z",
+   "live_days_left": 89
+  }
+ ]
+}
