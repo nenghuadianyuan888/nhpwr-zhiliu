@@ -97,11 +97,12 @@ def git_sync(msg):
         return False
 
 
-def retry(method, url, tries=3, timeout=40, **kw):
+def retry(method, url, tries=3, timeout=40, session=None, **kw):
     last = None
     for i in range(tries):
         try:
-            return requests.request(method, url, timeout=timeout, **kw)
+            cli = session or requests
+            return cli.request(method, url, timeout=timeout, **kw)
         except Exception as e:  # noqa
             last = e
             time.sleep(4 * (i + 1))
