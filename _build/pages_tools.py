@@ -403,9 +403,22 @@ def inquiry_page(site, zh, lang):
 # ---------------------------------------------------------------------------
 # 新闻列表与文章详情
 # ---------------------------------------------------------------------------
-def news_list_page(site, zh, lang):
+NEWS_PER_PAGE = 60
+
+
+def news_list_page(site, zh, lang, page=1, per=NEWS_PER_PAGE):
     en = lang == "en"
-    posts = site["en_posts"] if en else site["posts"]
+    all_posts = site["en_posts"] if en else site["posts"]
+    if page > 1:
+        zh = dict(zh)
+        zh["rel"] = "news/page/%d/" % page
+        zh["title"] = f"新闻资讯 第 {page} 页_能华机电"
+        zh["desc"] = f"{site['short']}新闻资讯与技术文章第 {page} 页，选型方法、安装要点、标准规范与项目清单。"
+        zh["kw"] = f"{site['short']},新闻资讯,技术文章"
+    start = (page - 1) * per
+    posts = all_posts[start:start + per]
+    total_all = len(all_posts)
+    pages_total = max(1, (total_all + per - 1) // per)
     cats = ([("all", "All"), ("technical", "Technical guides")] if en else
             [("all", "全部"), ("principle", "原理认知"), ("selection", "选型计算"), ("solution", "方案设计"), ("application", "应用知识"), ("ops", "运维排查")])
     filters = "".join(f'<button class="pill filter-btn{" active" if k == "all" else ""}" type="button" data-filter="{k}">{label}</button>' for k, label in cats)
@@ -418,7 +431,29 @@ def news_list_page(site, zh, lang):
                   f'<div class="bc-body"><div class="bc-meta"><span class="bc-cat">{esc(cat_label)}</span><time datetime="{p["date"]}">{p["date"]}</time></div>'
                   f'<h3><a href="{{{{{p["rel"]}}}}}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p>'
                   f'<a class="text-link" href="{{{{{p["rel"]}}}}}">{"Read article" if en else "阅读全文"} {icon("arrow", "ico ico-sm")}</a></div></article>')
-    total = len(posts)
+    total = total_all
+    def _page_href(n):
+        return "news/" if n == 1 else "news/page/%d/" % n
+    pag = ""
+    if pages_total > 1:
+        window = [n for n in range(max(1, page - 2), min(pages_total, page + 2) + 1)]
+        parts = []
+        if page > 1:
+            parts.append(f'<a class="page-btn" href="{{{{{_page_href(page-1)}}}}}">上一页</a>')
+        if window[0] > 1:
+            parts.append(f'<a class="page-btn" href="{{{{{_page_href(1)}}}}}">1</a>')
+            if window[0] > 2:
+                parts.append('<span class="page-gap">…</span>')
+        for n in window:
+            cls = "page-btn active" if n == page else "page-btn"
+            parts.append(f'<a class="{cls}" href="{{{{{_page_href(n)}}}}}">{n}</a>')
+        if window[-1] < pages_total:
+            if window[-1] < pages_total - 1:
+                parts.append('<span class="page-gap">…</span>')
+            parts.append(f'<a class="page-btn" href="{{{{{_page_href(pages_total)}}}}}">{pages_total}</a>')
+        if page < pages_total:
+            parts.append(f'<a class="page-btn" href="{{{{{_page_href(page+1)}}}}}">下一页</a>')
+        pag = '<nav class="pagination" aria-label="分页">' + "".join(parts) + '</nav>'
     content = f'''
 <section class="section">
   <div class="container">
@@ -427,6 +462,7 @@ def news_list_page(site, zh, lang):
       <span class="table-note" style="margin:0">{"Total " if en else "共 "}{total}{" articles · updated regularly" if en else " 篇技术文章 · 每日持续更新"}</span>
     </div>
     <div class="blog-grid">{cards}</div>
+    {pag}
     <p id="blogEmpty" class="notice" style="display:none">{"No articles in this category yet. Please check another category or contact an engineer." if en else "该分类文章正在整理中，欢迎查看其他分类或直接咨询工程师。"}</p>
     {T.cta("Did not find the answer you need?" if en else "没找到您需要的技术答案？",
            "Send the site conditions and an engineer will answer with a configuration proposal, not a generic reply." if en else "把现场条件发给我们，工程师用具体参数和配置清单回答，而不是泛泛而谈。",

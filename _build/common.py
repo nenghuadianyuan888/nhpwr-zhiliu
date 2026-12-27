@@ -136,6 +136,7 @@ def build_ctx(key):
         ep.setdefault("cat", "application")
         ep.setdefault("cat_zh", "技术文章")
         posts.append(ep)
+    posts.extend(articles.build_bulk_posts(site))
     posts.sort(key=lambda x: (x.get("date", ""), x.get("key", "")), reverse=True)
     posts_by_key = {p["key"]: p for p in posts}
     en_posts = articles.build_en_posts(site)

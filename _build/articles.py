@@ -158,6 +158,29 @@ def build_initial_posts(site, topics_raw):
     return posts
 
 
+COVER_POOL = [D.SCENE["cabinet"], D.SCENE["row"], D.SCENE["montage"], D.CUT["co-generator"], D.CUT["remote-terminal"],
+              D.CUT["distribution-open"], D.CUT["rack-4u"], D.CUT["outdoor-pair"]]
+
+
+def build_bulk_posts(site):
+    """由 bulk_plan_<key>.json 生成 5000 篇批量文章（正文确定性生成，不落大 JSON）。"""
+    import bulk_lib
+    plan = bulk_lib.load_plan(site["key"])
+    posts = []
+    for i, it in enumerate(plan):
+        gen = bulk_lib.make_post(it, site)
+        posts.append({
+            "key": it["key"], "rel": f"news/{it['key']}/", "title": it["title"], "kw": it["kw"],
+            "cat": CAT_MAP.get(it["cat"], "application"), "cat_zh": it["cat"], "date": it["date"],
+            "excerpt": gen["excerpt"], "body": gen["body"], "faqs": gen["faqs"], "desc": gen["desc"],
+            "seo_title": (it["title"][:30] + "_" + site["short"] + "_能华")[:38],
+            "keywords": f"{it['kw']},{site['short']},{site['short_en']},远距离供电,能华机电",
+            "cover": COVER_POOL[i % len(COVER_POOL)], "priority": 0.5, "read": "约 7 分钟",
+            "bulk": True,
+        })
+    return posts
+
+
 def load_extra_posts(site_key):
     path = os.path.join(HERE, f"posts_extra_{site_key}.json")
     if os.path.exists(path):

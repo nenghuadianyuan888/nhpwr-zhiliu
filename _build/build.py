@@ -514,7 +514,11 @@ def build_site(key, out):
         write_page(out, p, site)
     # 中文新闻列表 + 文章
     zh_news_plan = site["by_rel"]["news/"]
-    all_pages.append(PT.news_list_page(site, zh_news_plan, "zh"))
+    per = PT.NEWS_PER_PAGE
+    zh_total = len(site["posts"])
+    zh_pages = max(1, (zh_total + per - 1) // per)
+    for n in range(1, zh_pages + 1):
+        all_pages.append(PT.news_list_page(site, zh_news_plan, "zh", page=n, per=per))
     for post in site["posts"]:
         all_pages.append(PT.article_page(site, post, "zh"))
 
@@ -524,7 +528,11 @@ def build_site(key, out):
             continue
         p = page_for(site, zh, "en")
         all_pages.append(p)
-    all_pages.append(PT.news_list_page(site, zh_news_plan, "en"))
+    en_per = PT.NEWS_PER_PAGE
+    en_total = len(site["en_posts"])
+    en_pages = max(1, (en_total + en_per - 1) // en_per)
+    for n in range(1, en_pages + 1):
+        all_pages.append(PT.news_list_page(site, zh_news_plan, "en", page=n, per=en_per))
     for post in site["en_posts"]:
         all_pages.append(PT.article_page(site, post, "en"))
 
@@ -551,7 +559,10 @@ def build_site(key, out):
     write_readme(site, out)
     # 保存页面清单供校验
     os.makedirs(os.path.join(out, "data"), exist_ok=True)
-    json.dump([{"rel": p["rel"], "lang": p["lang"], "title": p["title"], "type": p.get("ptype", "")} for p in all_pages],
+    built = [{"rel": p["rel"], "lang": p["lang"], "title": p["title"], "type": p.get("ptype", "")}
+             for p in all_pages if not p["rel"].startswith("news/bulk-")]
+    json.dump({"generated_at": TODAY, "total": len(all_pages), "article_pages": len(site["posts"]),
+               "core_pages": built},
               open(os.path.join(out, "data", "pages-built.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return {"site": key, "domain": site["domain"], "pages": len(all_pages), "zh": sum(1 for p in all_pages if p["lang"] == "zh"), "en": sum(1 for p in all_pages if p["lang"] == "en")}
 
