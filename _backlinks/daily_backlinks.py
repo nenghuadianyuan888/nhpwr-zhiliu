@@ -7,6 +7,8 @@
   chipjourney  https://chipjourney.com/directory/submit/   免登录目录站，自动安检后收录
   develif      https://develif.com/api/submit              免登录目录站，仅接受主域 https://nhpwr.com/
   zearches     https://zearches.com/submit.php             免登录提交，但发布需邮箱验证码（记为 pending_email_verification）
+  同模板免登录目录站 7 个（quukke/win55stm/premiumfreethemes/winsparkcl/womokc/register12/register84）
+              均为 /add.php 五字段表单（url/category_id/title/description/email），无验证码，提交即收录
   telegraph    https://api.telegra.ph                      每日新建一页，指向当日新发布的技术文章
 
 状态：_backlinks/logs/daily_state_<site>.json
@@ -43,7 +45,9 @@ HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
 
-CHANNELS = ["terralink", "meweblink", "chipjourney", "zearches", "develif", "telegraph"]
+CHANNELS = ["terralink", "meweblink", "chipjourney", "zearches", "develif",
+            "quukke", "win55stm", "premiumfreethemes", "winsparkcl", "womokc", "register12", "register84",
+            "telegraph"]
 DONE_STATUS = ("published", "submitted", "pending_email_verification", "root_domain_only")
 DWELL = 22  # 部分目录站要求“停留几秒”才接受提交
 
@@ -324,12 +328,54 @@ def attempt_telegraph(p, key, st, date_str):
     return {"status": "published", "url": url, "detail": f"Telegraph 新页面已发布，指向 {site_article_url or p['site_url']}"}
 
 
+
+# ---------------------------------------------------------------------------
+# 同模板免登录目录站（22 分类 / add.php：url, category_id, title, description, email）
+# 提交后即时收录（"is now in the index"），首页 Recently added 与分类页可见 dofollow 站点链接
+# ---------------------------------------------------------------------------
+SIMPLE_DIRS = {
+    "quukke": ("https://quukke.top", "https://quukke.top/category/works-industry"),
+    "win55stm": ("https://win55stm.top", "https://win55stm.top/category/industrial-supply-manufacturing"),
+    "premiumfreethemes": ("https://premiumfreethemes.top", "https://premiumfreethemes.top/category/industrial-plant-machinery"),
+    "winsparkcl": ("https://winsparkcl.top", "https://winsparkcl.top/category/industrial-plant-supply-depots"),
+    "womokc": ("https://www.womokc.top", "https://www.womokc.top/category/manufacturing-concerns-supply-chains"),
+    "register12": ("https://www.temizlikiselbisesi.xyz", "https://www.temizlikiselbisesi.xyz/category/production-and-industrial-supply"),
+    "register84": ("https://x19hm1wj.top", "https://x19hm1wj.top/category/industrial-operations-manufacture"),
+}
+
+
+def attempt_simple_dir(p, base, cat_url):
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    r = retry("GET", base + "/add.php", session=s)
+    if r.status_code != 200 or 'name="url"' not in r.text:
+        return {"status": "failed", "detail": f"表单页异常 HTTP {r.status_code}"}
+    data = {"url": p["site_url"], "category_id": "12", "title": p["title"],
+            "description": p["desc"], "email": EMAIL}
+    r2 = retry("POST", base + "/add.php", session=s, data=data,
+               headers={"Referer": base + "/add.php", "Origin": base})
+    if r2.status_code != 200:
+        return {"status": "failed", "detail": f"提交 HTTP {r2.status_code}"}
+    chk = retry("GET", base + "/", session=s)
+    if p["host"] in chk.text:
+        return {"status": "published", "url": cat_url,
+                "detail": "免登录目录站即时收录，首页 Recently added 与分类页可见站点链接"}
+    return {"status": "submitted", "url": base + "/", "detail": "已提交，首页暂未出现，待下轮复核"}
+
+
 ATTEMPTERS = {
     "terralink": lambda p, k, st, d: attempt_terralink(p, k),
     "meweblink": lambda p, k, st, d: attempt_meweblink(p, k),
     "chipjourney": lambda p, k, st, d: attempt_chipjourney(p, k),
     "zearches": lambda p, k, st, d: attempt_zearches(p, k),
     "develif": lambda p, k, st, d: attempt_develif(p, k),
+    "quukke": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["quukke"]),
+    "win55stm": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["win55stm"]),
+    "premiumfreethemes": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["premiumfreethemes"]),
+    "winsparkcl": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["winsparkcl"]),
+    "womokc": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["womokc"]),
+    "register12": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["register12"]),
+    "register84": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["register84"]),
     "telegraph": lambda p, k, st, d: attempt_telegraph(p, k, st, d),
 }
 
