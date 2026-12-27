@@ -274,7 +274,7 @@ def en_title_desc(site, page, kind=None, extra=None):
 # 英文方案卡片短描述 / 案例英文名（避免英文页出现中文）
 # ---------------------------------------------------------------------------
 SOL_SHORT_EN = {
-    "highway-etc": "Head-end at the toll room, DC 300–400 V feeder to each gantry, remote terminal steps down to 48 V / 220 V.",
+    "highway-etc": "Head-end at the toll room, DC 400–1500 V feeder to each gantry, remote terminal steps down to 48 V / 220 V.",
     "etc-gantry": "Central generator at the toll station, DC feeder along the route, remote terminals at each ETC gantry.",
     "highway-tunnel": "Generator at the portal, DC bus along the tunnel, remote or isolated outputs at each section.",
     "tunnel": "Head-end at the portal or machine room, DC feeder through the tunnel, step-down and isolation at each zone.",

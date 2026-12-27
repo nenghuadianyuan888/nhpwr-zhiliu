@@ -261,8 +261,8 @@ def products_overview(site, zh, lang):
                       f'<img src="{{{{{p0["img"]}}}}}" alt="{esc(c["name_en"] if en else c["name"])}" loading="lazy" width="360" height="300"></a>'
                       f'<div class="cat-body"><h3><a href="{{{{{en_prefix(lang, c["rel"])}}}}}">{esc(c["name_en"] if en else c["name"])}</a></h3>'
                       f'<p>{esc(c["desc_en"] if en else c["desc"])}</p><span class="cat-count">{len(c["products"])} {"models" if en else "款产品"}</span></div></article>')
-    flow_parts = ([("Head-end", "Mains → DC 300–400 V"), ("DC feeder", "3–20 km protected route"), ("Isolation", "1:1 or section step-down"), ("Terminal", "DC 48 V / AC 220 V"), ("Load", "Cameras, RAN, RSU, sensors")] if en else
-                  [("局端发生", "市电升为 DC 300–400 V"), ("直流母线", "3–20 km 受保护线路"), ("隔离/分段", "1:1 隔离或分段降压"), ("末端转换", "DC 48 V / AC 220 V"), ("现场负载", "摄像机、RAN、RSU、传感器")])
+    flow_parts = ([("Head-end", "Mains → DC 400–1500 V"), ("DC feeder", "3–20 km protected route"), ("Isolation", "1:1 or section step-down"), ("Terminal", "DC 48 V / AC 220 V"), ("Load", "Cameras, RAN, RSU, sensors")] if en else
+                  [("局端发生", "市电升为 DC 400–1500 V"), ("直流母线", "3–20 km 受保护线路"), ("隔离/分段", "1:1 隔离或分段降压"), ("末端转换", "DC 48 V / AC 220 V"), ("现场负载", "摄像机、RAN、RSU、传感器")])
     lead = ("The product range follows the physical chain of a remote power system. Choose the head-end by total load and headroom, the cable and isolation by distance and voltage drop, and the terminal or outdoor cabinet by load voltage and environment." if en else
             f"{site['short']}设备不是简单罗列，而是按系统链路组织：局端负责集中升压，线路负责远距离输送与隔离，末端负责把直流母线转换成设备可用的 48 V / 220 V，户外柜与模块负责恶劣环境下的防护与配电。")
     content = (
@@ -364,8 +364,8 @@ def product_page(site, zh, prod, lang):
     sys_map = {
         "headend": ([("Head-end", "Mains → DC bus"), ("DC feeder", "3–20 km"), ("Terminal", "48 V / 220 V"), ("Load", "Site equipment")] if en else
                     [("局端发生", "市电升为 DC 母线"), ("远供线路", "3–20 km 输送"), ("末端转换", "48 V / 220 V"), ("现场负载", "前端设备")]),
-        "transmission": ([("Head-end", "DC 300–400 V"), ("Isolation", "1:1 separation"), ("DC feeder", "Protected route"), ("Terminal", "48 V / 220 V")] if en else
-                         [("局端发生", "DC 300–400 V"), ("隔离/转换", "1:1 电气隔离"), ("远供线路", "受保护敷设"), ("末端转换", "48 V / 220 V")]),
+        "transmission": ([("Head-end", "DC 400–1500 V"), ("Isolation", "1:1 separation"), ("DC feeder", "Protected route"), ("Terminal", "48 V / 220 V")] if en else
+                         [("局端发生", "DC 400–1500 V"), ("隔离/转换", "1:1 电气隔离"), ("远供线路", "受保护敷设"), ("末端转换", "48 V / 220 V")]),
         "terminal": ([("Head-end", "DC bus"), ("DC feeder", "3–20 km"), ("Terminal", "48 V / 220 V"), ("Load", "Cameras / RSU / RAN")] if en else
                      [("局端发生", "直流母线"), ("远供线路", "3–20 km"), ("末端转换", "48 V / 220 V"), ("现场负载", "摄像机 / RSU / RAN")]),
         "outdoor": ([("Head-end", "DC bus"), ("DC feeder", "Protected route"), ("Outdoor cabinet", "Conversion + distribution"), ("Load", "Multi-point loads")] if en else
@@ -504,12 +504,12 @@ def solution_page(site, zh, sol, lang):
         challenges = challenges_en
         # 英文方案正文使用通用英文而不是中文
         scheme = [f"Head-end: ZGY-SG or ZGY-RM generator/rack, sized from total load with 20%–30% headroom.",
-                  f"Feeder: DC 300–400 V bus over the real cable route, split into circuits by section; check farthest-point voltage drop.",
+                  f"Feeder: DC 400–1500 V bus over the real cable route, split into circuits by section; check farthest-point voltage drop.",
                   f"Line conditioning: ZGY-IT/ZGY-ITB isolation or section step-down where earth potential difference or long runs require it.",
                   f"Terminal: ZGY-RT remote terminal or ZGY-ATS terminal cabinet to deliver DC 48 V / AC 220 V at the load."]
         configs = [
-            ["Head-end room", "ZGY-SG / ZGY-RM", f"{ex['load']}–{ex['load']+10} kW", "DC 300–400 V", "By circuit count and headroom"],
-            ["Feeder route", "DC cable + SPD", "—", "DC 300–400 V", f"Farthest point about {ex['dist']} km"],
+            ["Head-end room", "ZGY-SG / ZGY-RM", f"{ex['load']}–{ex['load']+10} kW", "DC 400–1500 V", "By circuit count and headroom"],
+            ["Feeder route", "DC cable + SPD", "—", "DC 400–1500 V", f"Farthest point about {ex['dist']} km"],
             ["Site / pole", "ZGY-RT / ZGY-OTS", "5–10 kW", "DC 48 V / AC 220 V", "One unit per point or group"],
             ["Terminal distribution", "ZGY-ATS", "10–15 kVA", "AC 220 V / DC 48 V", "Breakers, metering and surge protection"],
             ["Monitoring", "RS485 / optional 4G", "—", "—", "Voltage, current, insulation and door alarms"],
@@ -522,7 +522,7 @@ def solution_page(site, zh, sol, lang):
             "Leave spare circuits and cable capacity for later expansion without replacing the main feeder.",
         ]
         faqs = [
-            ("What is the practical reach of this solution?", f"A 300–400 V DC feeder commonly covers 3–20 km depending on cable size and load. This configuration example uses {ex['dist']} km and {ex['load']} kW as a starting point."),
+            ("What is the practical reach of this solution?", f"A 400–1500 V DC feeder commonly covers 3–20 km depending on cable size and load. This configuration example uses {ex['dist']} km and {ex['load']} kW as a starting point."),
             ("Can existing cables be reused?", "Yes, subject to insulation condition, cable size and voltage-drop verification; we will check the measured route and existing cable data."),
             ("Which equipment is recommended?", "A head-end generator or modular rack, isolation converter where needed, remote terminals at the load and outdoor cabinets for harsh sites. Final models follow the point list."),
             ("What do you need for a quotation?", "Farthest distance, total load, load voltage, number of points, installation environment and existing supply conditions."),

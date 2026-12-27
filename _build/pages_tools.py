@@ -24,13 +24,13 @@ def guide_page(site, zh, lang):
     steps5 = ([
         ("01", "Find the farthest distance", "Measure the real cable route, not straight-line distance. Add risers, loops, spare length and future branches."),
         ("02", "Count the coincident load", "List every load with its rated power and diversity factor. Keep 20%–30% headroom for expansion and peak loads."),
-        ("03", "Choose the transmission voltage", f"For a 300–400 V DC bus, start with {ex['volt']} V. Higher voltage reduces current and drop; stay inside equipment and cable ratings."),
+        ("03", "Choose the transmission voltage", f"The DC bus supports 400–1500 V (typical 400 / 660 / 750 / 800 / 1500 V); this example uses {ex['volt']} V. Higher voltage reduces current and drop; stay inside equipment and cable ratings."),
         ("04", "Size the cable and check voltage drop", "Use ΔU = 2 × I × L × ρ / S for a two-wire DC feeder; verify the farthest terminal stays above its minimum input."),
         ("05", "Select head-end and terminal equipment", "Size the head-end from total load and redundancy; choose terminal or outdoor equipment by load voltage, IP rating and cooling."),
     ] if en else [
         ("01", "确定最远距离", "按实际电缆路径统计，不是直线距离；把引上引下、预留长度与后期分支都计入。"),
         ("02", "统计同时运行负载", "逐项列出负载额定功率与同时率，预留 20%–30% 扩展余量，补光灯、加热器等峰值负载单独标注。"),
-        ("03", "确定送出电压", f"常规从 DC {ex['volt']} V 起步；距离更远或压降吃紧时可提高到 400 V，但不得超过设备与电缆允许范围。"),
+        ("03", "确定送出电压", f"母线支持 DC 400–1500 V（典型 400 / 660 / 750 / 800 / 1500 V），本项目示例取 DC {ex['volt']} V；距离更远或压降吃紧时可提高送出电压，但不得超过设备与电缆允许范围。"),
         ("04", "选电缆截面并校核压降", "按 ΔU = 2 × I × L × ρ / S 核算最远点，末端电压必须高于远端设备最低输入并留调节余量。"),
         ("05", "配置局端与末端设备", "局端按总负载与冗余选容量，末端按负载电压、IP 等级与散热方式选柜体或模块。"),
     ])
@@ -157,7 +157,7 @@ def calc_page(site, zh, lang):
 def compare_page(site, zh, lang):
     en = lang == "en"
     ex = site["example"]
-    headers = ["Criterion", "DC remote power (300–400 V)", "AC remote power (220/380 V)", "Individual local connections"] if en else ["对比项", "直流远供（300–400 V）", "交流远供（220 / 380 V）", "逐点就近取电 / 报装"]
+    headers = ["Criterion", "DC remote power (400–1500 V)", "AC remote power (220/380 V)", "Individual local connections"] if en else ["对比项", "直流远供（400–1500 V）", "交流远供（220 / 380 V）", "逐点就近取电 / 报装"]
     rows_en = [
         ["Typical reach", "3–20 km with sized copper", "1–5 km before severe drop", "Limited by local grid availability"],
         ["Conductor size", "Lower current, smaller copper at same power", "Higher current for same power; larger cable", "Short local cable but many connections"],
@@ -203,13 +203,13 @@ def compare_page(site, zh, lang):
 def principle_page(site, zh, lang):
     en = lang == "en"
     ex = site["example"]
-    flow_parts = ([("Head-end", "Step up mains to DC 300–400 V"), ("Protection", "Breakers, SPD, insulation monitoring"), ("DC feeder", "Long route, low current"), ("Isolation / section", "Optional 1:1 or step-down"), ("Terminal", "DC 48 V / AC 220 V at load")] if en else
-                  [("局端发生", "市电升为 DC 300–400 V"), ("保护与监测", "断路器、SPD、绝缘监测"), ("直流母线", "长距离、低电流"), ("隔离 / 分段", "可选 1:1 隔离或分段降压"), ("末端转换", "就地输出 DC 48 V / AC 220 V")])
+    flow_parts = ([("Head-end", "Step up mains to DC 400–1500 V"), ("Protection", "Breakers, SPD, insulation monitoring"), ("DC feeder", "Long route, low current"), ("Isolation / section", "Optional 1:1 or step-down"), ("Terminal", "DC 48 V / AC 220 V at load")] if en else
+                  [("局端发生", "市电升为 DC 400–1500 V"), ("保护与监测", "断路器、SPD、绝缘监测"), ("直流母线", "长距离、低电流"), ("隔离 / 分段", "可选 1:1 隔离或分段降压"), ("末端转换", "就地输出 DC 48 V / AC 220 V")])
     content = (
         T.section("", T.lead("A remote power system moves the power conversion to both ends of a long cable: step up at the head-end, transmit at a higher DC voltage, then step down close to the load. The higher voltage keeps current and line loss low, while the terminal restores the voltage and form required by the equipment." if en else "远距离供电的本质，是把“变换”放到线路两端：局端把市电升为较高的直流母线电压，沿电缆送到末端，再就地降压成设备需要的 48 V 或 220 V。电压升高后电流下降，线路压降与线损随之降低。"), kicker="WORKING PRINCIPLE") +
         T.section("System chain" if en else "完整系统链路", T.flow(flow_parts, lang), kicker="SYSTEM ARCHITECTURE", alt=True) +
         T.section("Each stage explained" if en else "各环节做什么", T.cards_grid([
-            T.icon_card("bolt", "Head-end generation" if en else "局端发生", "AC 380 V or 220 V is rectified and boosted to an adjustable DC bus (typically 300–400 V), with soft start, current limiting and parallel capability." if en else "将 AC 380 V / 220 V 整流并升压为可调直流母线（常见 300–400 V），具备软启动、限流与并机扩容能力。", None, lang=lang),
+            T.icon_card("bolt", "Head-end generation" if en else "局端发生", "AC 380 V or 220 V is rectified and boosted to an adjustable DC bus of 400–1500 V (typical 400 / 660 / 750 / 800 / 1500 V), with soft start, current limiting and parallel capability." if en else "将 AC 380 V / 220 V 整流并升压为可调直流母线（400–1500 V，典型 400 / 660 / 750 / 800 / 1500 V），具备软启动、限流与并机扩容能力。", None, lang=lang),
             T.icon_card("shield", "Feeder protection" if en else "线路保护", "Input/output breakers, insulation monitoring, SPD and earthing protect the long cable and locate earth faults early." if en else "输入输出断路器、绝缘监测、SPD 与等电位接地，保护长电缆并尽早发现接地故障。", None, lang=lang),
             T.icon_card("layers", "Isolation & sectioning" if en else "隔离与分段", "A 1:1 isolation converter breaks earth loops and common-mode interference; on long routes, sectioning keeps each segment's drop in range." if en else "1:1 隔离转换器切断地环路与共模干扰；长线路按段降压，把每一段的压降控制在允许范围内。", None, lang=lang),
             T.icon_card("gear", "Terminal conversion" if en else "末端转换", "Remote terminals or intelligent cabinets output DC 48 V (43–58 V adjustable) and/or AC 220 V, with metering, distribution and remote alarms." if en else "远端机或智能转换柜输出 DC 48 V（43–58 V 可调）与 AC 220 V，带计量、配电与远程告警。", None, lang=lang),
@@ -219,20 +219,20 @@ def principle_page(site, zh, lang):
             T.icon_card("layers", "Centralized multi-point" if en else "集中供多点", "One head-end feeds a main bus with several branches. Cost-effective for scattered points along the same route." if en else "一台局端供一条主干母线，沿线分出多个末端，适合沿路、沿隧道分散的多个点位。", None, lang=lang, accent=True),
             T.icon_card("refresh", "Segmented step-down" if en else "分段降压", "The route is split into sections, each with local step-down or isolation. Best for extra-long tunnels and long highway sections." if en else "长线路分成若干段，每段设隔离或降压点，适合特长隧道与长距离高速路段，降低单段压降。", None, lang=lang),
         ], 3), kicker="TOPOLOGIES", alt=True) +
-        T.section("Key formulas" if en else "关键公式", f'<div class="formula-box"><div><b>I</b> = P ÷ U</div><div><b>ΔU</b> = 2 × I × L × ρ ÷ S</div><div><b>P<sub>loss</sub></b> = I² × R</div><p>{"Doubling the bus voltage halves the current for the same power, cutting resistive loss to roughly one quarter. That is why 300–400 V DC is used instead of 48 V on long feeders." if en else f"在功率不变时，把母线电压提高一倍，电流减半，线路损耗约为原来的四分之一。这也是长距离线路采用 300–400 V 直流而不是 48 V 的原因。"}</p></div>' +
+        T.section("Key formulas" if en else "关键公式", f'<div class="formula-box"><div><b>I</b> = P ÷ U</div><div><b>ΔU</b> = 2 × I × L × ρ ÷ S</div><div><b>P<sub>loss</sub></b> = I² × R</div><p>{"Doubling the bus voltage halves the current for the same power, cutting resistive loss to roughly one quarter. That is why 400–1500 V DC is used instead of 48 V on long feeders." if en else f"在功率不变时，把母线电压提高一倍，电流减半，线路损耗约为原来的四分之一。这也是长距离线路采用 400–1500 V 直流而不是 48 V 的原因。"}</p></div>' +
                   f'<p style="margin-top:16px">{"Example: " + str(ex["load"]) + " kW at DC " + str(ex["volt"]) + " V draws about " + str(round(ex["load"]*1000/ex["volt"])) + " A; the same power at 48 V would draw over " + str(round(ex["load"]*1000/48)) + " A, requiring far larger copper and making 10 km impractical." if en else f"示例：{ex['load']} kW 负载在 DC {ex['volt']} V 下电流约 {round(ex['load']*1000/ex['volt'])} A；若用 48 V 输送，电流将超过 {round(ex['load']*1000/48)} A，线径与压降都难以支撑 {ex['dist']} km。"}</p>', kicker="FORMULAS") +
         T.section("Protection, earthing & monitoring" if en else "保护、接地与监控", '<ul class="check-list">' + "".join(f"<li>{icon('check-simple', 'ico ico-sm')}<span>{x}</span></li>" for x in ([
             "Class-1 SPD at the head-end incoming supply and class-2 SPD at site cabinets; keep the earth connection short and direct.",
             "Equipotential bonding at cabinets, poles and gantries; separate power and signal cable routing.",
             "Insulation monitoring on the DC feeder to detect the first earth fault before it becomes a trip.",
             "RS485/Modbus or optional 4G for voltage, current, insulation, door and SPD status; dry contacts for local alarms.",
-            "Clear DC 300–400 V warning labels, lockable isolators and a documented switching sequence for maintenance.",
+            "Clear DC 400–1500 V warning labels, lockable isolators and a documented switching sequence for maintenance.",
         ] if en else [
             "机房进线做一级 SPD，点位机柜做二级 SPD，接地线短而直，避免绕线。",
             "柜体、立杆与门架做等电位连接，电源线与信号线分槽敷设。",
             "直流母线配置绝缘监测，在第一次接地故障变成跳闸前发出告警。",
             "通过 RS485/Modbus 或可选 4G 上传电压、电流、绝缘、门开与 SPD 状态，并保留干接点告警。",
-            "线路与设备明确标注 DC 300–400 V 警示，设置可上锁隔离开关并制定停电检修顺序。",
+            "线路与设备明确标注 DC 400–1500 V 警示，设置可上锁隔离开关并制定停电检修顺序。",
         ])) + "</ul>", kicker="PROTECTION", alt=True) +
         T.cta("Want a topology recommendation?" if en else "想让工程师推荐拓扑？",
               "Send the point layout and distances; we will compare point-to-point, centralized and segmented options." if en else "发来点位分布与距离，工程师会对比点对点、集中供多点与分段降压，给出拓扑建议。",
@@ -353,7 +353,7 @@ def installation_page(site, zh, lang):
         T.section("", T.lead("A remote power system is only as reliable as its installation. Follow the sequence below and keep a commissioning record for each point; it becomes the reference for later maintenance." if en else "远供系统的可靠性，很大程度上决定在安装细节。按下面顺序施工，并为每个点位留下调试记录，后续运维才有依据。"), kicker="INSTALLATION GUIDE") +
         T.section("Installation sequence" if en else "安装与调试六步", T.steps(steps6, lang), alt=True) +
         T.section("Commissioning checklist" if en else "通电前与带载检查表", T.data_table(["Item", "Check", "Acceptance"] if en else ["项目", "检查内容", "合格标准 / 记录方式"], checks), kicker="CHECKLIST") +
-        T.section("Safety notes" if en else "安全注意事项", T.notice("DC 300–400 V is a hazardous voltage. Only qualified electrical personnel may install, energise or service this equipment. Isolate and lock the head-end, wait for capacitors to discharge, and verify zero voltage before touching conductors." if en else "DC 300–400 V 属于危险电压。安装、送电与检修必须由具备资质的电气人员执行；操作前将局端隔离开关上锁，等待电容放电并验电确认无电压。", "info"), kicker="SAFETY", alt=True) +
+        T.section("Safety notes" if en else "安全注意事项", T.notice("DC 400–1500 V is a hazardous voltage. Only qualified electrical personnel may install, energise or service this equipment. Isolate and lock the head-end, wait for capacitors to discharge, and verify zero voltage before touching conductors." if en else "DC 400–1500 V 属于危险电压。安装、送电与检修必须由具备资质的电气人员执行；操作前将局端隔离开关上锁，等待电容放电并验电确认无电压。", "info"), kicker="SAFETY", alt=True) +
         T.cta("Need installation support or commissioning supervision?" if en else "需要安装指导或现场调试支持？",
               "We provide drawings, remote support and optional on-site commissioning training." if en else "提供系统图、接线图、远程指导与可选现场调试培训，项目交付更稳妥。",
               [("Contact engineering", "en/contact/", "primary"), ("Download checklist", "assets/files/" + site["key"] + "-site-survey-checklist.pdf", "ghost-light")] if en else

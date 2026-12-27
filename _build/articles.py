@@ -12,11 +12,11 @@ import catalog
 
 # 各站文章中的示例参数与常用设备
 SITE_EXAMPLE = {
-    "zhiliu": {"dist": 8, "load": 3, "volt": 350, "section": 70, "dev": "ZGY-SG 电源发生器 + ZGY-RT 远端机", "scene": "高速/隧道/监控站点"},
-    "suidao": {"dist": 6, "load": 4, "volt": 350, "section": 70, "dev": "ZGY-SG 电源发生器 + ZGY-ITB 户外隔离转换器", "scene": "隧道洞口与洞内分区"},
-    "gaosu": {"dist": 10, "load": 3, "volt": 350, "section": 95, "dev": "ZGY-SG 电源发生器 + ZGY-RT 远端机", "scene": "ETC 门架与路侧点位"},
-    "cctv": {"dist": 5, "load": 1.5, "volt": 350, "section": 35, "dev": "ZGY-SG 电源发生器 + ZGY-RT/IP67 模块", "scene": "监控立杆与前端箱"},
-    "tongxin": {"dist": 8, "load": 2, "volt": 350, "section": 50, "dev": "ZGY-RM 模块化机架 + ZGY-RT 远端机", "scene": "5G 站点与通信机房"},
+    "zhiliu": {"dist": 8, "load": 3, "volt": 750, "section": 70, "dev": "ZGY-SG 电源发生器 + ZGY-RT 远端机", "scene": "高速/隧道/监控站点"},
+    "suidao": {"dist": 6, "load": 4, "volt": 750, "section": 70, "dev": "ZGY-SG 电源发生器 + ZGY-ITB 户外隔离转换器", "scene": "隧道洞口与洞内分区"},
+    "gaosu": {"dist": 10, "load": 3, "volt": 750, "section": 95, "dev": "ZGY-SG 电源发生器 + ZGY-RT 远端机", "scene": "ETC 门架与路侧点位"},
+    "cctv": {"dist": 5, "load": 1.5, "volt": 750, "section": 35, "dev": "ZGY-SG 电源发生器 + ZGY-RT/IP67 模块", "scene": "监控立杆与前端箱"},
+    "tongxin": {"dist": 8, "load": 2, "volt": 750, "section": 50, "dev": "ZGY-RM 模块化机架 + ZGY-RT 远端机", "scene": "5G 站点与通信机房"},
 }
 
 CAT_MAP = {
@@ -237,7 +237,7 @@ def make_daily_posts(site, topics_raw, date_str, count=10):
 
 # 英文文章（每站 6 篇，英文站独立列表）
 EN_TOPICS = [
-    ("How to calculate voltage drop on a 300–400 V DC feeder", "voltage-drop", "voltage drop, cable size, reach"),
+    ("How to calculate voltage drop on a 400–1500 V DC feeder", "voltage-drop", "voltage drop, cable size, reach"),
     ("Five inputs every remote power RFQ should include", "rfq-checklist", "distance, load, voltage, environment, points"),
     ("DC remote power vs local AC connections for scattered loads", "dc-vs-local-ac", "total cost, cable, maintenance"),
     ("IP65 vs IP67: choosing outdoor enclosures and modules", "ip65-vs-ip67", "ingress protection, coastal sites"),
