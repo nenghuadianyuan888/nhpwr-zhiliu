@@ -47,6 +47,8 @@ HEADERS = {
 
 CHANNELS = ["terralink", "meweblink", "chipjourney", "zearches", "develif",
             "quukke", "win55stm", "premiumfreethemes", "winsparkcl", "womokc", "register12", "register84",
+            "crossroads66", "roster60", "cornerstone85", "meadow44", "bindery55", "anchor59", "junction77",
+            "keystone54", "broadside", "bindery75", "manifest68", "marginalia", "lodestone79",
             "curlship", "risecsp", "zypid",
             "telegraph"]
 DONE_STATUS = ("published", "submitted", "pending_email_verification", "root_domain_only")
@@ -342,6 +344,19 @@ SIMPLE_DIRS = {
     "womokc": ("https://www.womokc.top", "https://www.womokc.top/category/manufacturing-concerns-supply-chains"),
     "register12": ("https://www.temizlikiselbisesi.xyz", "https://www.temizlikiselbisesi.xyz/category/production-and-industrial-supply"),
     "register84": ("https://x19hm1wj.top", "https://x19hm1wj.top/category/industrial-operations-manufacture"),
+    "crossroads66": ("https://prestige-auto174.xyz", "https://prestige-auto174.xyz/category/industrial-supply"),
+    "roster60": ("https://togelonlen88.xyz", "https://togelonlen88.xyz/category/industrial-plant-supply-depots"),
+    "cornerstone85": ("https://stephaniegault.xyz", "https://stephaniegault.xyz/category/manufacturing-industry-record"),
+    "meadow44": ("https://seastar1.xyz", "https://seastar1.xyz/category/trade-and-manufacture"),
+    "bindery55": ("https://www.tian111.xyz", "https://www.tian111.xyz/category/industry-trade"),
+    "anchor59": ("https://voxy88gas.xyz", "https://voxy88gas.xyz/category/workshop-trades-manufacture"),
+    "junction77": ("https://tongjuyuan.top", "https://tongjuyuan.top/category/industry-fabrication-zone"),
+    "keystone54": ("https://psychiclovereading.top", "https://psychiclovereading.top/category/industrial-manufacturing-log"),
+    "broadside": ("https://sevendownload.xyz", "https://sevendownload.xyz/category/industry-manufacture-and-trade"),
+    "bindery75": ("https://www.superpolaolx500.xyz", "https://www.superpolaolx500.xyz/category/foundries-works"),
+    "manifest68": ("https://violincenter.top", "https://violincenter.top/category/workshop-mill"),
+    "marginalia": ("https://www.santonigeek.xyz", "https://www.santonigeek.xyz/category/industrial-affairs-desk"),
+    "lodestone79": ("https://www.setia888oke.xyz", "https://www.setia888oke.xyz/category/industrial-operations"),
 }
 
 
@@ -437,6 +452,19 @@ ATTEMPTERS = {
     "womokc": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["womokc"]),
     "register12": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["register12"]),
     "register84": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["register84"]),
+    "crossroads66": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["crossroads66"]),
+    "roster60": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["roster60"]),
+    "cornerstone85": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["cornerstone85"]),
+    "meadow44": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["meadow44"]),
+    "bindery55": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["bindery55"]),
+    "anchor59": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["anchor59"]),
+    "junction77": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["junction77"]),
+    "keystone54": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["keystone54"]),
+    "broadside": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["broadside"]),
+    "bindery75": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["bindery75"]),
+    "manifest68": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["manifest68"]),
+    "marginalia": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["marginalia"]),
+    "lodestone79": (lambda base, cat: (lambda p, k, st, d: attempt_simple_dir(p, base, cat)))(*SIMPLE_DIRS["lodestone79"]),
     "curlship": lambda p, k, st, d: attempt_curlship(p, k),
     "risecsp": lambda p, k, st, d: attempt_bookmark(p, *BOOKMARK_SITES["risecsp"], k),
     "zypid": lambda p, k, st, d: attempt_bookmark(p, *BOOKMARK_SITES["zypid"], k),
