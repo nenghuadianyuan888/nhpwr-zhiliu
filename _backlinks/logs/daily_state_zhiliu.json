@@ -1,6 +1,6 @@
 {
   "site": "zhiliu",
-  "updated_at": "2026-12-29T16:49:07+08:00",
+  "updated_at": "2026-12-30T16:35:16+08:00",
   "directories": {
     "terralink": {
       "status": "published",
@@ -34,9 +34,9 @@
     },
     "telegraph": {
       "status": "published",
-      "url": "https://telegra.ph/750V直流远供询价要提供哪些参数6项资料清单--Nenghua-DC-Remote-Power-12-29",
-      "detail": "Telegraph 新页面已发布，指向 https://zhiliu.nhpwr.com/news/daily-20261229-10/",
-      "at": "2026-12-29T16:49:05+08:00"
+      "url": "https://telegra.ph/远供电源线询价要提供哪些参数6项资料清单--Nenghua-DC-Remote-Power-12-30",
+      "detail": "Telegraph 新页面已发布，指向 https://zhiliu.nhpwr.com/news/daily-20261230-10/",
+      "at": "2026-12-30T16:35:16+08:00"
     },
     "quukke": {
       "status": "published",
@@ -331,6 +331,13 @@
         "title": "750V直流远供：询价要提供哪些参数？6项资料清单 | Nenghua DC Remote Power",
         "target": "https://zhiliu.nhpwr.com/news/daily-20261229-10/",
         "at": "2026-12-29T16:49:05+08:00"
+      },
+      {
+        "date": "2026-12-30",
+        "url": "https://telegra.ph/远供电源线询价要提供哪些参数6项资料清单--Nenghua-DC-Remote-Power-12-30",
+        "title": "远供电源线：询价要提供哪些参数？6项资料清单 | Nenghua DC Remote Power",
+        "target": "https://zhiliu.nhpwr.com/news/daily-20261230-10/",
+        "at": "2026-12-30T16:35:16+08:00"
       }
     ],
     "access_token": "aea69a9ed7ebed92bcdf8b92272b26a9e8bc892b735970ebdfe7d3c67431"
