@@ -20,7 +20,7 @@ import pages_core as PC
 import pages_tools as PT
 from templates import esc
 
-TODAY = "2026-12-27"
+TODAY = datetime.date.today().isoformat()
 
 
 def _font_path(name):
@@ -265,6 +265,11 @@ def write_sitemaps(site, out, all_pages):
     base = site["base_url"]
     def url(rel):
         return T.url_for(base, rel)
+    post_dates = {}
+    for _pp in site.get("posts", []):
+        post_dates["news/%s/" % _pp["key"]] = _pp.get("date") or TODAY
+    for _pp in site.get("en_posts", []):
+        post_dates["en/news/%s/" % _pp["key"]] = _pp.get("date") or TODAY
     items = []
     for p in all_pages:
         rel = p["rel"]
@@ -277,7 +282,8 @@ def write_sitemaps(site, out, all_pages):
             alts = (f'\n    <xhtml:link rel="alternate" hreflang="zh-CN" href="{url(zh_rel)}"/>'
                     f'\n    <xhtml:link rel="alternate" hreflang="en" href="{url(en_rel)}"/>'
                     f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url(zh_rel)}"/>')
-        items.append(f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{p.get("changefreq","weekly")}</changefreq>\n    <priority>{p.get("priority","0.8")}</priority>{alts}\n  </url>')
+        lastmod = post_dates.get(rel, TODAY)
+        items.append(f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>{p.get("changefreq","weekly")}</changefreq>\n    <priority>{p.get("priority","0.8")}</priority>{alts}\n  </url>')
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(items) + '\n</urlset>\n')
     open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(xml)
