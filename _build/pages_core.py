@@ -805,7 +805,7 @@ def sitemap_page(site, zh, lang, all_rels):
                   ("选型与计算", [p["rel"] for p in site["pages"] if p["rel"].startswith("selection")]),
                   ("案例中心", [p["rel"] for p in site["pages"] if p["rel"].startswith("cases")]),
                   ("服务支持", [p["rel"] for p in site["pages"] if p["rel"].startswith("support")]),
-                  ("新闻资讯", ["news/"] + [p["rel"] for p in site["posts"]]),
+                  ("新闻资讯", ["news/"] + [p["rel"] for p in site["posts"]][:240]),
                   ("关于我们", ["about/"] + [p["rel"] for p in site["about_pages"] if p["rel"] != "about/"]),
                   ("联系我们", ["contact/"]), ("其他", ["privacy/", "sitemap/", "en/"])]
     else:
@@ -814,7 +814,7 @@ def sitemap_page(site, zh, lang, all_rels):
                   ("Sizing & Tools", [r for r in all_rels if r.startswith("en/selection")]),
                   ("Cases", [r for r in all_rels if r.startswith("en/cases")]),
                   ("Support", [r for r in all_rels if r.startswith("en/support")]),
-                  ("News", ["en/news/"] + [p["rel"] for p in site["en_posts"]]),
+                  ("News", ["en/news/"] + [p["rel"] for p in site["en_posts"]][:240]),
                   ("About", [r for r in all_rels if r.startswith("en/about")]),
                   ("Contact", ["en/contact/"]), ("Other", ["en/privacy/", "en/sitemap/", ""])]
     by_rel = {p["rel"]: p for p in site["pages"]}
@@ -842,8 +842,7 @@ def sitemap_page(site, zh, lang, all_rels):
             else:
                 z = by_rel.get(r)
                 label = z["name"] if z else {"privacy/": "隐私政策", "sitemap/": "网站地图"}.get(r, r)
-            html += f'<li><a href="{{{{{r}}}}}">{esc(label)}</a></li>'
-        html = html  # keep sequence
+            lis += f'<li><a href="{{{{{r}}}}}">{esc(label)}</a></li>'
         group_titles.append(f'<div class="sitemap-group"><h2>{esc(title)}</h2><ul class="sitemap-list">{lis}</ul></div>')
     content = T.section("", T.lead("All pages on this site, grouped by section. For search engines, use sitemap.xml." if en else "本站全部页面按栏目列出；搜索引擎请使用 sitemap.xml。") + '<div class="sitemap-groups">' + "".join(group_titles) + "</div>", kicker="SITE MAP")
     banner = bn("Site Map" if en else "网站地图", "Complete index of Chinese and English pages." if en else "中英文页面完整索引。", None, "SITE MAP", cls="compact")

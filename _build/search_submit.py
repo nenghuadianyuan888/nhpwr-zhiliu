@@ -96,14 +96,27 @@ def main():
     result = {"at": now_iso(), "site": key, "host": host, "url_count": len(urls)}
     # 1) Bing / IndexNow full sitemap URL set once (daily new URLs are handled by daily_publish.py)
     if a.force or not state.get("full_indexnow_at"):
-        payload = {"host": host, "key": index_key, "keyLocation": key_url, "urlList": urls}
+        # IndexNow 单次请求最多 10000 条 URL；全站 1.6 万条以上时分批提交，每批 5000 条
+        chunk_size = 5000
+        nbatch = (len(urls) + chunk_size - 1) // chunk_size
         res = []
-        for ep in ("https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"):
-            st, body = post_json(ep, payload)
-            res.append({"endpoint": ep, "status": st, "body": body})
-            print(f"IndexNow full {ep} -> HTTP {st} {body[:100]}")
+        ok_chunks = 0
+        for bi in range(nbatch):
+            chunk = urls[bi * chunk_size:(bi + 1) * chunk_size]
+            payload = {"host": host, "key": index_key, "keyLocation": key_url, "urlList": chunk}
+            chunk_ok = False
+            for ep in ("https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"):
+                st, body = post_json(ep, payload, timeout=60)
+                res.append({"endpoint": ep, "batch": bi + 1, "count": len(chunk), "status": st,
+                            "body": body[:120]})
+                print(f"IndexNow full {ep} batch {bi + 1}/{nbatch} n={len(chunk)} -> HTTP {st} {body[:100]}")
+                if st in (200, 202):
+                    chunk_ok = True
+            if chunk_ok:
+                ok_chunks += 1
         result["indexnow_full"] = res
-        if any(x["status"] in (200, 202) for x in res):
+        result["indexnow_batches"] = {"total": nbatch, "ok": ok_chunks, "chunk_size": chunk_size}
+        if ok_chunks == nbatch:
             state["full_indexnow_at"] = now_iso()
             state["full_indexnow_count"] = len(urls)
 

@@ -26,9 +26,9 @@ def plan_path(key):
 
 
 def load_plan(key):
-    """主批量计划（5000 篇）+ 扩词计划（每站 1000 篇，key 顺延 bulk-5001 起）。"""
+    """主批量计划（5000 篇）+ 扩词计划（每站 1000 篇，bulk-5001 起）+ 产品词计划（每站 10000 篇，bulk-6001 起）。"""
     out = []
-    for fn in (f"bulk_plan_{key}.json", f"expand_plan_{key}.json"):
+    for fn in (f"bulk_plan_{key}.json", f"expand_plan_{key}.json", f"product_plan_{key}.json"):
         p = os.path.join(HERE, fn)
         if os.path.exists(p):
             with open(p, encoding="utf-8") as f:
@@ -249,6 +249,10 @@ def compute(it):
 
 
 def make_post(it, site):
+    fam = it.get("fam")
+    if fam in ("jl", "sd"):
+        import prod_lib
+        return prod_lib.make_post(it, site)
     kw = it["kw"]
     scene = it["scene"]
     seed = _h(it["key"] + kw + it["title"])
