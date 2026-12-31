@@ -6,7 +6,7 @@ GitHub Pages 会为已验证的自定义域名自动签发并续期 Let's Encryp
   1. 读取仓库 Pages 设置（cname / https_enforced / https_certificate）；
   2. 若未强制 HTTPS，则调用 API 打开 https_enforced；
   3. 若证书状态不是 approved，或 30 天内到期，则触发 Pages 重新构建以重新签发/续期；
-  4. 用 openssl 直连站点读取线上证书到期时间，写入 _maintenance/https_status.json 归档。
+  4. 用 openssl 直连站点读取线上证书到期时间，并验证 http:// 是否自动跳转到 https://，写入 _maintenance/https_status.json 归档。
 
 用法：python3 _maintenance/https_check.py --key zhiliu [--git-sync]
 环境变量：GITHUB_TOKEN（Actions 内置令牌，需 pages:write 权限）
@@ -75,6 +75,25 @@ def live_cert(host, port=443):
 
 
 
+def https_redirect(domain):
+    """检查 http:// 访问是否自动 301/308 跳转到 https://（Cloudflare Always Use HTTPS / GitHub Pages 强制 HTTPS）。"""
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    try:
+        req = urllib.request.Request("http://%s/" % domain, method="GET", headers={"User-Agent": "Mozilla/5.0"})
+        opener = urllib.request.build_opener(NoRedirect)
+        try:
+            with opener.open(req, timeout=15) as r:
+                code, loc = r.status, r.headers.get("Location", "")
+        except urllib.error.HTTPError as e:
+            code, loc = e.code, e.headers.get("Location", "")
+        ok = code in (301, 302, 307, 308) and loc.lower().startswith("https://")
+        return {"ok": ok, "status": code, "location": loc[:160]}
+    except Exception as e:  # noqa
+        return {"ok": False, "error": str(e)[:160]}
+
+
 def origin_probe(domain):
     """直连 GitHub Pages 源站 IP 读证书：判断 GitHub 是否为该自定义域名签发了证书（Cloudflare 代理后边缘证书无法反映源站）。"""
     ips = ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"]
@@ -128,7 +147,7 @@ def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     domain = D.SITES[a.key]["domain"]
     status = {"key": a.key, "domain": domain, "checked_at": now_iso(), "repo": repo,
-              "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书（未走代理时）；域名经 Cloudflare 代理时由 Cloudflare 边缘证书自动续期；本任务每周巡检到期时间并在异常时触发续期", "actions": []}
+              "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书（未走代理时）；域名经 Cloudflare 代理时由 Cloudflare 边缘证书自动续期；本任务每天巡检：证书到期时间、http→https 跳转，异常时触发续期/记录告警", "actions": []}
 
     if token and repo:
         code, pg = api("GET", f"/repos/{repo}/pages", token)
@@ -174,13 +193,18 @@ def main():
     # 3) 线上证书（边缘证书）到期时间
     live = live_cert(domain)
     status["live_cert"] = live
+    # 3a) http:// 是否自动跳转到 https://
+    redir = https_redirect(domain)
+    status["http_to_https"] = redir
+    if not redir.get("ok"):
+        status["actions"].append({"op": "http_redirect_missing", "result": "http:// 未自动跳转到 https://，需在 Cloudflare SSL/TLS 打开 Always Use HTTPS 或使用 Redirect Rule", "detail": redir})
     # 3b) GitHub Pages 源站是否已给该自定义域名签发证书
     origin = origin_probe(domain)
     status["origin_cert"] = origin
     if origin.get("matches_domain") is False:
         status["actions"].append({"op": "origin_cert_note", "result": "GitHub Pages 源站未返回该域名证书：域名经 Cloudflare 代理时 GitHub 无法完成域名校验；HTTPS 由 Cloudflare 边缘证书提供并自动续期"})
-    if live.get("ok") and live.get("days_left", 999) <= 20:
-        status["actions"].append({"op": "warn", "result": f"线上证书 {live['days_left']} 天后到期，边缘证书由 Cloudflare 自动续期，若未续期需检查 Cloudflare SSL/TLS 设置"})
+    if live.get("ok") and live.get("days_left", 999) <= 30:
+        status["actions"].append({"op": "warn", "result": f"线上证书 {live['days_left']} 天后到期，边缘证书由 Cloudflare 自动续期（到期前 30 天内续签），若临近到期未换新需检查 Cloudflare SSL/TLS 设置"})
 
     out = os.path.join(HERE, "https_status.json")
     old = None
@@ -192,6 +216,7 @@ def main():
     keep = old.get("history", []) if isinstance(old, dict) else []
     brief = {"at": status["checked_at"], "https_enforced": status.get("https_enforced"),
              "pages_cert_state": status.get("pages_cert_state"), "pages_cert_expires_at": status.get("pages_cert_expires_at"),
+             "http_to_https_ok": bool(redir.get("ok")), "http_status": redir.get("status"),
              "live_not_after": live.get("not_after"), "live_days_left": live.get("days_left")}
     keep.append(brief)
     status["history"] = keep[-24:]

@@ -2,11 +2,11 @@ name: HTTPS cert renew
 
 # 自定义域名 HTTPS 证书巡检 + 自动续期触发。
 # GitHub Pages 为自定义域名自动签发并续期 Let's Encrypt 证书；Cloudflare 边缘证书同样自动续期。
-# 本工作流每周巡检：未强制 HTTPS 自动打开；证书非 approved 或 30 天内到期自动触发 Pages 重建重新签发；
+# 本工作流每天巡检：未强制 HTTPS 自动打开；证书非 approved 或 30 天内到期自动触发 Pages 重建重新签发；
 # 并直连站点读取线上证书到期时间写入 _maintenance/https_status.json。全部在 GitHub 服务器执行。
 on:
   schedule:
-    - cron: '15 3 * * 1'   # 每周一 UTC 03:15 = 北京时间 11:15
+    - cron: '15 3 * * *'   # 每天 UTC 03:15 = 北京时间 11:15
   workflow_dispatch:
   push:
     paths:
