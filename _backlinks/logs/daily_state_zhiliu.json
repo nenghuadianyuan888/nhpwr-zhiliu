@@ -1,6 +1,6 @@
 {
   "site": "zhiliu",
-  "updated_at": "2026-12-31T16:33:28+08:00",
+  "updated_at": "2026-12-31T22:20:00+08:00",
   "directories": {
     "terralink": {
       "status": "published",
@@ -21,10 +21,10 @@
       "at": "2026-12-27T12:30:00+08:00"
     },
     "zearches": {
-      "status": "pending_email_verification",
+      "status": "booked",
       "url": "https://zearches.com/booking.php",
-      "detail": "Zearches 已收件，发布需在 18766446695@163.com 邮箱点验证码/确认链接",
-      "at": "2026-12-27T12:30:00+08:00"
+      "detail": "邮箱验证通过，已预约免费发布：2027-01-31 00:15 UTC，booking ref 6287d07fcd36a7fe3ee47f805cde9c9f（State: Reserved）",
+      "at": "2026-12-31T22:20:00+08:00"
     },
     "develif": {
       "status": "published",
