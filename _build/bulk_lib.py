@@ -26,11 +26,14 @@ def plan_path(key):
 
 
 def load_plan(key):
-    p = plan_path(key)
-    if not os.path.exists(p):
-        return []
-    with open(p, encoding="utf-8") as f:
-        return json.load(f)
+    """主批量计划（5000 篇）+ 扩词计划（每站 1000 篇，key 顺延 bulk-5001 起）。"""
+    out = []
+    for fn in (f"bulk_plan_{key}.json", f"expand_plan_{key}.json"):
+        p = os.path.join(HERE, fn)
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                out.extend(json.load(f))
+    return out
 
 
 # ---------------- 文案池 ----------------
