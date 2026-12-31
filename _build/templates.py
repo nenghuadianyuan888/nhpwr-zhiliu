@@ -196,20 +196,30 @@ def notice(text, kind='info'):
 # ---------------------------------------------------------------------------
 # 页头 / banner / 面包屑 / 页脚 / 浮窗
 # ---------------------------------------------------------------------------
-def logo_svg(site, light=False):
+def _logo_body(light=False):
     c1 = '#ffffff' if light else '#1860B2'
     c2 = '#8fc6ff' if light else '#2f7ad6'
     c3 = '#ffffff' if light else '#0d3b6e'
     c5 = '#a9c6e8' if light else '#5c7fa6'
     sub = 'REMOTE POWER SYSTEMS'
     return (
-        f'<svg class="logo-svg" viewBox="0 0 236 48" role="img" aria-label="NH POWER 能华机电 {esc(site["name_en"])}">'
         f'<text x="0" y="27" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="27" fill="{c1}">NH<tspan fill="{c2}">POWER</tspan></text>'
         f'<line x1="151" y1="4" x2="151" y2="31" stroke="{c5}" stroke-width="1.4"/>'
         f'<text x="160" y="25" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif" font-weight="700" font-size="19" fill="{c3}">能华机电</text>'
         f'<text x="0" y="43" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="8.3" letter-spacing="1.45" fill="{c5}">{sub}</text>'
-        '</svg>'
     )
+
+
+# 站标两种配色（页头深色字 / 页脚白色字）合并进雪碧图 assets/img/icons.svg，页面只保留 <use>
+LOGO_SYMBOLS = {
+    'logo-dark': ('0 0 236 48', _logo_body(False)),
+    'logo-light': ('0 0 236 48', _logo_body(True)),
+}
+
+
+def logo_svg(site, light=False):
+    return ('<svg class="logo-svg" viewBox="0 0 236 48" role="img" aria-label="NH POWER 能华机电 ' + esc(site["name_en"]) + '">'
+            '<use href="{{assets/img/icons.svg#i-' + ('logo-light' if light else 'logo-dark') + '}}"/></svg>')
 
 
 NAV = [
@@ -411,7 +421,8 @@ def render_float_widget(site, lang, root):
 # ---------------------------------------------------------------------------
 # 结构化数据与整页渲染
 # ---------------------------------------------------------------------------
-def base_schema(site):
+def base_schema(site, home=True):
+    """全站通用结构化数据：Organization 每页保留；WebSite 只在首页/英文首页输出（内页 6000+ 页省去重复段）。"""
     base = site['base_url']
     org = {
         '@context': 'https://schema.org', '@type': 'Organization',
@@ -430,7 +441,7 @@ def base_schema(site):
         'publisher': {'@id': base + '/#organization'},
         'potentialAction': {'@type': 'SearchAction', 'target': base + '/sitemap/', 'query-input': 'required name=query'},
     }
-    return [org, website]
+    return [org, website] if home else [org]
 
 
 def breadcrumb_schema(site, page):
@@ -468,7 +479,7 @@ def render_page(site, page, root, footer_cols):
     else:
         lang_href = href(root, pair) if pair is not None else href(root, '')
 
-    schemas = base_schema(site)
+    schemas = base_schema(site, home=(rel in ('', 'en/')))
     if rel not in ('', 'en/'):
         schemas.append(breadcrumb_schema(site, page))
     schemas.extend(page.get('schema') or [])
@@ -478,10 +489,11 @@ def render_page(site, page, root, footer_cols):
     desc = page['desc']
     keywords = page.get('keywords', '')
     content = resolve_refs(page['content'], root)
-    header = render_header(site, lang, page.get('nav', ''), root, lang_href)
-    banner = render_banner(page, site, root) if page.get('banner') else ''
-    crumb = render_breadcrumb(page, root, site)
-    footer = render_footer(page, site, root, footer_cols)
+    # 页头/页脚/面包屑里也有雪碧图 {{assets/...#i-xxx}} 占位，统一解析为相对根路径
+    header = resolve_refs(render_header(site, lang, page.get('nav', ''), root, lang_href), root)
+    banner = resolve_refs(render_banner(page, site, root), root) if page.get('banner') else ''
+    crumb = resolve_refs(render_breadcrumb(page, root, site), root)
+    footer = resolve_refs(render_footer(page, site, root, footer_cols), root)
     widget = resolve_refs(render_float_widget(site, lang, root), root)
     og_image = site['base_url'] + '/' + page.get('og_image', 'assets/img/og-cover.jpg')
     kw = f'\n<meta name="keywords" content="{esc(keywords)}">' if keywords else ''

@@ -100,9 +100,17 @@ def page_for(site, zh, lang):
 # ---------------------------------------------------------------------------
 # 文件写盘与附加文件
 # ---------------------------------------------------------------------------
+_WS_TAG = re.compile(r">\s+<")
+
+
+def minify_html(html):
+    """压缩 HTML：去掉标签之间的换行/缩进（不碰标签内文本、脚本与 JSON-LD 数据）。"""
+    return _WS_TAG.sub("><", html).strip()
+
+
 def write_page(out, page, site):
     rel = page["rel"]
-    html = T.render_page(site, page, "", site["footer_cols"])
+    html = minify_html(T.render_page(site, page, "", site["footer_cols"]))
     if rel == "":
         path = os.path.join(out, "index.html")
     elif rel.endswith("/"):
@@ -121,12 +129,61 @@ def stub_zh(rel, name, title, desc, kw, ptype="页面"):
 
 def copy_assets(site, out):
     dst = os.path.join(out, "assets")
-    shutil.copytree(os.path.join(HERE, "assets_base"), dst, dirs_exist_ok=True)
+    # fonts/ 只供构建时生成 PDF 与 OG 封面（_font_path 直接读 assets_base/fonts），不发布到站点，省 5.3MB
+    shutil.copytree(os.path.join(HERE, "assets_base"), dst, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("fonts", "__pycache__", "*.pyc"))
     os.makedirs(os.path.join(dst, "files"), exist_ok=True)
+    # 图标/站标雪碧图：全站 <use> 引用同一个文件
+    import icons
+    open(os.path.join(dst, "img", "icons.svg"), "w", encoding="utf-8").write(icons.sprite_svg(T.LOGO_SYMBOLS))
     # favicon
     svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1860b2"/><text x="32" y="40" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="#fff">NH</text><path d="M40 44h14" stroke="#8ec8ff" stroke-width="4" stroke-linecap="round"/></svg>'''
     open(os.path.join(dst, "img", "favicon.svg"), "w", encoding="utf-8").write(svg)
     return dst
+
+
+_ASSET_REF_RE = re.compile(r'assets/[A-Za-z0-9_./%\-]+')
+_TEXT_EXT = (".html", ".htm", ".css", ".js", ".json", ".xml", ".txt", ".svg", ".webmanifest", ".md")
+
+
+def prune_unused_assets(out):
+    """压缩站点体积：删除输出目录 assets/ 下未被任何页面/样式/脚本引用的文件，并清理空目录。"""
+    refs = set()
+    for root, dirs, files in os.walk(out):
+        rel_root = os.path.relpath(root, out).replace(os.sep, "/")
+        top = rel_root.split("/")[0]
+        if top in ("_build", "_backlinks", "_ops", "_maintenance", ".git", ".github", "dist", "node_modules"):
+            dirs[:] = []
+            continue
+        for f in files:
+            if not f.lower().endswith(_TEXT_EXT):
+                continue
+            try:
+                s = open(os.path.join(root, f), encoding="utf-8", errors="ignore").read()
+            except Exception:
+                continue
+            for m in _ASSET_REF_RE.findall(s):
+                refs.add(m.rstrip("/"))
+    assets_dir = os.path.join(out, "assets")
+    removed, freed = 0, 0
+    for root, dirs, files in os.walk(assets_dir, topdown=False):
+        for f in files:
+            fp = os.path.join(root, f)
+            rel = os.path.relpath(fp, out).replace(os.sep, "/")
+            if rel not in refs:
+                try:
+                    freed += os.path.getsize(fp)
+                    os.remove(fp)
+                    removed += 1
+                except OSError:
+                    pass
+        if root != assets_dir and not os.listdir(root):
+            try:
+                os.rmdir(root)
+            except OSError:
+                pass
+    print(f"ASSETS_PRUNED out={out} removed={removed} freed={freed/1048576:.2f}MB")
+    return removed, freed
 
 
 def make_og_cover(site, out):
@@ -478,7 +535,7 @@ def make_404(site, out):
             "banner": PC.bn("404" if not en else "Page not found", "抱歉，您访问的页面不存在或已移动。可以返回首页，或从产品中心重新进入。" if not en else "Sorry, the page you requested does not exist or has moved. Return to the homepage or browse products.", None, "404", cls="compact"),
             "content": content,
         }
-        html = T.render_page(site, p, "", site["footer_cols"])
+        html = minify_html(T.render_page(site, p, "", site["footer_cols"]))
         path = os.path.join(out, "404.html" if not en else "en/404.html")
         os.makedirs(os.path.dirname(path) or out, exist_ok=True)
         open(path, "w", encoding="utf-8").write(html)
@@ -493,10 +550,12 @@ Static bilingual website for **{site['domain']}** (NH POWER / Jinan Nenghua).
 - 产品中心 / Products, 解决方案 / Solutions, 选型指南 / Sizing guide, 压降计算器 / Voltage-drop calculator, 案例 / Cases, 支持 / Support, 新闻 / News, 关于 / About, 联系 / Contact
 - Every inner page has a banner; product images are customer photos cut out with transparent background.
 - SEO/GEO: semantic HTML, canonical + hreflang, sitemap.xml / sitemap-en.xml, robots.txt, JSON-LD (Organization, WebSite, Breadcrumb, Product, FAQPage, Article), RSS, llms.txt / llms-full.txt, `ai/*.json`, `data/geo.json`.
-- Daily automation: `.github/workflows/daily-auto.yml` regenerates 10 Chinese news articles per day at 08:20 Beijing time, commits the site, deploys `gh-pages`, and pushes URLs to IndexNow.
+- Daily automation: `.github/workflows/daily-auto.yml` expands 10 long-tail keywords, generates 10 Chinese news articles per day at 08:20 Beijing time, rebuilds the site, commits, deploys `gh-pages`, and pushes URLs to IndexNow.
+- Keyword expansion: `_build/keyword_expand.py` combines `场景 × 核心词 × 问题模板` into a long-tail keyword pool (`_build/kw_pool_{site['key']}.json`); each day takes 10 unused keywords (ledger kept in the pool) and `daily_gen.py` writes one article per keyword (`make_kw_posts`), skipping the day when its articles already exist (idempotent).
+- Size: unreferenced assets and build-only fonts are pruned at publish time, inline SVG icons/logo are served from one sprite (`assets/img/icons.svg`), HTML is minified (`_build/build.py`); source images are re-encoded with `_build/compress_assets.py`.
 - Source: `_build/` (pure Python 3, no third-party runtime dependencies except Pillow & reportlab for local asset generation; CI only needs Python 3 + requests).
 - Rebuild locally: `python3 _build/build.py --site {site['key']}`
-- Daily generation: `python3 _build/daily_gen.py --site {site['key']}` then `python3 _build/daily_publish.py --site {site['key']}`
+- Daily generation: `python3 _build/keyword_expand.py --site {site['key']}` → `python3 _build/daily_gen.py --site {site['key']}` → `python3 _build/build.py --site {site['key']}` → `python3 _build/daily_publish.py --site {site['key']}`
 
 Contact: {D.COMPANY['tel']} · {D.COMPANY['mobile']} · {D.COMPANY['email']} · {D.COMPANY['addr']}
 """
@@ -563,6 +622,8 @@ def build_site(key, out):
     write_sitemaps(site, out, all_pages)
     write_seo_files(site, out, all_pages)
     write_readme(site, out)
+    # 压缩站点体积：裁掉未被引用的图片/字体等静态资源
+    prune_unused_assets(out)
     # 保存页面清单供校验
     os.makedirs(os.path.join(out, "data"), exist_ok=True)
     built = [{"rel": p["rel"], "lang": p["lang"], "title": p["title"], "type": p.get("ptype", "")}

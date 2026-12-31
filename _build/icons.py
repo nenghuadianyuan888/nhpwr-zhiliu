@@ -51,6 +51,23 @@ ICONS = {
 }
 
 
+# 图标改为外链雪碧图（assets/img/icons.svg）+ <use> 引用：
+# 每个页面原本内联 15 个 SVG 约 5KB，改为 <use> 后约 1.2KB，单站 6000+ 文章页可省 25MB 左右。
+_SPRITE_ATTR = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
+
+
+def sprite_svg(extra=None):
+    """生成雪碧图文件内容：全部线性图标 + 附加 symbol（如站标 logo-dark / logo-light）。"""
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" style="display:none">']
+    for name, svg in ICONS.items():
+        body = svg.split('>', 1)[1].rsplit('</svg>', 1)[0]
+        out.append(f'<symbol id="i-{name}" viewBox="0 0 24 24"><g {_SPRITE_ATTR}>{body}</g></symbol>')
+    for name, (vb, body) in (extra or {}).items():
+        out.append(f'<symbol id="i-{name}" viewBox="{vb}">{body}</symbol>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
 def icon(name, cls='ico'):
-    svg = ICONS.get(name, ICONS['check'])
-    return svg.replace('<svg ', f'<svg class="{cls}" ', 1)
+    n = name if name in ICONS else 'check'
+    return '<svg class="' + cls + '" aria-hidden="true"><use href="{{assets/img/icons.svg#i-' + n + '}}"/></svg>'
