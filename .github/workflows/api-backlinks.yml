@@ -4,7 +4,7 @@ name: API backlinks (telegraph / graph.org / glanote / envs.sh)
 # 平台：telegra.ph、graph.org（Telegraph 镜像）、glanote.com、envs.sh。
 on:
   schedule:
-    - cron: '20 3 * * *'   # 北京时间 11:20，每天一轮
+    - cron: '20 */2 * * *'   # 每 2 小时一轮（telegraph/graph 每 token 约 100 页/30 分钟，超限自动停用等下一轮）
   workflow_dispatch:
     inputs:
       sites:
