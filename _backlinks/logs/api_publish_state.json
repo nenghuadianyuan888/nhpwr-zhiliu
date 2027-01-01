@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T08:33:00+08:00",
+ "updated_at": "2027-01-01T08:33:41+08:00",
  "seq": {
   "telegraph:zhiliu": 30,
   "telegraph:suidao": 30,
@@ -10,7 +10,12 @@
   "graph:suidao": 30,
   "graph:gaosu": 30,
   "graph:cctv": 30,
-  "graph:tongxin": 30
+  "graph:tongxin": 30,
+  "glanote:zhiliu": 2,
+  "glanote:suidao": 2,
+  "glanote:gaosu": 2,
+  "glanote:cctv": 2,
+  "glanote:tongxin": 2
  },
  "tokens": {
   "telegraph": {
@@ -30,7 +35,8 @@
  },
  "counts": {
   "telegraph": 150,
-  "graph": 150
+  "graph": 150,
+  "glanote": 10
  },
  "published": [
   {
@@ -2132,6 +2138,76 @@
    "url": "https://graph.org/通信基站40kW交流远程供电升压装置出厂试验与标准认证说明-01-01-2",
    "title": "通信基站40kW交流远程供电升压装置：出厂试验与标准认证说明",
    "at": "2027-01-01T08:32:59+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/35673a",
+   "title": "远供电源线：拓扑怎么布？点对点、集中供多点与分段比较",
+   "at": "2027-01-01T08:33:05+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/41857a",
+   "title": "隧道洞内设备功耗：拓扑怎么布？点对点、集中供多点与分段比较",
+   "at": "2027-01-01T08:33:09+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/26245e",
+   "title": "高速路侧设备功耗：拓扑怎么布？点对点、集中供多点与分段比较",
+   "at": "2027-01-01T08:33:13+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/aac150",
+   "title": "远距离12V供电不足：拓扑怎么布？点对点、集中供多点与分段比较",
+   "at": "2027-01-01T08:33:17+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/2c429b",
+   "title": "通信远供备电：拓扑怎么布？点对点、集中供多点与分段比较",
+   "at": "2027-01-01T08:33:21+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/8c1919",
+   "title": "模块化直流远供电源机柜报价单：报价前要确认的 6 项参数",
+   "at": "2027-01-01T08:33:25+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/a0381e",
+   "title": "隧道消防段直流远供电源到货验收检查什么？开箱与测试清单",
+   "at": "2027-01-01T08:33:29+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/e7a5e8",
+   "title": "收费站路侧感知远供质保与售后怎么约定？采购前问清",
+   "at": "2027-01-01T08:33:33+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/31331e",
+   "title": "背街小巷监控远供系统询价时为什么要给 8 km 和 150 W？",
+   "at": "2027-01-01T08:33:37+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/95b7ce",
+   "title": "偏远通信站5G基站远供询价时为什么要给 25 km 和 2 kW？",
+   "at": "2027-01-01T08:33:40+08:00"
   }
  ],
  "last_error": null
