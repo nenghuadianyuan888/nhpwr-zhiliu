@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T18:02:40+08:00",
+ "updated_at": "2027-01-01T18:03:01+08:00",
  "seq": {
   "telegraph:zhiliu": 1998,
   "telegraph:suidao": 2078,
@@ -11,10 +11,10 @@
   "graph:gaosu": 2051,
   "graph:cctv": 2051,
   "graph:tongxin": 2051,
-  "glanote:zhiliu": 12,
-  "glanote:suidao": 12,
-  "glanote:gaosu": 12,
-  "glanote:cctv": 12,
+  "glanote:zhiliu": 13,
+  "glanote:suidao": 13,
+  "glanote:gaosu": 13,
+  "glanote:cctv": 13,
   "glanote:tongxin": 12,
   "envssh:zhiliu": 2240,
   "envssh:suidao": 2240,
@@ -222620,10 +222620,10 @@
   }
  ],
  "last_error": {
-  "platform": "graph",
-  "site": "tongxin",
-  "err": "flood: FLOOD_WAIT_1926",
-  "at": "2027-01-01T08:56:47+08:00"
+  "platform": "glanote",
+  "site": "cctv",
+  "err": "RuntimeError: glanote HTTP 500 {\"error\":\"internal server error\"}",
+  "at": "2027-01-01T18:03:01+08:00"
  },
  "tok_ptr": {
   "telegraph:zhiliu": 4,
