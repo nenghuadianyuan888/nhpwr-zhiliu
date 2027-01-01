@@ -1,6 +1,6 @@
 {
   "site": "zhiliu",
-  "updated_at": "2026-12-31T22:20:00+08:00",
+  "updated_at": "2027-01-01T16:53:43+08:00",
   "directories": {
     "terralink": {
       "status": "published",
@@ -21,10 +21,9 @@
       "at": "2026-12-27T12:30:00+08:00"
     },
     "zearches": {
-      "status": "booked",
-      "url": "https://zearches.com/booking.php",
-      "detail": "邮箱验证通过，已预约免费发布：2027-01-31 00:15 UTC，booking ref 6287d07fcd36a7fe3ee47f805cde9c9f（State: Reserved）",
-      "at": "2026-12-31T22:20:00+08:00"
+      "status": "failed",
+      "detail": "Zearches 提交未进入预约:  Free Website Directory &amp; Website Submission | Zearches Skip to content Zearches . Menu Browse directory Latest submissions How it works",
+      "at": "2027-01-01T16:53:43+08:00"
     },
     "develif": {
       "status": "published",
