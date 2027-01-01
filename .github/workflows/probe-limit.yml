@@ -1,0 +1,35 @@
+name: probe telegraph limit (per-token vs per-IP)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import json, requests
+          s = json.load(open("_backlinks/logs/api_publish_state.json", encoding="utf-8"))
+          def try_post(api, tok, tag):
+              nodes = [{"tag":"p","children":["probe "+tag]}]
+              data = {"access_token": tok, "title": "probe "+tag, "author_name":"nhpwr", "content": json.dumps(nodes), "return_content":"false"}
+              r = requests.post(api+"/createPage", data=data, timeout=30)
+              try: j = r.json()
+              except Exception: return "HTTP %s %s" % (r.status_code, r.text[:100])
+              if j.get("ok"): return "OK " + j["result"]["url"]
+              return "ERR " + str(j.get("error"))
+          for plat, api in (("telegraph","https://api.telegra.ph"),("graph","https://api.graph.org")):
+              old = s["tokens"][plat]["zhiliu"]
+              print(plat, "OLD-TOKEN:", try_post(api, old, "old"))
+              for i in range(3):
+                  r = requests.post(api+"/createAccount", data={"short_name":"probe_%s_%d"%(plat,i), "author_name":"probe"}, timeout=30)
+                  j = r.json()
+                  if not j.get("ok"):
+                      print(plat, "NEW-ACC-%d createAccount ERR %s" % (i, j)); continue
+                  tok = j["result"]["access_token"]
+                  print(plat, "NEW-ACC-%d:" % i, try_post(api, tok, "new%d"%i))
+          PY
