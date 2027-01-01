@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T08:56:47+08:00",
+ "updated_at": "2027-01-01T08:57:28+08:00",
  "seq": {
   "telegraph:zhiliu": 101,
   "telegraph:suidao": 101,
@@ -11,11 +11,11 @@
   "graph:gaosu": 101,
   "graph:cctv": 101,
   "graph:tongxin": 101,
-  "glanote:zhiliu": 4,
-  "glanote:suidao": 4,
-  "glanote:gaosu": 4,
-  "glanote:cctv": 4,
-  "glanote:tongxin": 4,
+  "glanote:zhiliu": 6,
+  "glanote:suidao": 6,
+  "glanote:gaosu": 6,
+  "glanote:cctv": 6,
+  "glanote:tongxin": 6,
   "envssh:zhiliu": 80,
   "envssh:suidao": 80,
   "envssh:gaosu": 80,
@@ -41,7 +41,7 @@
  "counts": {
   "telegraph": 500,
   "graph": 500,
-  "glanote": 20,
+  "glanote": 30,
   "envssh": 400
  },
  "published": [
@@ -9984,6 +9984,76 @@
    "url": "https://graph.org/5G基站交流远程供电柜验收100kW-工况损耗与电费测算-01-01-2",
    "title": "5G基站交流远程供电柜验收：100kW 工况损耗与电费测算",
    "at": "2027-01-01T08:56:41+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/a50fb4",
+   "title": "森林防火小功率远程供电升压设备：5km 线路与设备清单",
+   "at": "2027-01-01T08:56:52+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/6cde1d",
+   "title": "综合管廊直流远供电源箱参数：800V 母线安装接线核对要点",
+   "at": "2027-01-01T08:56:56+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/9274d8",
+   "title": "ETC门架可调压远程供电设备报价单：ETC门架户外机柜防护等级与温升",
+   "at": "2027-01-01T08:57:00+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/0b6bac",
+   "title": "安防监控直流远供升压电源品牌：与分散取电的 1.5km 线路测算对比",
+   "at": "2027-01-01T08:57:04+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/c82217",
+   "title": "通信基站直流远供电源系统定制：出厂试验与验收标准说明",
+   "at": "2027-01-01T08:57:07+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/0ae4e6",
+   "title": "矿区200kW高压直流远供系统：巡检项目、备件与告警配置",
+   "at": "2027-01-01T08:57:11+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/94985c",
+   "title": "隧道泵房远程供电系统报价受什么影响？4项成本构成",
+   "at": "2027-01-01T08:57:15+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/fd31a7",
+   "title": "高速公路远距离供电供应商技术响应怎么看？养护工区选型建议",
+   "at": "2027-01-01T08:57:19+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/aa7557",
+   "title": "机场周界48V监控远供质保与售后怎么约定？采购前问清",
+   "at": "2027-01-01T08:57:23+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/8b709d",
+   "title": "通信远距离供电批量采购怎么控成本？铁塔站址选型与配置思路",
+   "at": "2027-01-01T08:57:27+08:00"
   }
  ],
  "last_error": {
