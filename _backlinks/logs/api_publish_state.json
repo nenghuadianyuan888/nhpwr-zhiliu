@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T08:47:43+08:00",
+ "updated_at": "2027-01-01T08:48:22+08:00",
  "seq": {
   "telegraph:zhiliu": 80,
   "telegraph:suidao": 80,
@@ -11,11 +11,11 @@
   "graph:gaosu": 80,
   "graph:cctv": 80,
   "graph:tongxin": 80,
-  "glanote:zhiliu": 2,
-  "glanote:suidao": 2,
-  "glanote:gaosu": 2,
-  "glanote:cctv": 2,
-  "glanote:tongxin": 2,
+  "glanote:zhiliu": 4,
+  "glanote:suidao": 4,
+  "glanote:gaosu": 4,
+  "glanote:cctv": 4,
+  "glanote:tongxin": 4,
   "envssh:zhiliu": 30,
   "envssh:suidao": 30,
   "envssh:gaosu": 30,
@@ -41,7 +41,7 @@
  "counts": {
   "telegraph": 400,
   "graph": 400,
-  "glanote": 10,
+  "glanote": 20,
   "envssh": 150
  },
  "published": [
@@ -6764,6 +6764,76 @@
    "url": "https://graph.org/5G基站远供距离一长就掉压农村宽带接入点先算机房负载再定线径-01-01-2",
    "title": "5G基站远供距离一长就掉压？农村宽带接入点先算机房负载再定线径",
    "at": "2027-01-01T08:47:41+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/45aa4f",
+   "title": "远距离供电设备选型指南：高速公路沿线项目从线缆截面算起",
+   "at": "2027-01-01T08:47:47+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/d18b4f",
+   "title": "运营隧道升压箱尺寸：报价前要确定的 6 项参数",
+   "at": "2027-01-01T08:47:51+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/9cc5d3",
+   "title": "测速卡口30kW远距离供电设备：测速卡口800V 系列参数与配置",
+   "at": "2027-01-01T08:47:55+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/04b1a4",
+   "title": "电子警察直流远供电源配电柜原理：设备、线缆与施工报价构成说明",
+   "at": "2027-01-01T08:47:58+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/1796c7",
+   "title": "通信机房直流远供电源发生器安装图：末端电压偏低的 5 个排查步骤",
+   "at": "2027-01-01T08:48:02+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/198e20",
+   "title": "景区监控直流远供电源质保与售后怎么约定？采购前问清",
+   "at": "2027-01-01T08:48:06+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/544c84",
+   "title": "直流远供电源批量采购怎么控成本？公路隧道选型与配置思路",
+   "at": "2027-01-01T08:48:09+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/d83d1c",
+   "title": "高速远供设备供应商技术响应怎么看？ETC门架选型建议",
+   "at": "2027-01-01T08:48:13+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/bc97a5",
+   "title": "直流远供电源供应商技术响应怎么看？社区监控选型建议",
+   "at": "2027-01-01T08:48:17+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/e9b777",
+   "title": "基站远端机房通信48V远供质保与售后怎么约定？采购前问清",
+   "at": "2027-01-01T08:48:21+08:00"
   }
  ],
  "last_error": null
