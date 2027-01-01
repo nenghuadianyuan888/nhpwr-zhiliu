@@ -16,6 +16,9 @@ on:
       per_platform:
         description: '每站每平台发布篇数'
         default: '30'
+      workers:
+        description: 'envs.sh 并发线程数'
+        default: '1'
 
 permissions:
   contents: write
@@ -43,7 +46,8 @@ jobs:
           SITES: ${{ inputs.sites || 'zhiliu,suidao,gaosu,cctv,tongxin' }}
           PLATFORMS: ${{ inputs.platforms || 'telegraph,graph,glanote,envssh' }}
           PER: ${{ inputs.per_platform || '30' }}
+          WORKERS: ${{ inputs.workers || '1' }}
         run: |
           git config user.name "nhpwr-bot"
           git config user.email "18766446695@163.com"
-          python3 _backlinks/api_publish.py --sites "$SITES" --platforms "$PLATFORMS" --per-platform "$PER" --git-sync
+          python3 _backlinks/api_publish.py --sites "$SITES" --platforms "$PLATFORMS" --per-platform "$PER" --workers "$WORKERS" --git-sync

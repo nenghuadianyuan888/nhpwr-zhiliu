@@ -23,7 +23,9 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 
@@ -380,6 +382,50 @@ def publish(plat, session, site, idx, state):
 # 主流程
 # ---------------------------------------------------------------------------
 
+def publish_envssh_parallel(sites, quota, state, workers):
+    """envs.sh 并发批量发布：每站 quota 篇 → 共 quota*len(sites) 条。"""
+    tasks = []
+    for _r in range(quota):
+        for site in sites:
+            key = "envssh:%s" % site
+            idx = int(state["seq"].get(key, 0))
+            state["seq"][key] = idx + 1
+            tasks.append((site, idx))
+    total = len(tasks)
+    log("envssh parallel START tasks=%d workers=%d" % (total, workers))
+    local = threading.local()
+
+    def work(site, idx):
+        sess = getattr(local, "sess", None)
+        if sess is None:
+            sess = requests.Session()
+            sess.headers.update(HEADERS)
+            local.sess = sess
+        return pub_envssh(sess, site, idx, state)
+
+    ok_n = 0
+    fail_n = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(work, site, idx): (site, idx) for site, idx in tasks}
+        for i, fut in enumerate(as_completed(futs), 1):
+            site, idx = futs[fut]
+            try:
+                url = fut.result()
+                ok_n += 1
+                state["published"].append({"site": site, "platform": "envssh", "url": url,
+                                           "title": build_title(site, idx), "at": now_iso()})
+                state["counts"]["envssh"] = int(state["counts"].get("envssh", 0)) + 1
+            except Exception as e:
+                fail_n += 1
+                state["last_error"] = {"platform": "envssh", "site": site,
+                                       "err": "%s: %s" % (type(e).__name__, short(e, 160)), "at": now_iso()}
+                log("FAIL envssh %s #%d %s" % (site, idx + 1, short(e, 140)))
+            if i % 25 == 0 or i == total:
+                save_state(state)
+                log("envssh progress %d/%d ok=%d fail=%d total=%d" % (i, total, ok_n, fail_n, len(state["published"])))
+    return ok_n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sites", default=",".join(SITE_KEYS))
@@ -387,6 +433,7 @@ def main():
     ap.add_argument("--per-platform", type=int, default=30)
     ap.add_argument("--git-sync", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--workers", type=int, default=1, help="envs.sh 并发线程数（telegraph/graph/glanote 始终串行，受 token 限额）")
     a = ap.parse_args()
 
     sites = [s.strip() for s in a.sites.split(",") if s.strip() in PROFILES]
@@ -416,6 +463,13 @@ def main():
     added = 0
     for plat in platforms:
         quota = caps.get(plat, a.per_platform)
+        if plat == "envssh" and a.workers > 1:
+            added += publish_envssh_parallel(sites, quota, state, a.workers)
+            save_state(state)
+            log("PLATFORM-DONE %s counts=%s" % (plat, state["counts"]))
+            if a.git_sync:
+                git_sync("chore(api-backlinks): %s 发布 %d 条（累计 %d）" % (plat, added, len(state["published"])))
+            continue
         stop = False
         blocked = set()   # FloodWait 只封当前 token → 单站停用，其余站继续
         fails = 0
