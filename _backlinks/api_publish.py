@@ -411,7 +411,11 @@ def ensure_tokens(session, platform, site, state, n):
         if not j.get("ok"):
             err = str(j.get("error", ""))
             if "FLOOD" in err.upper():
-                raise FloodWait(err)
+                w = wait_seconds(err)
+                if w > 300:
+                    raise FloodWait(err)
+                time.sleep(w + 2)
+                continue
             raise RuntimeError("createAccount: " + short(err, 120))
         tl.append(j["result"]["access_token"])
         time.sleep(0.2)
@@ -445,6 +449,11 @@ def post_with_token(session, platform, site, tok, idx):
     if not verify(url, prof["host"]):
         raise RuntimeError("verify failed: " + url)
     return url
+
+
+def wait_seconds(err):
+    m = re.search(r"(\d+)", str(err))
+    return int(m.group(1)) if m else 10
 
 
 def publish_pool(platform, sites, per_site, state, accounts, workers):
@@ -489,29 +498,38 @@ def publish_pool(platform, sites, per_site, state, accounts, workers):
                 key = "%s:%s" % (platform, site)
                 idx = int(state["seq"].get(key, 0))
                 state["seq"][key] = idx + 1
-            try:
-                url = post_with_token(s, platform, site, tok, idx)
-                with LOCK:
-                    state["published"].append({"site": site, "platform": platform, "url": url,
-                                               "title": build_title(site, idx), "at": now_iso()})
-                    state["counts"][platform] = int(state["counts"].get(platform, 0)) + 1
-                    stats["ok"] += 1
-                    done += 1
-                    if stats["ok"] % 50 == 0:
-                        save_state(state)
-                        log("%s progress ok=%d fail=%d flood=%d total=%d"
-                            % (platform, stats["ok"], stats["fail"], stats["flood"], len(state["published"])))
-            except FloodWait as e:
-                with LOCK:
-                    stats["flood"] += 1
-                log("%s token flood after %d posts: %s" % (platform, done, short(e, 80)))
-                break
-            except Exception as e:
-                with LOCK:
-                    stats["fail"] += 1
-                    state["last_error"] = {"platform": platform, "site": site, "err": short(e, 140), "at": now_iso()}
-                log("%s FAIL %s #%d %s" % (platform, site, idx + 1, short(e, 140)))
-                time.sleep(1.0)
+            attempts = 0
+            while True:
+                attempts += 1
+                try:
+                    url = post_with_token(s, platform, site, tok, idx)
+                    with LOCK:
+                        state["published"].append({"site": site, "platform": platform, "url": url,
+                                                   "title": build_title(site, idx), "at": now_iso()})
+                        state["counts"][platform] = int(state["counts"].get(platform, 0)) + 1
+                        stats["ok"] += 1
+                        done += 1
+                        if stats["ok"] % 50 == 0:
+                            save_state(state)
+                            log("%s progress ok=%d fail=%d flood=%d total=%d"
+                                % (platform, stats["ok"], stats["fail"], stats["flood"], len(state["published"])))
+                    break
+                except FloodWait as e:
+                    w = wait_seconds(e)
+                    with LOCK:
+                        stats["flood"] += 1
+                    if w > 300 or attempts > 15:
+                        log("%s token flood halt after %d posts: %s" % (platform, done, short(e, 80)))
+                        return done
+                    time.sleep(w + 2)
+                except Exception as e:
+                    with LOCK:
+                        stats["fail"] += 1
+                        state["last_error"] = {"platform": platform, "site": site, "err": short(e, 140), "at": now_iso()}
+                    log("%s FAIL %s #%d %s" % (platform, site, idx + 1, short(e, 140)))
+                    if attempts > 3:
+                        break
+                    time.sleep(2.0)
         return done
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
