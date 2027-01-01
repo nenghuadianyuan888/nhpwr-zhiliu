@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T09:34:14+08:00",
+ "updated_at": "2027-01-01T09:34:55+08:00",
  "seq": {
   "telegraph:zhiliu": 121,
   "telegraph:suidao": 121,
@@ -11,11 +11,11 @@
   "graph:gaosu": 121,
   "graph:cctv": 121,
   "graph:tongxin": 121,
-  "glanote:zhiliu": 6,
-  "glanote:suidao": 6,
-  "glanote:gaosu": 6,
-  "glanote:cctv": 6,
-  "glanote:tongxin": 6,
+  "glanote:zhiliu": 8,
+  "glanote:suidao": 8,
+  "glanote:gaosu": 8,
+  "glanote:cctv": 8,
+  "glanote:tongxin": 8,
   "envssh:zhiliu": 300,
   "envssh:suidao": 300,
   "envssh:gaosu": 300,
@@ -41,7 +41,7 @@
  "counts": {
   "telegraph": 600,
   "graph": 600,
-  "glanote": 30,
+  "glanote": 40,
   "envssh": 1500
  },
  "published": [
@@ -19154,6 +19154,76 @@
    "url": "https://graph.org/通信机房远供直流电源价格多少钱从-6km-距离到线径截面的设计过程-01-01-2",
    "title": "通信机房远供直流电源价格多少钱：从 6km 距离到线径截面的设计过程",
    "at": "2027-01-01T09:34:13+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/b199d9",
+   "title": "柜式三相交流远程供电系统价格：现场10kW 项目价格与配置",
+   "at": "2027-01-01T09:34:19+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/12448f",
+   "title": "隧道配电升压变压器报价明细：1000kVA 负载率与效率曲线",
+   "at": "2027-01-01T09:34:23+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/ca6828",
+   "title": "公路隧道升压柜调试：变比、短路阻抗与损耗参数说明",
+   "at": "2027-01-01T09:34:26+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/882b98",
+   "title": "视频监控400V远供直流电源：巡检项目、备件与告警配置",
+   "at": "2027-01-01T09:34:30+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/832802",
+   "title": "通信基站直流远供电源柜案例：通信基站2.5km/20kW 案例复盘",
+   "at": "2027-01-01T09:34:34+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/e732d0",
+   "title": "码头远程供电终端设备现货：报价前要准备的 6 项资料",
+   "at": "2027-01-01T09:34:38+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/5bf4cc",
+   "title": "直流远供电源集中升压还是分散供电？地下管廊 5 km 场景分析",
+   "at": "2027-01-01T09:34:42+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/08112d",
+   "title": "互通匝道高速公路远程供电系统高压直流与低压直流方案差异在哪",
+   "at": "2027-01-01T09:34:46+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/d92857",
+   "title": "监控远程供电系统 400–1500V 母线有什么优势？乡镇道路线损对比",
+   "at": "2027-01-01T09:34:50+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/9dc6e5",
+   "title": "远程供电系统 400–1500V 母线有什么优势？高速通信站线损对比",
+   "at": "2027-01-01T09:34:54+08:00"
   }
  ],
  "last_error": {
