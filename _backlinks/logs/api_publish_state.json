@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T11:00:11+08:00",
+ "updated_at": "2027-01-01T11:00:48+08:00",
  "seq": {
   "telegraph:zhiliu": 161,
   "telegraph:suidao": 161,
@@ -11,11 +11,11 @@
   "graph:gaosu": 161,
   "graph:cctv": 161,
   "graph:tongxin": 161,
-  "glanote:zhiliu": 10,
-  "glanote:suidao": 10,
-  "glanote:gaosu": 10,
-  "glanote:cctv": 10,
-  "glanote:tongxin": 10,
+  "glanote:zhiliu": 12,
+  "glanote:suidao": 12,
+  "glanote:gaosu": 12,
+  "glanote:cctv": 12,
+  "glanote:tongxin": 12,
   "envssh:zhiliu": 2240,
   "envssh:suidao": 2240,
   "envssh:gaosu": 2240,
@@ -41,7 +41,7 @@
  "counts": {
   "telegraph": 800,
   "graph": 800,
-  "glanote": 50,
+  "glanote": 60,
   "envssh": 11200
  },
  "published": [
@@ -89994,6 +89994,76 @@
    "url": "https://graph.org/隧道单相照明降压器报价明细空载与负载损耗年电费测算-01-01-2",
    "title": "隧道单相照明降压器报价明细：空载与负载损耗年电费测算",
    "at": "2027-01-01T11:00:10+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/04ebbf",
+   "title": "风电场交流远程供电装置案例：谐波治理与末端稳压要点",
+   "at": "2027-01-01T11:00:16+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/ca9867",
+   "title": "公路隧道远距离直流供电设备维护：公路隧道户外机柜防护等级与温升",
+   "at": "2027-01-01T11:00:19+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/665270",
+   "title": "ETC门架小功率远程供电成套设备：巡检、备件与告警配置说明",
+   "at": "2027-01-01T11:00:23+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/6f7115",
+   "title": "智慧灯杆远程供电电源设备维护保养：与分散取电的 1.2km 线路测算",
+   "at": "2027-01-01T11:00:26+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/6c0a11",
+   "title": "5G基站远程供电降压设备定制：设备就位、接线与带载验收",
+   "at": "2027-01-01T11:00:30+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/a1bbae",
+   "title": "桥梁监测远程供电电源设备安装调试：源头工厂与贴牌组装的差别",
+   "at": "2027-01-01T11:00:33+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/936e42",
+   "title": "公路沿线远程供电装置怎么选：报价前要准备的 6 项资料",
+   "at": "2027-01-01T11:00:37+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/97abd9",
+   "title": "ETC门架1500V直流远程供电电源：设备、线缆与施工报价构成说明",
+   "at": "2027-01-01T11:00:40+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/c11d7f",
+   "title": "智慧灯杆40kW直流远供电源变换器：智慧灯杆供电半径与点位布置",
+   "at": "2027-01-01T11:00:43+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/c2a69d",
+   "title": "通信机房直流远供电源一体机采购：1km、2kW 逐项核对要点",
+   "at": "2027-01-01T11:00:47+08:00"
   }
  ],
  "last_error": {
