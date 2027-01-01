@@ -1,0 +1,49 @@
+name: API backlinks (telegraph / graph.org / glanote / envs.sh)
+
+# 五站第三方内容 API 批量外链（GitHub 服务器侧运行；云主机出口被代理拦截 503，只能在这里跑）。
+# 平台：telegra.ph、graph.org（Telegraph 镜像）、glanote.com、envs.sh。
+on:
+  schedule:
+    - cron: '20 3 * * *'   # 北京时间 11:20，每天一轮
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: '站点 key，逗号分隔（zhiliu,suidao,gaosu,cctv,tongxin）'
+        default: 'zhiliu,suidao,gaosu,cctv,tongxin'
+      platforms:
+        description: '平台列表（telegraph,graph,glanote,envssh）'
+        default: 'telegraph,graph,glanote,envssh'
+      per_platform:
+        description: '每站每平台发布篇数'
+        default: '30'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: api-backlinks-zhiliu
+  cancel-in-progress: false
+
+jobs:
+  api-backlinks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet requests beautifulsoup4
+
+      - name: Publish backlinks via APIs
+        env:
+          SITES: ${{ inputs.sites || 'zhiliu,suidao,gaosu,cctv,tongxin' }}
+          PLATFORMS: ${{ inputs.platforms || 'telegraph,graph,glanote,envssh' }}
+          PER: ${{ inputs.per_platform || '30' }}
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          python3 _backlinks/api_publish.py --sites "$SITES" --platforms "$PLATFORMS" --per-platform "$PER" --git-sync
