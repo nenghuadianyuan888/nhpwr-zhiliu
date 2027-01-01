@@ -1,11 +1,11 @@
 {
- "updated_at": "2027-01-01T12:06:16+08:00",
+ "updated_at": "2027-01-01T12:07:49+08:00",
  "seq": {
-  "telegraph:zhiliu": 1948,
-  "telegraph:suidao": 2028,
-  "telegraph:gaosu": 2057,
-  "telegraph:cctv": 2084,
-  "telegraph:tongxin": 2016,
+  "telegraph:zhiliu": 1968,
+  "telegraph:suidao": 2048,
+  "telegraph:gaosu": 2077,
+  "telegraph:cctv": 2104,
+  "telegraph:tongxin": 2017,
   "graph:zhiliu": 161,
   "graph:suidao": 161,
   "graph:gaosu": 161,
@@ -76,7 +76,9 @@
     "ae8a3f42d278f518b967ac3021aeed5aa3b95ddfdd583738f9913f9b8554",
     "33c0a03d7378dca71867858f57ed27f38b185df6622e5b905cf33816c76b",
     "f1c3d94dc28e0e56a9915775ee77f833f3a9ab249897812c93a8a58b264e",
-    "8cc60c6ab12471f5da3b28d795f2c6521dda015b3aecc7483d3bcd32dddf"
+    "8cc60c6ab12471f5da3b28d795f2c6521dda015b3aecc7483d3bcd32dddf",
+    "28bb719603f3045b68f0b5ec21e30d659d68d62d2dea269fdc338462b060",
+    "73ac6e8d5cd8707a37dbc1cdc8532318c437fd590c0366b05479ca4c9fe2"
    ],
    "suidao": [
     "af6cbfdee8122531833087d94e7d444bfb8336d8902e599d69fefbb26097",
@@ -130,7 +132,9 @@
     "c775064ab37f3fb1d860668bf8e1d20826d85a15668124ba371611995221",
     "c30c49a9fadee6ec91c1bfd58123a026ec91fbcc38f883c8889e691ee63a",
     "d84341e98a27f9c6e138a0ffd248e512cae102d312ab2957bccc3072deea",
-    "75c1d9d800578e7f6b48d7462f738fe6f96b72a4ab560ae6eedf50cc9dfe"
+    "75c1d9d800578e7f6b48d7462f738fe6f96b72a4ab560ae6eedf50cc9dfe",
+    "76f97aaa04815c126f82eda442392b042d6fa47565897db6da00c727aff5",
+    "ec594d9ddc5c1b32b75faa84970edbe3beb77932455c50b6acda9f03a119"
    ],
    "gaosu": [
     "d78af405f1bab2e49a9810038359337c259a9e4f4ae348150faea4db9af6",
@@ -184,7 +188,9 @@
     "bed233b5a2d2cbe9c9cd92d97359b546bcc9f7e1340a18b514137e825807",
     "456b61295a6c5c67317305574e70027661314976ba3761a1cd51318738db",
     "a253fa1c8f7f27d1e4607ee1b15b766ba1e45a0d0cc8f6dc1e0ba7f5e671",
-    "7378aa2b2c33939e472cca94bc9c5fc0054716b979c503110f1b6788bfdc"
+    "7378aa2b2c33939e472cca94bc9c5fc0054716b979c503110f1b6788bfdc",
+    "d0a670388c7409b2e777b807656527efb0e75120c6ae6ec02cd0ac41cdc4",
+    "7bc5f16c6e16ce2e05157f9b21f987c98e0533e75aea22b7482080062711"
    ],
    "cctv": [
     "afb3deccf7146f579c36cdb2ab9097838c9c3092fbcba797cb341e4bb6fb",
@@ -238,7 +244,9 @@
     "9acdbba6d21240eab90d19e54f2cac1d7db9376a0836516ffd85f42019b9",
     "d3202c72d2363f53b9296652c9f9f70a95b91315bfb07b946597834748d3",
     "e1d4f744ff3f5ce2942005e353f800ec9f941a760e2a832e4e9152f6b335",
-    "bf353644e104c16e8a1b986e32d71068718a21eb834b1b53c2d929a6ec1f"
+    "bf353644e104c16e8a1b986e32d71068718a21eb834b1b53c2d929a6ec1f",
+    "7efd81e26989e367028a52d366cf87fa7402acca12ad6632e431e1b5e603",
+    "66128bbc173851667c3be0d2b1f7c4c0a37c1d78137a6e49decdfb5978b8"
    ],
    "tongxin": [
     "9a275cbc98f86bdef3dac93aff8c4a3e0df3dc96739f4447ae49b63d74fa",
@@ -292,7 +300,9 @@
     "db58b2518c3b607ee72439662980d2a643e71e4a8b501928cd555825cccf",
     "f1ca6441e6691b3b8d764223e0c6148f738d4c31ce99d970b6b956cce6d5",
     "10a7baae4de7f93326f8a02cb94ffc555926c2d3c1c0b5b84ab3507e6d81",
-    "595b3c946a7e986e0161c171758fa26f00015bb29c0cfffa8617fa5e3caf"
+    "595b3c946a7e986e0161c171758fa26f00015bb29c0cfffa8617fa5e3caf",
+    "d5179721d527af5abe241ee92ec215eb80be028628e53458482bb9f2fb10",
+    "186dd84f1c7a0b8a7779ba3849312bb45d775f22f982b22a6c333e109ac1"
    ]
   },
   "graph": {
@@ -304,7 +314,7 @@
   }
  },
  "counts": {
-  "telegraph": 9999,
+  "telegraph": 10079,
   "graph": 800,
   "glanote": 60,
   "envssh": 11200
@@ -154722,6 +154732,566 @@
    "url": "https://telegra.ph/安防监控50kW高压远程供电设备安防监控660V-系列参数与配置-01-01",
    "title": "安防监控50kW高压远程供电设备：安防监控660V 系列参数与配置",
    "at": "2027-01-01T12:06:16+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/直流远供方案不同电压等级怎么选DC-660-V与线缆截面对比-01-01",
+   "title": "直流远供方案不同电压等级怎么选？DC 660 V与线缆截面对比",
+   "at": "2027-01-01T12:07:18+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道远供系统在地铁区间的应用15-km-远距离供电思路-01-01",
+   "title": "隧道远供系统在地铁区间的应用：1.5 km 远距离供电思路",
+   "at": "2027-01-01T12:07:18+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高铁隧道降压电源厂家干式变压器出厂试验项目说明-01-01",
+   "title": "高铁隧道降压电源厂家：干式变压器出厂试验项目说明",
+   "at": "2027-01-01T12:07:18+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高速公路隧道50kW集中式远程供电设备源头工厂与贴牌组装的差别-01-01",
+   "title": "高速公路隧道50kW集中式远程供电设备：源头工厂与贴牌组装的差别",
+   "at": "2027-01-01T12:07:18+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/寒区隧道升压变压器示意图隧道内散热通风与温升控制-01-01",
+   "title": "寒区隧道升压变压器示意图：隧道内散热、通风与温升控制",
+   "at": "2027-01-01T12:07:18+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/港口远程供电装置系统图1km-距离下的容量选择方法-01-01",
+   "title": "港口远程供电装置系统图：1km 距离下的容量选择方法",
+   "at": "2027-01-01T12:07:18+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/沿海堤防直流远供降压电源采购沿海堤防5kW-项目价格与配置清单-01-01",
+   "title": "沿海堤防直流远供降压电源采购：沿海堤防5kW 项目价格与配置清单",
+   "at": "2027-01-01T12:07:19+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/远程供电系统户外安装如何防进水隧道横通道细节检查-01-01",
+   "title": "远程供电系统户外安装如何防进水？隧道横通道细节检查",
+   "at": "2027-01-01T12:07:19+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/林区防火直流远供电源系统安装调试林区防火25km8kW-案例复盘-01-01",
+   "title": "林区防火直流远供电源系统安装调试：林区防火2.5km/8kW 案例复盘",
+   "at": "2027-01-01T12:07:19+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道隔离式照明降压变压器尺寸报价前要确定的-6-项参数-01-01",
+   "title": "隧道隔离式照明降压变压器尺寸：报价前要确定的 6 项参数",
+   "at": "2027-01-01T12:07:19+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/远距离供电设备压降公式怎么用油气管道-3-kW-负载实例-01-01",
+   "title": "远距离供电设备压降公式怎么用？油气管道 3 kW 负载实例",
+   "at": "2027-01-01T12:07:19+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/远程供电系统上电前检查什么隧道通风段安装验收清单-01-01",
+   "title": "远程供电系统上电前检查什么？隧道通风段安装验收清单",
+   "at": "2027-01-01T12:07:19+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高压直流远供集中式与分布式架构怎么选水利泵站项目分析-01-01",
+   "title": "高压直流远供集中式与分布式架构怎么选？水利泵站项目分析",
+   "at": "2027-01-01T12:07:20+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道机电升压降压器案例二次侧电压偏低的排查路径-01-01",
+   "title": "隧道机电升压降压器案例：二次侧电压偏低的排查路径",
+   "at": "2027-01-01T12:07:20+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/配电站直流远供电源机柜批发配电站户外安装防护等级与温升-01-01",
+   "title": "配电站直流远供电源机柜批发：配电站户外安装防护等级与温升",
+   "at": "2027-01-01T12:07:20+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道远距离供电高温季节怎么巡检地铁区间风机控制柜温升关注点-01-01",
+   "title": "隧道远距离供电高温季节怎么巡检？地铁区间风机控制柜温升关注点",
+   "at": "2027-01-01T12:07:20+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高原隧道照明降压器定制高原隧道5km-照明供电复盘-01-01",
+   "title": "高原隧道照明降压器定制：高原隧道5km 照明供电复盘",
+   "at": "2027-01-01T12:07:21+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/一体式直流远供电源柜批发12km2kW-逐项核对要点-01-01",
+   "title": "一体式直流远供电源柜批发：12km、2kW 逐项核对要点",
+   "at": "2027-01-01T12:07:21+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道通风段远距离供电设备雨季巡检重点防潮防雷与接地-01-01",
+   "title": "隧道通风段远距离供电设备雨季巡检重点：防潮、防雷与接地",
+   "at": "2027-01-01T12:07:23+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/集装箱式高压远程供电设备型号12km-距离下的容量选择方法-01-01",
+   "title": "集装箱式高压远程供电设备型号：1.2km 距离下的容量选择方法",
+   "at": "2027-01-01T12:07:23+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道工程升压柜选型手册容量变比与防护等级选型要点-01-01",
+   "title": "隧道工程升压柜选型手册：容量、变比与防护等级选型要点",
+   "at": "2027-01-01T12:07:30+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/河道监测可调压远程供电设备哪家好新增点位接入与扩容要点-01-01",
+   "title": "河道监测可调压远程供电设备哪家好：新增点位接入与扩容要点",
+   "at": "2027-01-01T12:07:30+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/远距离供电设备高温季节怎么巡检隧道应急段隧道照明灯具温升关注点-01-01",
+   "title": "远距离供电设备高温季节怎么巡检？隧道应急段隧道照明灯具温升关注点",
+   "at": "2027-01-01T12:07:30+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/港口码头高压直流远供线缆怎么选70-mm-与-12-km-距离匹配-01-01",
+   "title": "港口码头高压直流远供线缆怎么选？70 mm² 与 12 km 距离匹配",
+   "at": "2027-01-01T12:07:30+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道应急照明升压降压器规格书隧道内散热通风与温升控制-01-01",
+   "title": "隧道应急照明升压降压器规格书：隧道内散热、通风与温升控制",
+   "at": "2027-01-01T12:07:31+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/直流远程供电系统供配电系统设计港口码头负荷分级与回路划分-01-01",
+   "title": "直流远程供电系统供配电系统设计：港口码头负荷分级与回路划分",
+   "at": "2027-01-01T12:07:31+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/地铁区间隧道远程供电系统年度检修交通检测器供电回路检查要点-01-01",
+   "title": "地铁区间隧道远程供电系统年度检修：交通检测器供电回路检查要点",
+   "at": "2027-01-01T12:07:31+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/变电站远程供电一体机多少钱一台60kW-工况线路损耗测算-01-01",
+   "title": "变电站远程供电一体机多少钱一台：60kW 工况线路损耗测算",
+   "at": "2027-01-01T12:07:31+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/应急广播远程供电系统以5-km8-kW-为例-01-01",
+   "title": "应急广播远程供电系统：以5 km、8 kW 为例",
+   "at": "2027-01-01T12:07:31+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/养殖场节能型远程供电成套设备养殖场30kW-项目价格构成-01-01",
+   "title": "养殖场节能型远程供电成套设备：养殖场30kW 项目价格构成",
+   "at": "2027-01-01T12:07:31+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/路灯交流远供电源示意图选型前要确认的-6-项条件-01-01",
+   "title": "路灯交流远供电源示意图：选型前要确认的 6 项条件",
+   "at": "2027-01-01T12:07:32+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高原隧道升压降压变压器技术参数与稳压器方案的末端电压对比-01-01",
+   "title": "高原隧道升压降压变压器技术参数：与稳压器方案的末端电压对比",
+   "at": "2027-01-01T12:07:32+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道射流风机升压箱规格空载与负载损耗年电费测算-01-01",
+   "title": "隧道射流风机升压箱规格：空载与负载损耗年电费测算",
+   "at": "2027-01-01T12:07:32+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/800V直流远供电源设备认证50kW-工况线损与年电费测算-01-01",
+   "title": "800V直流远供电源设备认证：50kW 工况线损与年电费测算",
+   "at": "2027-01-01T12:07:32+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/地铁交流远程供电系统柜安装调试谐波治理与末端稳压要点-01-01",
+   "title": "地铁交流远程供电系统柜安装调试：谐波治理与末端稳压要点",
+   "at": "2027-01-01T12:07:33+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/直流远供电源厂家距离边界3-km15-kW-需要什么配置-01-01",
+   "title": "直流远供电源厂家距离边界：3 km、15 kW 需要什么配置",
+   "at": "2027-01-01T12:07:33+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/林区防火远距离交流供电设备参数表末端欠压与过温故障排查-01-01",
+   "title": "林区防火远距离交流供电设备参数表：末端欠压与过温故障排查",
+   "at": "2027-01-01T12:07:33+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/远距离供电设备与隧道直流远供有什么区别地下管廊概念辨析-01-01",
+   "title": "远距离供电设备与隧道直流远供有什么区别？地下管廊概念辨析",
+   "at": "2027-01-01T12:07:33+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/运营隧道升压电源温升隧道洞口与洞内安装位置选择-01-01",
+   "title": "运营隧道升压电源温升：隧道洞口与洞内安装位置选择",
+   "at": "2027-01-01T12:07:33+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/矿山一体式交流远供电源出厂试验与标准认证说明-01-01",
+   "title": "矿山一体式交流远供电源：出厂试验与标准认证说明",
+   "at": "2027-01-01T12:07:33+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/智慧灯杆隔离型直流远供电源智慧灯杆60kW-项目价格与配置清单-01-01",
+   "title": "智慧灯杆隔离型直流远供电源：智慧灯杆60kW 项目价格与配置清单",
+   "at": "2027-01-01T12:07:34+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/远距离供电设备批量采购怎么控成本服务区选型与配置思路-01-01",
+   "title": "远距离供电设备批量采购怎么控成本？服务区选型与配置思路",
+   "at": "2027-01-01T12:07:34+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/雪亮工程直流远供电源配电柜技术说明雪亮工程03km20kW-案例复盘-01-01",
+   "title": "雪亮工程直流远供电源配电柜技术说明：雪亮工程0.3km/20kW 案例复盘",
+   "at": "2027-01-01T12:07:34+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/5公里高速公路远距离供电收费站项目要注意这4点-01-01",
+   "title": "5公里高速公路远距离供电，收费站项目要注意这4点",
+   "at": "2027-01-01T12:07:34+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/收费站远程供电系统招标技术参数怎么写备电时长要求参考-01-01",
+   "title": "收费站远程供电系统招标技术参数怎么写？备电时长要求参考",
+   "at": "2027-01-01T12:07:34+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道监控降压电源哪家好变比短路阻抗与损耗参数说明-01-01",
+   "title": "隧道监控降压电源哪家好：变比、短路阻抗与损耗参数说明",
+   "at": "2027-01-01T12:07:35+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/大型工地视频监控远供应用问答1-km-距离如何选设备-01-01",
+   "title": "大型工地视频监控远供应用问答：1 km 距离如何选设备",
+   "at": "2027-01-01T12:07:35+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/公路隧道智能型远程供电系统设备公路隧道点位分布与供电半径-01-01",
+   "title": "公路隧道智能型远程供电系统设备：公路隧道点位分布与供电半径",
+   "at": "2027-01-01T12:07:35+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/监控模块化交流远程供电配电系统与直流远供-05km-线路对比-01-01",
+   "title": "监控模块化交流远程供电配电系统：与直流远供 0.5km 线路对比",
+   "at": "2027-01-01T12:07:35+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/直流远供电源采购避坑高速公路主线低价方案常见遗漏-01-01",
+   "title": "直流远供电源采购避坑：高速公路主线低价方案常见遗漏",
+   "at": "2027-01-01T12:07:35+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/监控远供系统适合哪些背街小巷项目4类场景梳理-01-01",
+   "title": "监控远供系统适合哪些背街小巷项目？4类场景梳理",
+   "at": "2027-01-01T12:07:36+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/公路沿线集装箱式远距离直流供电设备末端欠压与过温故障排查-01-01",
+   "title": "公路沿线集装箱式远距离直流供电设备：末端欠压与过温故障排查",
+   "at": "2027-01-01T12:07:36+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/安防监控直流远供电源发生器温升巡检项目备件与告警配置-01-01",
+   "title": "安防监控直流远供电源发生器温升：巡检项目、备件与告警配置",
+   "at": "2027-01-01T12:07:36+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/互通立交ETC门架远供到货验收检查什么开箱与测试清单-01-01",
+   "title": "互通立交ETC门架远供到货验收检查什么？开箱与测试清单",
+   "at": "2027-01-01T12:07:36+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/乡镇道路视频监控远供应用场景无线AP供电怎么解决-01-01",
+   "title": "乡镇道路视频监控远供应用场景：无线AP供电怎么解决",
+   "at": "2027-01-01T12:07:37+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/省界卡口高速远供系统怎么留余量负载同时率和线缆截面怎么分配-01-01",
+   "title": "省界卡口高速远供系统怎么留余量？负载同时率和线缆截面怎么分配",
+   "at": "2027-01-01T12:07:37+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/安防监控交流远程供电系统报价厂家1km-交流远供线路设计过程-01-01",
+   "title": "安防监控交流远程供电系统报价厂家：1km 交流远供线路设计过程",
+   "at": "2027-01-01T12:07:37+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高速隧道降压电源设计高速隧道15km-照明供电复盘-01-01",
+   "title": "高速隧道降压电源设计：高速隧道1.5km 照明供电复盘",
+   "at": "2027-01-01T12:07:37+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高铁站前广场视频监控远供应用问答15-km-距离如何选设备-01-01",
+   "title": "高铁站前广场视频监控远供应用问答：1.5 km 距离如何选设备",
+   "at": "2027-01-01T12:07:37+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/隧道群连接段高速直流远供选型清单8个参数先确认-01-01",
+   "title": "隧道群连接段高速直流远供选型清单：8个参数先确认",
+   "at": "2027-01-01T12:07:37+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/电子警察远距离供电设备尺寸设备就位接线与带载验收-01-01",
+   "title": "电子警察远距离供电设备尺寸：设备就位、接线与带载验收",
+   "at": "2027-01-01T12:07:46+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高速公路交流远程供电配电系统厂家10kW-负载容量选型计算-01-01",
+   "title": "高速公路交流远程供电配电系统厂家：10kW 负载容量选型计算",
+   "at": "2027-01-01T12:07:46+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/视频监控远供行业问答大型工地远供方案的数字化运维方向-01-01",
+   "title": "视频监控远供行业问答：大型工地远供方案的数字化运维方向",
+   "at": "2027-01-01T12:07:46+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/20-km5-kW-的边坡监测点高速远供系统怎么选型-01-01",
+   "title": "20 km、5 kW 的边坡监测点，高速远供系统怎么选型？",
+   "at": "2027-01-01T12:07:46+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/视频监控1500V直流远供电源成套设备视频监控1500V-系列参数与选型-01-01",
+   "title": "视频监控1500V直流远供电源成套设备：视频监控1500V 系列参数与选型",
+   "at": "2027-01-01T12:07:46+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高速公路80kW远程供电降压设备4km-距离下的容量选择方法-01-01",
+   "title": "高速公路80kW远程供电降压设备：4km 距离下的容量选择方法",
+   "at": "2027-01-01T12:07:46+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高速远供设备压降控制在多少合适路侧感知点设计余量怎么留-01-01",
+   "title": "高速远供设备压降控制在多少合适？路侧感知点设计余量怎么留",
+   "at": "2027-01-01T12:07:47+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/安防监控800V直流远程供电电源末端电压偏低的-5-个排查步骤-01-01",
+   "title": "安防监控800V直流远程供电电源：末端电压偏低的 5 个排查步骤",
+   "at": "2027-01-01T12:07:47+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/景区监控直流远供电源安装要点局端与周界报警端怎么布置-01-01",
+   "title": "景区监控直流远供电源安装要点：局端与周界报警端怎么布置",
+   "at": "2027-01-01T12:07:47+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高速公路直流远供电源设备常见故障从-15km-距离到线径截面的设计过程-01-01",
+   "title": "高速公路直流远供电源设备常见故障：从 15km 距离到线径截面的设计过程",
+   "at": "2027-01-01T12:07:47+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/2-km-远供为什么末端电压低路侧感知远供计算步骤拆解-01-01",
+   "title": "2 km 远供为什么末端电压低？路侧感知远供计算步骤拆解",
+   "at": "2027-01-01T12:07:48+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/电子警察远程供电降压设备保养电子警察100kW-项目价格构成-01-01",
+   "title": "电子警察远程供电降压设备保养：电子警察100kW 项目价格构成",
+   "at": "2027-01-01T12:07:48+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/高速隧道升压变压器防护等级绝缘温升与风机巡检要点-01-01",
+   "title": "高速隧道升压变压器防护等级：绝缘、温升与风机巡检要点",
+   "at": "2027-01-01T12:07:48+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/变电站周界视频监控远供怎么远程监控运行数据与告警项梳理-01-01",
+   "title": "变电站周界视频监控远供怎么远程监控？运行数据与告警项梳理",
+   "at": "2027-01-01T12:07:48+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/远程供电系统5-km2-kW-配-16-mm-可行吗-01-01",
+   "title": "远程供电系统：5 km、2 kW 配 16 mm² 可行吗？",
+   "at": "2027-01-01T12:07:48+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/安防监控高压直流远供电源标准12km20kW-逐项核对要点-01-01",
+   "title": "安防监控高压直流远供电源标准：12km、20kW 逐项核对要点",
+   "at": "2027-01-01T12:07:48+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/公路隧道工频高压交流远程供电系统出厂试验与标准认证说明-01-01",
+   "title": "公路隧道工频高压交流远程供电系统：出厂试验与标准认证说明",
+   "at": "2027-01-01T12:07:49+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/雪亮工程直流远供电源运维台账怎么建立杆数量记录模板思路-01-01",
+   "title": "雪亮工程直流远供电源运维台账怎么建？立杆数量记录模板思路",
+   "at": "2027-01-01T12:07:49+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/测速卡口小功率直流远供电源变换器测速卡口50kW-项目价格与配置清单-01-01",
+   "title": "测速卡口小功率直流远供电源变换器：测速卡口50kW 项目价格与配置清单",
+   "at": "2027-01-01T12:07:49+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "telegraph",
+   "url": "https://telegra.ph/测速卡口直流远供电源机柜技术说明既有线路扩容改造接入要点-01-01",
+   "title": "测速卡口直流远供电源机柜技术说明：既有线路扩容改造接入要点",
+   "at": "2027-01-01T12:07:49+08:00"
   }
  ],
  "last_error": {
@@ -154731,10 +155301,10 @@
   "at": "2027-01-01T08:56:47+08:00"
  },
  "tok_ptr": {
-  "telegraph:zhiliu": 3,
-  "telegraph:suidao": 3,
-  "telegraph:gaosu": 3,
-  "telegraph:cctv": 3,
-  "telegraph:tongxin": 3
+  "telegraph:zhiliu": 4,
+  "telegraph:suidao": 4,
+  "telegraph:gaosu": 4,
+  "telegraph:cctv": 4,
+  "telegraph:tongxin": 4
  }
 }
