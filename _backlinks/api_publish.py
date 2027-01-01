@@ -382,6 +382,151 @@ def publish(plat, session, site, idx, state):
 # 主流程
 # ---------------------------------------------------------------------------
 
+LOCK = threading.Lock()
+
+
+def norm_tokens(state, platform, site):
+    t = state.setdefault("tokens", {}).setdefault(platform, {}).get(site)
+    if isinstance(t, str):
+        t = [t]
+        state["tokens"][platform][site] = t
+    if not isinstance(t, list):
+        t = []
+        state["tokens"][platform][site] = t
+    return t
+
+
+def ensure_tokens(session, platform, site, state, n):
+    tl = norm_tokens(state, platform, site)
+    api = "https://api.telegra.ph" if platform == "telegraph" else "https://api.graph.org"
+    prof = PROFILES[site]
+    while len(tl) < n:
+        r = session.post(api + "/createAccount",
+                         data={"short_name": "nhpwr_%s_%d" % (site, len(tl)),
+                               "author_name": prof["author"], "author_url": prof["site_url"]}, timeout=30)
+        try:
+            j = r.json()
+        except Exception:
+            raise RuntimeError("createAccount non-json HTTP %s" % r.status_code)
+        if not j.get("ok"):
+            err = str(j.get("error", ""))
+            if "FLOOD" in err.upper():
+                raise FloodWait(err)
+            raise RuntimeError("createAccount: " + short(err, 120))
+        tl.append(j["result"]["access_token"])
+        time.sleep(0.2)
+    return tl
+
+
+def post_with_token(session, platform, site, tok, idx):
+    prof = PROFILES[site]
+    api = "https://api.telegra.ph" if platform == "telegraph" else "https://api.graph.org"
+    base = "https://telegra.ph" if platform == "telegraph" else "https://graph.org"
+    title, nodes = build_nodes(site, idx)
+    r = session.post(api + "/createPage",
+                     data={"access_token": tok, "title": title, "author_name": prof["author"],
+                           "author_url": prof["site_url"],
+                           "content": json.dumps(nodes, ensure_ascii=False), "return_content": "false"},
+                     timeout=40)
+    try:
+        j = r.json()
+    except Exception:
+        raise RuntimeError("createPage non-json HTTP %s" % r.status_code)
+    if not j.get("ok"):
+        err = str(j.get("error", ""))
+        if "FLOOD" in err.upper():
+            raise FloodWait(err)
+        raise RuntimeError("createPage: " + short(err, 140))
+    url = (j.get("result") or {}).get("url") or ""
+    if url.startswith("/"):
+        url = base + url
+    if not url:
+        raise RuntimeError("createPage no url")
+    if not verify(url, prof["host"]):
+        raise RuntimeError("verify failed: " + url)
+    return url
+
+
+def publish_pool(platform, sites, per_site, state, accounts, workers):
+    """telegraph/graph：每站多 token 池 + 多线程并发批量发布。"""
+    main_sess = requests.Session()
+    main_sess.headers.update(HEADERS)
+    for site in sites:
+        load_site(site)
+        try:
+            ensure_tokens(main_sess, platform, site, state, accounts)
+        except Exception as e:
+            log("ensure_tokens %s %s: %s" % (platform, site, short(e, 140)))
+    save_state(state)
+    log("%s pool tokens=%s" % (platform, {s: len(norm_tokens(state, platform, s)) for s in sites}))
+
+    items = []
+    for site in sites:
+        toks = norm_tokens(state, platform, site)
+        if not toks:
+            continue
+        rem = per_site
+        i = 0
+        while rem > 0:
+            c = min(100, rem)
+            items.append((site, toks[i % len(toks)], c))
+            rem -= c
+            i += 1
+    log("%s pool START items=%d total_target=%d workers=%d" % (platform, len(items), per_site * len(sites), workers))
+    local = threading.local()
+    stats = {"ok": 0, "fail": 0, "flood": 0}
+
+    def work(item):
+        site, tok, cnt = item
+        s = getattr(local, "sess", None)
+        if s is None:
+            s = requests.Session()
+            s.headers.update(HEADERS)
+            local.sess = s
+        done = 0
+        for _ in range(cnt):
+            with LOCK:
+                key = "%s:%s" % (platform, site)
+                idx = int(state["seq"].get(key, 0))
+                state["seq"][key] = idx + 1
+            try:
+                url = post_with_token(s, platform, site, tok, idx)
+                with LOCK:
+                    state["published"].append({"site": site, "platform": platform, "url": url,
+                                               "title": build_title(site, idx), "at": now_iso()})
+                    state["counts"][platform] = int(state["counts"].get(platform, 0)) + 1
+                    stats["ok"] += 1
+                    done += 1
+                    if stats["ok"] % 50 == 0:
+                        save_state(state)
+                        log("%s progress ok=%d fail=%d flood=%d total=%d"
+                            % (platform, stats["ok"], stats["fail"], stats["flood"], len(state["published"])))
+            except FloodWait as e:
+                with LOCK:
+                    stats["flood"] += 1
+                log("%s token flood after %d posts: %s" % (platform, done, short(e, 80)))
+                break
+            except Exception as e:
+                with LOCK:
+                    stats["fail"] += 1
+                    state["last_error"] = {"platform": platform, "site": site, "err": short(e, 140), "at": now_iso()}
+                log("%s FAIL %s #%d %s" % (platform, site, idx + 1, short(e, 140)))
+                time.sleep(1.0)
+        return done
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(work, it) for it in items]
+        for f in as_completed(futs):
+            try:
+                f.result()
+            except Exception as e:
+                log("worker err: " + short(e, 140))
+    save_state(state)
+    log("%s pool DONE ok=%d fail=%d flooded_tokens=%d counts=%s"
+        % (platform, stats["ok"], stats["fail"], stats["flood"], state["counts"]))
+    return stats["ok"]
+
+
 def publish_envssh_parallel(sites, quota, state, workers):
     """envs.sh 并发批量发布：每站 quota 篇 → 共 quota*len(sites) 条。"""
     tasks = []
@@ -433,7 +578,9 @@ def main():
     ap.add_argument("--per-platform", type=int, default=30)
     ap.add_argument("--git-sync", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--workers", type=int, default=1, help="envs.sh 并发线程数（telegraph/graph/glanote 始终串行，受 token 限额）")
+    ap.add_argument("--workers", type=int, default=1, help="并发线程数（envs.sh 并发；telegraph/graph 池模式并发）")
+    ap.add_argument("--per-site", type=int, default=0, help="telegraph/graph 池模式：每站本轮新增条数（>0 时启用多 token 池）")
+    ap.add_argument("--accounts", type=int, default=1, help="telegraph/graph 池模式：每站账号（token）数")
     a = ap.parse_args()
 
     sites = [s.strip() for s in a.sites.split(",") if s.strip() in PROFILES]
@@ -463,6 +610,14 @@ def main():
     added = 0
     for plat in platforms:
         quota = caps.get(plat, a.per_platform)
+        if a.per_site > 0 and plat in ("telegraph", "graph"):
+            got = publish_pool(plat, sites, a.per_site, state, max(1, a.accounts), max(1, a.workers))
+            added += got
+            save_state(state)
+            log("PLATFORM-DONE %s counts=%s" % (plat, state["counts"]))
+            if a.git_sync:
+                git_sync("chore(api-backlinks): %s 池发布 %d 条（累计 %d）" % (plat, got, len(state["published"])))
+            continue
         if plat == "envssh" and a.workers > 1:
             added += publish_envssh_parallel(sites, quota, state, a.workers)
             save_state(state)

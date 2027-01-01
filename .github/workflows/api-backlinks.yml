@@ -17,7 +17,13 @@ on:
         description: '每站每平台发布篇数'
         default: '30'
       workers:
-        description: 'envs.sh 并发线程数'
+        description: '并发线程数（envs.sh / telegraph·graph 池模式）'
+        default: '1'
+      per_site:
+        description: 'telegraph/graph 池模式：每站本轮新增条数（0=关闭池模式）'
+        default: '0'
+      accounts:
+        description: 'telegraph/graph 池模式：每站账号（token）数'
         default: '1'
 
 permissions:
@@ -30,7 +36,7 @@ concurrency:
 jobs:
   api-backlinks:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +53,9 @@ jobs:
           PLATFORMS: ${{ inputs.platforms || 'telegraph,graph,glanote,envssh' }}
           PER: ${{ inputs.per_platform || '30' }}
           WORKERS: ${{ inputs.workers || '1' }}
+          PER_SITE: ${{ inputs.per_site || '0' }}
+          ACCOUNTS: ${{ inputs.accounts || '1' }}
         run: |
           git config user.name "nhpwr-bot"
           git config user.email "18766446695@163.com"
-          python3 _backlinks/api_publish.py --sites "$SITES" --platforms "$PLATFORMS" --per-platform "$PER" --workers "$WORKERS" --git-sync
+          python3 _backlinks/api_publish.py --sites "$SITES" --platforms "$PLATFORMS" --per-platform "$PER" --workers "$WORKERS" --per-site "$PER_SITE" --accounts "$ACCOUNTS" --git-sync
