@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T10:18:29+08:00",
+ "updated_at": "2027-01-01T10:19:06+08:00",
  "seq": {
   "telegraph:zhiliu": 141,
   "telegraph:suidao": 141,
@@ -11,11 +11,11 @@
   "graph:gaosu": 141,
   "graph:cctv": 141,
   "graph:tongxin": 141,
-  "glanote:zhiliu": 8,
-  "glanote:suidao": 8,
-  "glanote:gaosu": 8,
-  "glanote:cctv": 8,
-  "glanote:tongxin": 8,
+  "glanote:zhiliu": 10,
+  "glanote:suidao": 10,
+  "glanote:gaosu": 10,
+  "glanote:cctv": 10,
+  "glanote:tongxin": 10,
   "envssh:zhiliu": 1640,
   "envssh:suidao": 1640,
   "envssh:gaosu": 1640,
@@ -41,7 +41,7 @@
  "counts": {
   "telegraph": 700,
   "graph": 700,
-  "glanote": 40,
+  "glanote": 50,
   "envssh": 8200
  },
  "published": [
@@ -67524,6 +67524,76 @@
    "url": "https://graph.org/通信基站直流远供电源机柜设计要点既有线路扩容改造接入要点-01-01-2",
    "title": "通信基站直流远供电源机柜设计要点：既有线路扩容改造接入要点",
    "at": "2027-01-01T10:18:28+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/4454c2",
+   "title": "直流远供方案选型问答：高速公路沿线的防护等级和输送距离如何取舍",
+   "at": "2027-01-01T10:18:34+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/25fd44",
+   "title": "交通隧道交流远程供电电源柜安装图：315kW 工况损耗与电费测算",
+   "at": "2027-01-01T10:18:37+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/7828a5",
+   "title": "ETC门架工频交流远程供电系统技术规格：ETC门架户外柜防护等级与温升",
+   "at": "2027-01-01T10:18:41+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/500a82",
+   "title": "安防监控户外型高压交流远程供电系统：安防监控250kW 项目价格与配置",
+   "at": "2027-01-01T10:18:44+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/c2a59b",
+   "title": "5G基站壁挂式直流远供电源装置：既有线路扩容改造接入要点",
+   "at": "2027-01-01T10:18:47+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/d0cde1",
+   "title": "油气管道远距离供电设备方案优缺点：适合哪些项目",
+   "at": "2027-01-01T10:18:51+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/3a708b",
+   "title": "直流远供电源集中式与分布式架构怎么选？公路隧道项目分析",
+   "at": "2027-01-01T10:18:54+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/9f415e",
+   "title": "互通匝道ETC门架远供高压直流与低压直流方案差异在哪",
+   "at": "2027-01-01T10:18:58+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/cc3ce8",
+   "title": "校园安防监控立杆远供与光伏或备电结合？方案适用条件",
+   "at": "2027-01-01T10:19:01+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/7ca11d",
+   "title": "室内分布站点通信48V远供自建还是改造？存量线路升级思路",
+   "at": "2027-01-01T10:19:05+08:00"
   }
  ],
  "last_error": {
