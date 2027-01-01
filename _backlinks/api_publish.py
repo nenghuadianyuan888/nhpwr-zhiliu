@@ -469,18 +469,22 @@ def publish_pool(platform, sites, per_site, state, accounts, workers):
     save_state(state)
     log("%s pool tokens=%s" % (platform, {s: len(norm_tokens(state, platform, s)) for s in sites}))
 
+    tok_ptr = state.setdefault("tok_ptr", {})
     items = []
     for site in sites:
         toks = norm_tokens(state, platform, site)
         if not toks:
             continue
+        key = "%s:%s" % (platform, site)
+        base = int(tok_ptr.get(key, 0))
         rem = per_site
         i = 0
         while rem > 0:
             c = min(100, rem)
-            items.append((site, toks[i % len(toks)], c))
+            items.append((site, toks[(base + i) % len(toks)], c))
             rem -= c
             i += 1
+        tok_ptr[key] = (base + i) % len(toks)
     log("%s pool START items=%d total_target=%d workers=%d" % (platform, len(items), per_site * len(sites), workers))
     local = threading.local()
     stats = {"ok": 0, "fail": 0, "flood": 0}
