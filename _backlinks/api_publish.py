@@ -417,6 +417,7 @@ def main():
     for plat in platforms:
         quota = caps.get(plat, a.per_platform)
         stop = False
+        blocked = set()   # FloodWait 只封当前 token → 单站停用，其余站继续
         fails = 0
         for _r in range(quota):
             if stop:
@@ -424,10 +425,13 @@ def main():
             for site in sites:
                 if stop:
                     break
+                if site in blocked:
+                    continue
                 key = "%s:%s" % (plat, site)
                 idx = int(state["seq"].get(key, 0))
                 ok = False
                 err = None
+                flooded = False
                 for attempt in range(2):
                     try:
                         url = publish(plat, session, site, idx, state)
@@ -435,7 +439,7 @@ def main():
                         break
                     except FloodWait as e:
                         err = "flood: " + short(e, 120)
-                        stop = True
+                        flooded = True
                         break
                     except RateLimited as e:
                         err = "ratelimited: " + short(e, 120)
@@ -456,7 +460,12 @@ def main():
                     fails += 1
                     state["last_error"] = {"platform": plat, "site": site, "err": err, "at": now_iso()}
                     log("FAIL %s %s #%d %s" % (plat, site, idx + 1, err))
-                    if fails >= 4:
+                    if flooded:
+                        blocked.add(site)
+                        log("BLOCK %s %s token flood, blocked=%d/%d sites" % (plat, site, len(blocked), len(sites)))
+                        if len(blocked) >= len(sites):
+                            stop = True
+                    elif fails >= 4:
                         log("STOP %s after %d consecutive failures" % (plat, fails))
                         stop = True
                 save_state(state)
