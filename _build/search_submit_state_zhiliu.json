@@ -1,13 +1,13 @@
 {
  "full_indexnow_at": "2026-12-31 21:17:51 +0800",
  "full_indexnow_count": 16470,
- "bing_sitemap_ping_at": "2027-01-01 15:16:20 +0800",
- "google_sitemap_ping_at": "2027-01-01 15:16:20 +0800",
+ "bing_sitemap_ping_at": "2027-01-02 14:47:42 +0800",
+ "google_sitemap_ping_at": "2027-01-02 14:47:42 +0800",
  "last_run": {
-  "at": "2027-01-01 15:16:19 +0800",
+  "at": "2027-01-02 14:47:42 +0800",
   "site": "zhiliu",
   "host": "zhiliu.nhpwr.com",
-  "url_count": 16470,
+  "url_count": 16480,
   "bing_sitemap_ping": [
    {
     "sitemap": "https://zhiliu.nhpwr.com/sitemap.xml",
