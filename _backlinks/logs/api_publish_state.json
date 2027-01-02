@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T07:59:57+08:00",
+ "updated_at": "2027-01-02T08:00:42+08:00",
  "seq": {
   "telegraph:zhiliu": 2058,
   "telegraph:suidao": 2138,
@@ -11,11 +11,11 @@
   "graph:gaosu": 2111,
   "graph:cctv": 2111,
   "graph:tongxin": 2111,
-  "glanote:zhiliu": 14,
-  "glanote:suidao": 14,
-  "glanote:gaosu": 14,
-  "glanote:cctv": 14,
-  "glanote:tongxin": 12,
+  "glanote:zhiliu": 16,
+  "glanote:suidao": 16,
+  "glanote:gaosu": 16,
+  "glanote:cctv": 16,
+  "glanote:tongxin": 14,
   "envssh:zhiliu": 2300,
   "envssh:suidao": 2300,
   "envssh:gaosu": 2300,
@@ -441,7 +441,7 @@
  "counts": {
   "telegraph": 10529,
   "graph": 10550,
-  "glanote": 60,
+  "glanote": 70,
   "envssh": 11500
  },
  "published": [
@@ -228917,6 +228917,76 @@
    "url": "https://graph.org/通信基站高压直流远供系统系统图巡检项目备件与告警配置-01-01",
    "title": "通信基站高压直流远供系统系统图：巡检项目、备件与告警配置",
    "at": "2027-01-02T07:59:56+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/5838d1",
+   "title": "20 km 远供为什么末端电压低？直流远供电源计算步骤拆解",
+   "at": "2027-01-02T08:00:03+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/732584",
+   "title": "远距离供电设备 400–1500V 母线压降怎么控？2.5 km 案例算法",
+   "at": "2027-01-02T08:00:07+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/7ba3ef",
+   "title": "高速公路远距离供电压降怎么算？20 km、2 kW 算例讲清",
+   "at": "2027-01-02T08:00:11+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/756ccc",
+   "title": "雪亮工程视频监控远供选线计算：3 kW 负载、5 km 距离的截面参考",
+   "at": "2027-01-02T08:00:16+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/2ba9f3",
+   "title": "通信直流远供距离一长就掉压？农村宽带接入点先算母线电压再定线径",
+   "at": "2027-01-02T08:00:20+08:00"
+  },
+  {
+   "site": "zhiliu",
+   "platform": "glanote",
+   "url": "https://glanote.com/09f6c7",
+   "title": "隧道洞口直流远供电源IP防护怎么选？结合环境与电气安全要求看",
+   "at": "2027-01-02T08:00:24+08:00"
+  },
+  {
+   "site": "suidao",
+   "platform": "glanote",
+   "url": "https://glanote.com/c6b349",
+   "title": "高速公路隧道集装箱式远程供电设备：报价前要准备的 6 项资料",
+   "at": "2027-01-02T08:00:28+08:00"
+  },
+  {
+   "site": "gaosu",
+   "platform": "glanote",
+   "url": "https://glanote.com/2e34f5",
+   "title": "高速服务区远程供电升压设备规格书：与分散取电的 0.3km 线路测算",
+   "at": "2027-01-02T08:00:33+08:00"
+  },
+  {
+   "site": "cctv",
+   "platform": "glanote",
+   "url": "https://glanote.com/32a383",
+   "title": "雪亮工程远程供电系统设备多少钱：雪亮工程750V/20kW 供电方案核算",
+   "at": "2027-01-02T08:00:37+08:00"
+  },
+  {
+   "site": "tongxin",
+   "platform": "glanote",
+   "url": "https://glanote.com/68f784",
+   "title": "通信基站10kW交流远供电源：通信基站10kW 项目价格与配置",
+   "at": "2027-01-02T08:00:41+08:00"
   }
  ],
  "last_error": {
