@@ -1,6 +1,6 @@
 {
   "site": "zhiliu",
-  "updated_at": "2027-01-02T16:27:25+08:00",
+  "updated_at": "2027-01-02T16:27:27+08:00",
   "directories": {
     "terralink": {
       "status": "published",
@@ -33,9 +33,9 @@
     },
     "telegraph": {
       "status": "published",
-      "url": "https://telegra.ph/城市管廊远供系统厂家怎么选资质案例与交付核验清单--Nenghua-DC-Remote-Power-01-01",
-      "detail": "Telegraph 新页面已发布，指向 https://zhiliu.nhpwr.com/news/daily-20270101-10/",
-      "at": "2027-01-01T16:53:45+08:00"
+      "url": "https://telegra.ph/城市管廊远距离供电日常怎么维护月度与季度巡检清单--Nenghua-DC-Remote-Power-01-02",
+      "detail": "Telegraph 新页面已发布，指向 https://zhiliu.nhpwr.com/news/daily-20270102-10/",
+      "at": "2027-01-02T16:27:27+08:00"
     },
     "quukke": {
       "status": "published",
@@ -351,6 +351,13 @@
         "title": "城市管廊远供系统厂家怎么选？资质、案例与交付核验清单 | Nenghua DC Remote Power",
         "target": "https://zhiliu.nhpwr.com/news/daily-20270101-10/",
         "at": "2027-01-01T16:53:45+08:00"
+      },
+      {
+        "date": "2027-01-02",
+        "url": "https://telegra.ph/城市管廊远距离供电日常怎么维护月度与季度巡检清单--Nenghua-DC-Remote-Power-01-02",
+        "title": "城市管廊远距离供电日常怎么维护？月度与季度巡检清单 | Nenghua DC Remote Power",
+        "target": "https://zhiliu.nhpwr.com/news/daily-20270102-10/",
+        "at": "2027-01-02T16:27:27+08:00"
       }
     ],
     "access_token": "aea69a9ed7ebed92bcdf8b92272b26a9e8bc892b735970ebdfe7d3c67431"
