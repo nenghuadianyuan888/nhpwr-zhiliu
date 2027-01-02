@@ -1,0 +1,37 @@
+{
+ "generated_at": "2027-01-02",
+ "graphs": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "@id": "https://zhiliu.nhpwr.com/#organization",
+   "name": "济南能华机电设备有限公司",
+   "alternateName": "NH POWER",
+   "url": "https://zhiliu.nhpwr.com/",
+   "logo": "https://zhiliu.nhpwr.com/assets/img/og-cover.jpg",
+   "telephone": "0531-68684888",
+   "email": "18766446695@163.com",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "山东省济南市高新区联合财富广场1号楼1506",
+    "addressLocality": "济南市",
+    "addressRegion": "山东省",
+    "addressCountry": "CN"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "WebSite",
+   "@id": "https://zhiliu.nhpwr.com/#website",
+   "url": "https://zhiliu.nhpwr.com/",
+   "name": "NH POWER · 能华直流远供",
+   "inLanguage": [
+    "zh-CN",
+    "en"
+   ],
+   "publisher": {
+    "@id": "https://zhiliu.nhpwr.com/#organization"
+   }
+  }
+ ]
+}

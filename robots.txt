@@ -1,0 +1,53 @@
+User-agent: *
+Allow: /
+
+# AI crawlers and search engines are welcome to read and cite this site
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: meta-externalagent
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: DuckAssistBot
+Allow: /
+User-agent: cohere-ai
+Allow: /
+User-agent: GoogleOther
+Allow: /
+User-agent: YandexBot
+Allow: /
+User-agent: SeznamBot
+Allow: /
+User-agent: Yeti
+Allow: /
+User-agent: Sogou web spider
+Allow: /
+User-agent: 360Spider
+Allow: /
+User-agent: YisouSpider
+Allow: /
+
+Sitemap: https://zhiliu.nhpwr.com/sitemap.xml
+Sitemap: https://zhiliu.nhpwr.com/sitemap-en.xml
+# LLM-friendly index: https://zhiliu.nhpwr.com/llms.txt
+# Structured data: https://zhiliu.nhpwr.com/data/geo.json

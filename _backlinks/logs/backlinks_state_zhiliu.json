@@ -1,0 +1,273 @@
+{
+  "updated_at": "2026-12-27T06:39:59+08:00",
+  "last_run": {
+    "at": "2026-12-27T06:39:59+08:00",
+    "processed": [
+      {
+        "site": "zhiliu",
+        "key": "probe_apexdir",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      }
+    ]
+  },
+  "targets": {
+    "telegraph": {
+      "name": "Telegraph",
+      "target": "https://telegra.ph/",
+      "status": "published",
+      "url": "https://telegra.ph/Nenghua-DC-Remote-Power-Selection-Notes-12-26",
+      "http": 200,
+      "detail": "Telegraph 文章已上线，正文含官网链接",
+      "at": "2026-12-27T02:14:26+08:00"
+    },
+    "writeas": {
+      "name": "Write.as",
+      "target": "https://write.as/",
+      "status": "submitted",
+      "url": "https://write.as/contentisblocked",
+      "detail": "Write.as API 返回文章 URL，待核验",
+      "at": "2026-12-27T02:22:13+08:00"
+    },
+    "go-findyou": {
+      "name": "Go-FindYou.de",
+      "target": "https://www.go-findyou.de/eintrag-einreichen",
+      "status": "failed",
+      "http": 422,
+      "url": "https://www.go-findyou.de/eintrag-einreichen",
+      "detail": "未识别到成功提示: Website eintragen | Go-FindYou.de go- findyou .de Das Webverzeichnis für Deutschland Kategorien Alle Kategorien Die vollständige Übersicht mit allen Unterkategorien → Hauptkategorien Auskunft Auskünfte, Verzeichnisse und",
+      "at": "2026-12-27T02:29:58+08:00"
+    },
+    "informationcrawler": {
+      "name": "InformationCrawler",
+      "target": "https://www.informationcrawler.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T02:37:50+08:00"
+    },
+    "linksstart": {
+      "name": "Linksstart.nl",
+      "target": "https://www.linksstart.nl/nieuwe_link.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPSConnectionPool(host='www.linksstart.nl', port=443): Max retries exceeded with url: /nieuwe_link.php (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.linksstart.nl', p",
+      "at": "2026-12-27T02:45:58+08:00"
+    },
+    "probe_freeseolink": {
+      "name": "FreeSeoLink.org",
+      "target": "https://www.freeseolink.org/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T02:55:15+08:00"
+    },
+    "probe_lemon": {
+      "name": "Lemon Directory",
+      "target": "http://www.lemon-directory.com/submit.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPConnectionPool(host='www.lemon-directory.com', port=80): Read timed out. (read timeout=25)",
+      "at": "2026-12-27T03:03:16+08:00"
+    },
+    "probe_redlinker": {
+      "name": "Red Linker",
+      "target": "http://www.redlinker.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T03:12:28+08:00"
+    },
+    "probe_alivelinks": {
+      "name": "Alive Links",
+      "target": "http://www.alivelinks.org/submit.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPConnectionPool(host='www.alivelinks.org', port=80): Read timed out. (read timeout=25)",
+      "at": "2026-12-27T03:20:25+08:00"
+    },
+    "probe_kizex": {
+      "name": "Kizex",
+      "target": "https://www.kizex.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T03:29:33+08:00"
+    },
+    "probe_poordirectory": {
+      "name": "Poor Directory",
+      "target": "https://www.poordirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T03:37:04+08:00"
+    },
+    "probe_bluesparkle": {
+      "name": "Blue Sparkle Directory",
+      "target": "https://www.bluesparkledirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T03:44:29+08:00"
+    },
+    "probe_royaldirectory": {
+      "name": "Royal Directory",
+      "target": "https://www.royaldirectory.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T03:51:55+08:00"
+    },
+    "probe_sublimelink": {
+      "name": "Sublime Link",
+      "target": "http://www.sublimelink.org/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T03:59:21+08:00"
+    },
+    "probe_bluebook": {
+      "name": "BlueBook Directory",
+      "target": "https://www.bluebook-directory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:06:45+08:00"
+    },
+    "probe_sitepromotion": {
+      "name": "SitePromotionDirectory",
+      "target": "https://www.sitepromotiondirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T04:14:08+08:00"
+    },
+    "probe_greylinker": {
+      "name": "Grey Linker",
+      "target": "http://www.greylinker.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T04:21:56+08:00"
+    },
+    "probe_caida": {
+      "name": "Caida",
+      "target": "https://caida.eu/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T04:30:36+08:00"
+    },
+    "probe_targetlink": {
+      "name": "Target Link",
+      "target": "http://www.targetlink.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:37:56+08:00"
+    },
+    "probe_uniquelisting": {
+      "name": "Unique Listing",
+      "target": "https://www.uniquelisting.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:45:12+08:00"
+    },
+    "probe_blackgreen": {
+      "name": "Black Green Directory",
+      "target": "https://www.blackgreendirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:52:28+08:00"
+    },
+    "probe_directory9": {
+      "name": "Directory 9",
+      "target": "https://www.directory9.biz/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T04:59:44+08:00"
+    },
+    "probe_ultimatedir": {
+      "name": "Ultimate Dir",
+      "target": "https://www.ultimatedir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:07:02+08:00"
+    },
+    "probe_prolink": {
+      "name": "Pro Link Directory",
+      "target": "https://www.prolinkdirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T05:14:20+08:00"
+    },
+    "probe_trafficdirectory": {
+      "name": "Traffic Directory",
+      "target": "https://www.trafficdirectory.org/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T05:21:34+08:00"
+    },
+    "probe_familydir": {
+      "name": "Family Dir",
+      "target": "https://www.familydir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:28:47+08:00"
+    },
+    "probe_yellowlinker": {
+      "name": "Yellow Linker",
+      "target": "http://www.yellowlinker.com/submit.php",
+      "status": "failed",
+      "detail": "GET 失败: HTTPConnectionPool(host='www.yellowlinker.com', port=80): Read timed out. (read timeout=25)",
+      "at": "2026-12-27T05:36:31+08:00"
+    },
+    "probe_redditdirectory": {
+      "name": "Reddit Directory",
+      "target": "https://www.reddit-directory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:45:18+08:00"
+    },
+    "probe_activewebdir": {
+      "name": "Active Web Dir",
+      "target": "https://www.activewebdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:52:14+08:00"
+    },
+    "probe_ilink": {
+      "name": "iLink Directory",
+      "target": "https://www.ilinkdirectory.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T05:59:10+08:00"
+    },
+    "probe_qualitylinks": {
+      "name": "Quality Links Dir",
+      "target": "https://www.qualitylinksdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:06:04+08:00"
+    },
+    "probe_elitedir": {
+      "name": "Elite Dir",
+      "target": "https://www.elitedir.com/submit-a-listing.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:12:57+08:00"
+    },
+    "probe_ayroo": {
+      "name": "Ayroo",
+      "target": "https://www.ayroo.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:19:47+08:00"
+    },
+    "probe_acedir": {
+      "name": "Ace Dir",
+      "target": "https://www.acedir.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:26:40+08:00"
+    },
+    "probe_primeLinks": {
+      "name": "Prime Links Directory",
+      "target": "https://www.primelinksdirectory.com/submit-a-link.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:33:24+08:00"
+    },
+    "probe_apexdir": {
+      "name": "Apex Dir",
+      "target": "https://www.apexdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T06:39:59+08:00"
+    }
+  }
+}
