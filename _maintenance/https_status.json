@@ -1,7 +1,7 @@
 {
  "key": "zhiliu",
  "domain": "zhiliu.nhpwr.com",
- "checked_at": "2027-01-01T18:59:25+08:00",
+ "checked_at": "2027-01-02T18:17:39+08:00",
  "repo": "nenghuadianyuan888/nhpwr-zhiliu",
  "policy": "GitHub Pages 自动签发/续期 Let's Encrypt 证书（未走代理时）；域名经 Cloudflare 代理时由 Cloudflare 边缘证书自动续期；本任务每天巡检：证书到期时间、http→https 跳转，异常时触发续期/记录告警",
  "actions": [
@@ -43,7 +43,7 @@
  "live_cert": {
   "ok": true,
   "not_after": "2027-03-26T06:10:39Z",
-  "days_left": 83,
+  "days_left": 82,
   "issuer": "Let's Encrypt",
   "subject": "zhiliu.nhpwr.com"
  },
@@ -65,7 +65,7 @@
   ],
   "issuer": "Let's Encrypt",
   "not_after": "2027-02-26T23:45:44Z",
-  "days_left": 56
+  "days_left": 55
  },
  "history": [
   {
@@ -119,6 +119,16 @@
    "http_status": 301,
    "live_not_after": "2027-03-26T06:10:39Z",
    "live_days_left": 83
+  },
+  {
+   "at": "2027-01-02T18:17:39+08:00",
+   "https_enforced": false,
+   "pages_cert_state": null,
+   "pages_cert_expires_at": null,
+   "http_to_https_ok": true,
+   "http_status": 301,
+   "live_not_after": "2027-03-26T06:10:39Z",
+   "live_days_left": 82
   }
  ]
 }
